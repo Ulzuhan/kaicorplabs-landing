@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arveil privacy — what is kept and where</title>
+<meta name="description" content="What Arveil keeps on your device, what the server of whoever invited you sees, what nobody collects, and how to delete your data.">
+<link rel="canonical" href="https://arveil.kaicorplabs.com/privacy/">
+<link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/privacy/">
+<link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/privacidad/">
+<link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/privacy/">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1413" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arveil">
+<meta property="og:title" content="Arveil privacy">
+<meta property="og:description" content="What is kept on your device, what the server sees and how to delete your data.">
+<meta property="og:url" content="https://arveil.kaicorplabs.com/privacy/">
+<meta property="og:image" content="https://arveil.kaicorplabs.com/assets/img/og-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-v1.png">
+<link rel="preload" href="/assets/fonts/newsreader-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrumentsans-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/arveil.css?v=b84b7a89">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/arveil-icon-v1.svg" alt="" width="32" height="32"> Arveil</a>
+    <nav aria-label="Main">
+      <a href="/#how" class="hide-sm">How it works</a>
+      <a href="/#download" class="hide-xs">Download</a>
+      <a href="/install/" class="hide-sm">Installation guide</a>
+      <a href="https://ulzuhan.github.io/arveil/" class="hide-sm">Documentation</a>
+      <a href="https://github.com/Ulzuhan/arveil" class="hide-sm">GitHub</a>
+      <a href="/es/privacidad/" class="lang" hreflang="es" lang="es">Español</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap prose">
+      <p class="crumb"><a href="/">Arveil</a> / Privacy</p>
+      <p class="eyebrow">Privacy policy</p>
+      <h1>Your messages do not pass through us.</h1>
+      <p class="lede">
+        Arveil is an end-to-end encrypted messaging app that connects to a
+        server run by whoever invited you, not to one of ours. This page
+        explains what is kept on your device, what that server sees, what
+        nobody collects and how to delete your data.
+      </p>
+      <ul class="toc">
+        <li><a href="#summary">In short</a></li>
+        <li><a href="#device">On your device</a></li>
+        <li><a href="#server">On the server</a></li>
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="#google-play">Google Play</a></li>
+        <li><a href="#website">This website</a></li>
+        <li><a href="#delete">Deleting your data</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="summary">
+    <div class="wrap prose">
+      <h2>In short</h2>
+      <ul>
+        <li>There are no accounts on KaiCorp Labs servers. Your identity is a set of keys created on, and kept on, your devices.</li>
+        <li>Messages, names and files travel end-to-end encrypted. The server keeps them encrypted until your devices collect them, and cannot read them.</li>
+        <li>The app has no advertising, analytics or trackers, and does not ask for your phone number, your email or your phone's contacts.</li>
+        <li>Arveil is open source: everything this page says can be checked in the <a href="https://github.com/Ulzuhan/arveil">source code</a>.</li>
+      </ul>
+
+    </div>
+  </section>
+  <section id="device">
+    <div class="wrap prose">
+      <h2>On your device</h2>
+      <p>
+        Your identity (its private keys), your contacts and the names you give
+        them, your conversations and your files are kept in an encrypted
+        profile on your device. That profile's key lives in the system's
+        secure storage (the Android or macOS keychain). The names you give your
+        contacts never leave your device.
+      </p>
+      <p>
+        The identity kit you export is an encrypted file that you store
+        wherever you like; its key is shown once and Arveil does not keep it.
+      </p>
+
+    </div>
+  </section>
+  <section id="server">
+    <div class="wrap prose">
+      <h2>On the server of whoever invited you</h2>
+      <p>
+        To deliver messages, Arveil uses a server (a "relay") run by the person
+        who invited you. If KaiCorp Labs runs that server, what follows is what
+        we keep; if someone else runs it, it is what they keep.
+      </p>
+      <p>The server keeps:</p>
+      <ul>
+        <li>The public keys of your identity and devices, and the device and mailbox identifiers the app generates. None of them is your name, your phone number or a system identifier.</li>
+        <li>The encrypted messages and files waiting to be collected, with their size and time. They are deleted once collected or when they expire.</li>
+        <li>Which invitation you used to join.</li>
+      </ul>
+      <p>
+        The server sees your IP address for the duration of each connection, to
+        apply limits against abuse, and does not keep it. It does see when you
+        connect and how often you receive messages. What it cannot see is the
+        content: not the messages, the names, the files or group titles.
+      </p>
+      <p>
+        On KaiCorp Labs servers, connections come in through Cloudflare, which
+        sees your IP address and when you connect, like any network they cross.
+        What travels through it is end-to-end encrypted, so Cloudflare cannot
+        read it either.
+      </p>
+      <p>
+        If you turn on notification hints, the server pokes the address you
+        configure when your mailbox goes from empty to non-empty, with no
+        sender, size or content. It is off by default.
+      </p>
+
+    </div>
+  </section>
+  <section id="updates">
+    <div class="wrap prose">
+      <h2>Updates</h2>
+      <p>
+        The version you download from this website or from GitHub can check for
+        updates if you turn it on in Settings → Updates. It is off by default.
+        When it is on, it downloads a signed announcement from
+        <code>arveil.kaicorplabs.com</code> at most once a day, without sending
+        your version, your identity or cookies; the web server only sees the IP
+        address and time of that request. It never contacts your messaging
+        server for this.
+      </p>
+      <p>The Google Play version does not make this check: Google Play updates it.</p>
+
+    </div>
+  </section>
+  <section id="google-play">
+    <div class="wrap prose">
+      <h2>Google Play</h2>
+      <p>
+        If you install Arveil from Google Play, Google handles the download and
+        updates under its own
+        <a href="https://policies.google.com/privacy">privacy policy</a>, and
+        may share aggregated install statistics with the developer and, if you
+        allow it on your device, crash reports. Arveil includes no Google or
+        third-party library for analytics, advertising or copy protection.
+      </p>
+
+    </div>
+  </section>
+  <section id="website">
+    <div class="wrap prose">
+      <h2>This website</h2>
+      <p>
+        This website uses no cookies or analytics and loads nothing from third
+        parties. The server that hosts it keeps technical request logs (IP
+        address, time and page) that rotate automatically and are not analysed.
+      </p>
+
+    </div>
+  </section>
+  <section id="delete">
+    <div class="wrap prose">
+      <h2>Deleting your data</h2>
+      <p>
+        There is no account to close on any KaiCorp Labs server: your identity
+        is on your devices.
+      </p>
+      <ol>
+        <li>
+          <strong>On your device.</strong> Uninstall Arveil or clear its data
+          (on Android: Settings → Apps → Arveil → Storage → Clear data). This
+          deletes your identity, keys, contacts, conversations and files from
+          that device. Repeat on each linked device.
+        </li>
+        <li>
+          <strong>On the server.</strong> If KaiCorp Labs runs your server,
+          write to
+          <!--email_off--><a href="mailto:contact@kaicorplabs.com?subject=Delete%20my%20Arveil%20data">contact@kaicorplabs.com</a><!--/email_off-->
+          from any address, saying which invitation or server you used. We will
+          delete your membership, public keys, mailboxes and any encrypted
+          messages and files still waiting within 30 days, and confirm it. The
+          server's backups rotate, and deleted data leaves them within a few
+          weeks. If someone else runs your server, ask them.
+        </li>
+      </ol>
+      <p>
+        Messages other people have already received are on their devices, as
+        with any messaging app, and cannot be deleted from yours.
+      </p>
+
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap prose">
+      <h2>Contact</h2>
+      <p>
+        For any privacy question, write to
+        <!--email_off--><a href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com</a><!--/email_off-->.
+        A person reads it. For security issues, follow the
+        <a href="https://github.com/Ulzuhan/arveil/blob/main/SECURITY.md">security policy</a>.
+      </p>
+      <p class="later">Last updated: 27 September 2026.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Arveil is open source under the Apache 2.0 license.</p>
+    <ul>
+      <li><a href="https://github.com/Ulzuhan/arveil">Source code</a></li>
+      <li><a href="https://ulzuhan.github.io/arveil/">Documentation</a></li>
+      <li><a href="https://github.com/Ulzuhan/arveil/blob/main/SECURITY.md">Report a security issue</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/">Arveil home</a></li>
+    </ul>
+  </div>
+</footer>
+<footer class="kc-footer">
+  <div class="kc-in">
+    <a href="https://kaicorplabs.com/"><img src="/assets/img/kaicorp-mark-v3.png" alt="" width="18" height="18"><span>Made by <b>KaiCorp Labs</b></span></a>
+  </div>
+</footer>
+</body>
+</html>

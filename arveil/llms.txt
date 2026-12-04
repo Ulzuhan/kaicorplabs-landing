@@ -1,0 +1,21 @@
+# Arveil
+
+> Open-source (Apache-2.0), end-to-end encrypted messenger for families and small circles of trust. Each circle runs its own relay ("realm"); members need only the app and a one-time invitation. Experimental: not independently security audited.
+
+- Relay: one Go binary with SQLite and a data directory; container image, Docker Compose, rootless Podman or systemd. Reachable over LAN, a private network (e.g. Tailscale) or a public address through a tunnel.
+- Client: Flutter app on a Rust core (identity, MLS per RFC 9420 with one leaf per device, offline delivery, recovery). English and Spanish.
+- Platforms: Android 7.0+ (ARM64) and macOS 12+ (Apple silicon). Windows, Linux and iOS are planned, not built.
+- The relay cannot read messages, files, file names, group names or membership; it can see registered members and devices, IPs, timing, sizes and delivery mailboxes.
+- KaiCorp Labs does not run a public Arveil realm.
+
+## Pages
+
+- [Home](https://arveil.kaicorplabs.com/): what it is, how it works, downloads
+- [Install guide](https://arveil.kaicorplabs.com/install/): for people who were invited
+- [Spanish](https://arveil.kaicorplabs.com/es/)
+
+## Source and documentation
+
+- [Source code](https://github.com/Ulzuhan/arveil)
+- [Documentation](https://ulzuhan.github.io/arveil/)
+- [Threat model](https://ulzuhan.github.io/arveil/THREAT_MODEL/)

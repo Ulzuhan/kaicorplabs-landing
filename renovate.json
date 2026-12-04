@@ -1,0 +1,103 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "schedule": [
+    "before 7am on monday"
+  ],
+  "labels": [
+    "dependencias"
+  ],
+  "prConcurrentLimit": 3,
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "automergeStrategy": "squash",
+  "packageRules": [
+    {
+      "description": "La imagen base va anclada por digest (nginx:alpine es una etiqueta flotante): lo que sirve la web no cambia por debajo sin un PR que pase el CI.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "pinDigests": true
+    },
+    {
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "menores y parches"
+    },
+    {
+      "description": "Las Actions van en su propio grupo: un fallo de una no debe frenar a la imagen base.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "menores y parches de Actions"
+    },
+    {
+      "description": "Las imágenes base van en su propio grupo, por la misma razón.",
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "menores y parches de Docker"
+    },
+    {
+      "description": "Los runners nativos se quedan en ubuntu-24.04 y ubuntu-24.04-arm; el paso a otra LTS se decide a mano.",
+      "matchDatasources": [
+        "github-runners"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "AU-3: parches, menores y digests entran solos cuando pasa el CI obligatorio de main.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "AU-3: por debajo de 1.0 una menor puede romper. Van aparte y sin automerge, salvo Trivy.",
+      "matchCurrentVersion": "/^\\D*0\\./",
+      "matchPackageNames": [
+        "!aquasecurity/trivy",
+        "!aquasecurity/trivy-action"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "0.x, a revisar",
+      "automerge": false
+    },
+    {
+      "description": "AU-3: las mayores no abren PR hasta que se aprueban en el Dependency Dashboard, para que no llenen los huecos.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "labels": [
+      "seguridad"
+    ],
+    "schedule": [
+      "at any time"
+    ]
+  }
+}

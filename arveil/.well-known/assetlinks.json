@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.ulzuhan.arveil",
+      "sha256_cert_fingerprints": [
+        "E3:CA:47:A1:F3:D8:B5:2D:C6:AE:A6:31:07:39:9F:63:A0:92:A4:12:D5:44:D6:51:B3:EF:F6:7A:41:D2:56:BA",
+        "9B:17:22:AE:EE:96:94:BB:A0:4B:60:7F:54:68:AD:8E:C8:A4:E6:37:01:62:17:3B:3E:F5:DA:F4:91:4C:34:84"
+      ]
+    }
+  }
+]

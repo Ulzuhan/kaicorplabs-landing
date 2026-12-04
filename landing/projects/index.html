@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — six tools, built and run here · KaiCorp Labs</title>
+<meta name="description" content="The five open-source tools KaiCorp Labs builds and operates: shared expenses, dynamic QR codes, large file transfer, one-time secrets and image tools. Each with its own page, source and self-hosting guide.">
+<meta name="color-scheme" content="light dark">
+<script src="/assets/theme.js?v=130c25c0"></script>
+<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kaicorplabs.com/projects/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaicorplabs.com/projects/">
+<meta property="og:title" content="Projects · KaiCorp Labs">
+<meta property="og:description" content="Five open-source tools, built and operated on our own infrastructure.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
+<link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=430b6f18">
+</head>
+<body>
+<div class="bg"></div>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
+    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
+      <p class="kc-switcher-title">KaiCorp Labs</p>
+      <ul class="kc-switcher-list">
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
+      </ul>
+      <hr class="kc-switcher-sep">
+      <div class="kc-switcher-foot">
+        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
+        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
+      </div>
+    </nav>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+    <nav>
+      <a href="/#services" class="hide-xs">Services</a>
+      <a href="/projects/" class="hide-sm">Projects</a>
+      <a href="/privacy/" class="hide-sm">Privacy</a>
+      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <a href="/about/">About</a>
+      <a href="/account/" class="hide-sm">Account</a>
+      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
+      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:2rem">
+    <div class="wrap">
+      <p class="crumb"><a href="/">kaicorplabs.com</a> / projects</p>
+      <p class="eyebrow"><span class="n">01</span> The projects</p>
+      <h1 class="page-title">Six tools, built and run here.</h1>
+      <p class="lede">
+        Each one exists because we wanted it to. Each is open source, ships as
+        a container image anyone can run, and has its own page: what it solves,
+        what it stores, where it honestly ends.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="services" style="margin-top:0">
+        <article class="card">
+          <div class="split">
+            <div class="body">
+              <div class="row"><h2><a class="card-main" href="/projects/tabup/">TabUp</a></h2><span class="pill live">live</span></div>
+              <p>Shared expenses for trips and flatmates: who paid what, in any currency, and the fewest payments that settle it.</p>
+              <div class="row foot"><span class="host">tabup.kaicorplabs.com</span><a class="src" href="https://github.com/Ulzuhan/tabup" aria-label="TabUp source code on GitHub">source ↗</a></div>
+            </div>
+            <div class="shot"><img src="/assets/shots/tabup-v3.jpg" alt="TabUp showing balances between three people and how to settle them" loading="lazy" width="760" height="475" srcset="/assets/shots/tabup-v3-400.jpg 400w, /assets/shots/tabup-v3.jpg 760w" sizes="(max-width: 780px) 100vw, 50vw"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="/assets/shots/qrforge-v4.jpg" alt="QR-Forge showing a dynamic QR code and its destination" loading="lazy" width="760" height="475" srcset="/assets/shots/qrforge-v4-400.jpg 400w, /assets/shots/qrforge-v4.jpg 760w" sizes="(max-width: 780px) 100vw, 50vw"></div>
+          <div class="body">
+            <div class="row"><h2><a class="card-main" href="/projects/qr-forge/">QR-Forge</a></h2><span class="pill live">live</span></div>
+            <p>Print the code once, change where it points forever after. Scans counted by day and country — never by person.</p>
+            <div class="row foot"><span class="host">qr.kaicorplabs.com</span><a class="src" href="https://github.com/Ulzuhan/qr-forge" aria-label="QR-Forge source code on GitHub">source ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="/assets/shots/docdrop-v4.jpg" alt="DocDrop's home page: three files uploading, each with its remaining life and downloads left" loading="lazy" width="760" height="475" srcset="/assets/shots/docdrop-v4-400.jpg 400w, /assets/shots/docdrop-v4.jpg 760w" sizes="(max-width: 780px) 100vw, 50vw"></div>
+          <div class="body">
+            <div class="row"><h2><a class="card-main" href="/projects/docdrop/">DocDrop</a></h2><span class="pill live">live</span></div>
+            <p>Multi-gigabyte files, untouched and resumable, over links that expire when you say so.</p>
+            <div class="row foot"><span class="host">docdrop.kaicorplabs.com</span><a class="src" href="https://github.com/Ulzuhan/docdrop" aria-label="DocDrop source code on GitHub">source ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="/assets/shots/secretdrop-v4.jpg" alt="SecretDrop's home page: a password typed into the composer, before the link exists" loading="lazy" width="760" height="475" srcset="/assets/shots/secretdrop-v4-400.jpg 400w, /assets/shots/secretdrop-v4.jpg 760w" sizes="(max-width: 780px) 100vw, 50vw"></div>
+          <div class="body">
+            <div class="row"><h2><a class="card-main" href="/projects/secretdrop/">SecretDrop</a></h2><span class="pill live">live</span></div>
+            <p>One-time secrets, encrypted in your browser. The key never reaches the server; reading needs no account.</p>
+            <div class="row foot"><span class="host">secret.kaicorplabs.com</span><a class="src" href="https://github.com/Ulzuhan/secretdrop" aria-label="SecretDrop source code on GitHub">source ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="/assets/shots/pixelforge-v4.jpg" alt="Pixelforge's home page: a photo split by a draggable line, background still there on one side and gone on the other" loading="lazy" width="760" height="475" srcset="/assets/shots/pixelforge-v4-400.jpg 400w, /assets/shots/pixelforge-v4.jpg 760w" sizes="(max-width: 780px) 100vw, 50vw"></div>
+          <div class="body">
+            <div class="row"><h2><a class="card-main" href="/projects/pixelforge/">Pixelforge</a></h2><span class="pill live">live</span></div>
+            <p>Background removal and vectorisation on hardware we control. Full resolution, no watermark, nothing kept.</p>
+            <div class="row foot"><span class="host">pixel.kaicorplabs.com</span><a class="src" href="https://github.com/Ulzuhan/pixelforge" aria-label="Pixelforge source code on GitHub">source ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="/assets/shots/linkup-v5.jpg" alt="LinkUp showing a destination URL with its tracking parameters stripped" loading="lazy" width="760" height="475" srcset="/assets/shots/linkup-v5-400.jpg 400w, /assets/shots/linkup-v5.jpg 760w" sizes="(max-width: 780px) 100vw, 50vw"></div>
+          <div class="body">
+            <div class="row"><h2><a class="card-main" href="/projects/linkup/">LinkUp</a></h2><span class="pill live">live</span></div>
+            <p>Short links that strip the tracking and keep what the page needs. No address is read, so nobody is counted twice.</p>
+            <div class="row foot"><span class="host">link.kaicorplabs.com</span><a class="src" href="https://github.com/Ulzuhan/linkup" aria-label="LinkUp source code on GitHub">source ↗</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="prose" style="margin-top:2.6rem">
+        <p>
+          All six are MIT-licensed, release as container images built by CI
+          from tagged commits — scanned before publishing, with provenance and
+          an SBOM — and run here exactly as published. Using ours is by
+          invitation: open a service and ask for an account; a person approves it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow"><span class="n">02</span> Run it yourself</p>
+      <h2>Open source, with no instance of ours.</h2>
+      <p class="lede">
+        Not everything we build is a service we run. These projects are yours
+        to host: code, documentation and releases are public, and no KaiCorp
+        account is involved.
+      </p>
+      <div class="services">
+        <article class="card">
+          <div class="split">
+            <div class="body">
+              <div class="row"><h2><a class="card-main" href="https://ulzuhan.github.io/arveil/">Arveil</a></h2><span class="pill">self-hosted</span></div>
+              <p>An end-to-end encrypted messenger for families and small circles. One person runs the relay; everyone else needs only the app and an invitation. Experimental, Apache-2.0.</p>
+              <div class="row foot"><span class="host">ulzuhan.github.io/arveil</span><a class="src" href="https://github.com/Ulzuhan/arveil" aria-label="Arveil source code on GitHub">source ↗</a></div>
+            </div>
+            <div class="shot"><img src="/assets/shots/arveil-v1.jpg" alt="Arveil on the desktop: chat list, an open group conversation and its participants" loading="lazy" width="760" height="475" srcset="/assets/shots/arveil-v1-400.jpg 400w, /assets/shots/arveil-v1.jpg 760w" sizes="(max-width: 780px) 100vw, 50vw"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+        <p style="margin-top:.8rem;max-width:34ch;color:var(--text-3);font-size:.88rem">
+          Independent software, self-hosted on our own hardware since 2026.
+        </p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
+          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a class="link" href="/projects/">The projects</a></li>
+          <li><a class="link" href="/account/">Your account</a></li>
+          <li><a class="link" href="/for-teams/">For teams</a></li>
+          <li><a class="link" href="/about/">About the lab</a></li>
+          <li><a class="link" href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 KaiCorp Labs</span>
+      <span>Signal over noise</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/session.js?v=3325e19c" defer></script>
+</body>
+</html>

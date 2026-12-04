@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TabUp — self-hosted shared expense tracking · KaiCorp Labs</title>
+<meta name="description" content="Track shared expenses for trips and flatmates: who paid what, in any currency, and the fewest payments that settle it. Open source, self-hosted, no fintech upsell.">
+<meta name="color-scheme" content="light dark">
+<script src="/assets/theme.js?v=130c25c0"></script>
+<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kaicorplabs.com/projects/tabup/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaicorplabs.com/projects/tabup/">
+<meta property="og:title" content="TabUp · KaiCorp Labs">
+<meta property="og:description" content="Track shared expenses for trips and flatmates: who paid what, in any currency, and the fewest payments that settle it. Open source, self-hosted, no fintech upsell.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/shots/tabup-v3.jpg">
+<meta property="og:image:alt" content="TabUp showing balances between three people and how to settle them">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
+<link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=430b6f18">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TabUp",
+  "url": "https://tabup.kaicorplabs.com/",
+  "image": "https://kaicorplabs.com/assets/shots/tabup-v3.jpg",
+  "description": "Track shared expenses for trips and flatmates: who paid what, in any currency, and the fewest payments that settle it. Open source, self-hosted, no fintech upsell.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web browser",
+  "license": "https://github.com/Ulzuhan/tabup/blob/main/LICENSE",
+  "sameAs": ["https://github.com/Ulzuhan/tabup"],
+  "author": { "@type": "Organization", "name": "KaiCorp Labs", "url": "https://kaicorplabs.com/" }
+}
+</script>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
+    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
+      <p class="kc-switcher-title">KaiCorp Labs</p>
+      <ul class="kc-switcher-list">
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
+      </ul>
+      <hr class="kc-switcher-sep">
+      <div class="kc-switcher-foot">
+        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
+        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
+      </div>
+    </nav>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+    <nav>
+      <a href="/#services" class="hide-xs">Services</a>
+      <a href="/projects/" class="hide-sm">Projects</a>
+      <a href="/privacy/" class="hide-sm">Privacy</a>
+      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <a href="/about/">About</a>
+      <a href="/account/" class="hide-sm">Account</a>
+      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
+      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:2.5rem">
+    <div class="wrap">
+      <p class="crumb"><a href="/">kaicorplabs.com</a> / <a href="/projects/">projects</a> / tabup</p>
+      <p class="eyebrow"><span class="n">project</span> open source · self-hosted</p>
+      <h1 class="page-title">Shared expenses, settled — without a fintech app in the middle.</h1>
+      <p class="lede">Who paid what, in which currency, and the shortest set of payments that makes everyone even. Built for trips and flatmates, not for selling you a card.</p>
+      <div class="page-actions">
+        <a class="btn btn-primary" href="https://tabup.kaicorplabs.com">Open TabUp →</a>
+        <a class="btn btn-ghost" href="https://github.com/Ulzuhan/tabup">Source on GitHub</a>
+      </div>
+      <div class="page-shot"><img src="/assets/shots/tabup-v3.jpg" alt="TabUp showing balances between three people and how to settle them" width="760" height="475" srcset="/assets/shots/tabup-v3-400.jpg 400w, /assets/shots/tabup-v3.jpg 760w" sizes="(max-width: 1160px) 100vw, 1120px"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:1.5rem">
+    <div class="wrap">
+      <div class="how" style="margin-top:0">
+        <article>
+          <p class="k">The problem</p>
+          <h2>Group maths that never ends</h2>
+          <p>A week away leaves a trail of who-paid-whats across currencies. TabUp keeps the ledger and computes the minimal settlement, so the trip ends when the trip ends.</p>
+        </article>
+        <article>
+          <p class="k">Who it is for</p>
+          <h2>Trips, flatmates, small groups</h2>
+          <p>Anyone splitting real costs with real people. Receipts can be photographed at the table and stay attached to the expense.</p>
+        </article>
+        <article>
+          <p class="k">Your data</p>
+          <h2>Receipts stripped before they land</h2>
+          <p>Receipt photos are re-encoded on upload, which removes EXIF and GPS before anything touches disk. Accounts are its own (passwords hashed with scrypt) or any OIDC provider you point it at. Nothing is profiled, nothing is resold.</p>
+        </article>
+        <article>
+          <p class="k">Honest limits</p>
+          <h2>One instance, on purpose</h2>
+          <p>SQLite and in-process state mean a single instance — plenty for its job, not a SaaS fleet. Having a receipt read for you is <strong>off on our instance</strong>: the model that does it well does not fit on this machine, and we would rather not send your photo to somebody else's — see <a href="/privacy/" style="color:var(--cyan)">privacy</a>. Self-host it and you decide. Our instance is by invitation.</p>
+        </article>
+      </div>
+
+      <div class="prose">
+        <h2>Run your own copy</h2>
+        <p>Local accounts work out of the box — clone, compose up, and the first account created becomes the admin (create it before exposing the instance).</p>
+        <pre>docker pull ghcr.io/ulzuhan/tabup:latest
+# or: clone the repo and `docker compose up -d --build`
+# DEPLOYMENT.md in the repository covers the rest.</pre>
+        <p>The image is built from a tagged commit by CI, scanned for known
+        vulnerabilities before release, and published with provenance and an
+        SBOM. Or use ours: open <a href="https://tabup.kaicorplabs.com">tabup.kaicorplabs.com</a>
+        and ask for an account — a person approves it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+        <p style="margin-top:.8rem;max-width:34ch;color:var(--text-3);font-size:.88rem">
+          Independent software, self-hosted on our own hardware since 2026.
+        </p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a class="link" href="/projects/">The projects</a></li>
+          <li><a class="link" href="/account/">Your account</a></li>
+          <li><a class="link" href="/for-teams/">For teams</a></li>
+          <li><a class="link" href="/about/">About the lab</a></li>
+          <li><a class="link" href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 KaiCorp Labs</span>
+      <span>Signal over noise</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/session.js?v=3325e19c" defer></script>
+</body>
+</html>
