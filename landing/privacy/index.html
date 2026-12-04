@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy — what each tool stores, and where it lives · KaiCorp Labs</title>
-<meta name="description" content="What each of the six tools stores, what it never stores, how long it keeps it, and the cases where something leaves our own hardware. Written per tool, with the limits stated.">
+<meta name="description" content="What each tool stores, what it never stores, how long it keeps it, and the cases where something leaves our own hardware. Written per tool, with the limits stated.">
 <meta name="color-scheme" content="light dark">
 <script src="/assets/theme.js?v=130c25c0"></script>
 <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
@@ -42,6 +42,7 @@
         <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
         <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
         <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
+        <li><a href="/projects/trippanel/" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TripPanel</span><span class="kc-switcher-desc">Group travel itineraries</span></span></a></li>
       </ul>
       <hr class="kc-switcher-sep">
       <div class="kc-switcher-foot">
@@ -198,6 +199,28 @@
           </p>
           <a href="/projects/linkup/">What it stores in detail →</a>
         </article>
+
+        <article id="trippanel">
+          <p class="k">TripPanel</p>
+          <h3>Itineraries, names and tickets</h3>
+          <p>TripPanel stores trip membership, traveller names, booking details, uploaded originals and a history of changes. It reads PDFs and screenshots locally. A read-only link shows the shared itinerary, including car hire offices, cruise ports and sailing times. The person who adds a booking and the travellers on each leg can read that leg’s private details, such as their cabin number, key return instructions or an activity’s meeting point. When one ticket covers several legs, anyone assigned to one of those legs can download the whole ticket and see its shared booking reference. Only the person who pasted a multi-leg confirmation can reopen its full original text.</p>
+          <p>If your installation offers a mail connection, you can choose a folder for one trip. TripPanel stores its name, your mailbox username and an encrypted app password. It opens the folder in read-only mode to import messages into your personal trip inbox. You can read it on demand or every 15 minutes. Disconnecting removes the saved connection from the active database and leaves previously imported messages in your trip inbox.</p>
+          <p>If you upload several files together, only you can open the batch receipt. For 24 hours you can use it to resume the upload and review individual entries. It records file names, sizes, content fingerprints and links to your imports. Starting a batch clears expired receipts from the live database. Confirmed bookings keep their sources.</p>
+          <p>Tasks and packing items start out personal. If you share an item, trip members can see its name, assignee, date and status. Your offline itinerary includes the lists you can see. An offline change file records item identifiers, versions and check marks so you can review and apply them when you reconnect.</p>
+          <p>Only you can see your saved checklist templates. Applying a template makes its shared items visible to members of the trip you choose. When you duplicate a trip, you start as its only member. The original tickets, booking references, costs and invitations stay in the original trip.</p>
+          <p>Only you can see costs marked personal. Sharing a cost lets trip members see its description, date, amount, currency and any booking you link. You choose which costs to include in an HTML or ZIP download.</p>
+          <p>You choose which travel ideas to include in an offline HTML copy and whether to include their coordinates. You can edit your own ideas offline. The change file contains the original and edited values of the fields you changed. New ideas start out private when you import them.</p>
+          <p>If you choose to prepare schedule changes offline, your copy includes the dates, times and internal identifiers of bookings you can edit. The change file records the original and proposed values for the times or dates you changed, together with your reason. When you import the file, you can compare it with the current schedule and submit a proposal. Shared calendars and notifications use the approved schedule.</p>
+          <p>Trip notes start out private. Sharing a note lets other trip members read it. You decide which notes to download. If you edit one offline, the change file contains the revised text until you delete the file from your device.</p>
+          <p>Your browser can put the stops you choose in order by straight-line distance, even in a downloaded itinerary. The calculation runs on your device. You can save the proposed order as a text file. Shared itineraries and calendars keep the confirmed bookings.</p>
+          <p>The trip map opens with a built-in basemap. If you choose “Mostrar calles”, your browser asks the map provider named on the button’s notice for street tiles. The provider receives your IP address, the area in view and the site origin. Your browser adds stop names and markers locally. Downloaded maps use the built-in basemap.</p>
+          <p>A downloaded itinerary and any tickets you include stay on your device until you delete them. Revoking a link prevents further online access. If you subscribe to email reminders, our mail provider receives your verified address and the notification text. Booking references and tickets are excluded from those emails.</p>
+          <p>If you enable push notifications for a trip, we store your browser’s delivery address and encryption keys. Your browser’s push service receives an encrypted message and can see when it was sent. The lock screen shows a short reminder or change alert. Open the trip to see the booking details. You can turn these alerts off for each trip and device.</p>
+          <p>You can keep an operator’s Apple Wallet pass or Google Wallet link for a booking assigned to you. Only you can open it from TripPanel. Personal passes stay out of shared itineraries, calendars and trip downloads. Opening your Google Wallet link takes you to Google. Removing a pass from TripPanel leaves any copies on your devices under your control.</p>
+          <p>Your personal flight history brings together the flights assigned to you across your trips. Only you can see whether you marked a flight as taken or missed. TripPanel calculates your statistics locally using the bookings and any departure and arrival coordinates already saved.</p>
+          <p>When you open a flight status link, FlightStats receives the flight number and departure date, or Flightradar24 receives the flight number. The Skyscanner link opens a blank search. These links leave out your name and booking reference.</p>
+          <a href="https://trippanel.kaicorplabs.com/demo">Explore the sample trip →</a>
+        </article>
       </div>
     </div>
   </section>
@@ -207,7 +230,7 @@
       <div class="prose">
         <h2>Your account</h2>
         <p>
-          One sign-in covers the six tools. It holds your email address, the
+          One sign-in covers the hosted tools. It holds your email address, the
           name you chose, your password as a hash — never the password itself —
           and your second-factor settings. Each tool also keeps a small copy of
           your identity so it can put your name next to your things.
@@ -224,7 +247,7 @@
         <p>
           <strong>Email.</strong> Messages about your account — the request, the
           approval, a password reset — are delivered by an email provider, which
-          therefore sees the address and the message. Mail written to us is
+          therefore sees the address and the message. The same applies to the optional TripPanel reminders. Mail written to us is
           routed to a mailbox held with a mail provider, like anybody's.
         </p>
         <p>
@@ -293,6 +316,7 @@
           <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
           <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
           <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="/projects/trippanel/">TripPanel</a></li>
           <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
           <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
           <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>

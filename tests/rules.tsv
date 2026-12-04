@@ -68,9 +68,11 @@ kaicorplabs.com	/projects/pixelforge/	200	+page	body=@landing/projects/pixelforg
 kaicorplabs.com	/projects/qr-forge/	200	+page	body=@landing/projects/qr-forge/index.html
 kaicorplabs.com	/projects/secretdrop/	200	+page	body=@landing/projects/secretdrop/index.html
 kaicorplabs.com	/projects/tabup/	200	+page	body=@landing/projects/tabup/index.html
+kaicorplabs.com	/projects/trippanel/	200	+page	body=@landing/projects/trippanel/index.html	body~https://trippanel.kaicorplabs.com/demo	body~https://trippanel.kaicorplabs.com/?crear=1
 kaicorplabs.com	/projects	301	+page	header:Location=/projects/
 kaicorplabs.com	/about?ci=1	301	+page	header:Location=/about/?ci=1
 kaicorplabs.com	/projects/tabup?ci=1	301	+page	header:Location=/projects/tabup/?ci=1
+kaicorplabs.com	/projects/trippanel?ci=1	301	+page	header:Location=/projects/trippanel/?ci=1
 kaicorplabs.com	/no-such-page-ci	404	+page	body=@landing/404.html
 kaicorplabs.com	/projects/no-such-project/	404	+page	body=@landing/404.html
 kaicorplabs.com	/404.html	404	+page	body=@landing/404.html
@@ -82,6 +84,8 @@ kaicorplabs.com	/llms.txt	200	+file	header:Content-Type=text/plain	body=@landing
 kaicorplabs.com	/.well-known/security.txt	200	+file	header:Content-Type=text/plain	body=@landing/.well-known/security.txt
 
 # kaicorplabs.com: static assets, a year and immutable, with the same security headers.
+kaicorplabs.com	/assets/shots/trippanel-v1.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/shots/trippanel-v1.jpg
+kaicorplabs.com	/assets/shots/trippanel-v1-400.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/shots/trippanel-v1-400.jpg
 kaicorplabs.com	/assets/site.css	200	+asset	header:Content-Type=text/css	body=@landing/assets/site.css
 kaicorplabs.com	/assets/site.css?v=ci	200	+asset	header:Content-Type=text/css	body=@landing/assets/site.css
 kaicorplabs.com	/assets/session.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/session.js
