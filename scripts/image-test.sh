@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Functional test of one image on this machine's architecture: run it the way it is meant to run
-# (read-only root filesystem, tmpfs for nginx's cache, its pid file and /tmp), `nginx -t` inside
-# it, every row of the rules table, nothing critical in its log, and a clean stop.
+# Functional test of one image on this machine's architecture: run it the way it is deployed
+# (every capability dropped, no new privileges, read-only root filesystem, one tmpfs at /tmp,
+# memory and process limits), check it runs as uid 101, `nginx -t` inside it, every row of the
+# rules table, nothing critical in its log, and a clean stop.
 #
 #   image-test.sh IMAGE RULES_FILE CONTENT_ROOT
 #
 # IMAGE is a local image ID (sha256:...) or a ghcr.io/ulzuhan/kaicorplabs-landing reference pinned
 # by digest, pulled for this platform first. CONTENT_ROOT is the tree the image was built from
-# (see scripts/check-rules.sh). The container publishes port 80 on a random loopback port only.
+# (see scripts/check-rules.sh). The container publishes port 8080 on a random loopback port only.
 set -euo pipefail
 die() { echo "LANDING_TEST_FAIL $*" >&2; exit 2; }
 
@@ -38,18 +39,18 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# The runtime contract: nothing is written outside these three tmpfs mounts.
+# The runtime contract, the same hardening the deployment applies to every container: no
+# capabilities, no new privileges, a read-only root, and nothing written outside the /tmp tmpfs.
 cid=$(docker run --detach --pull never --platform "$platform" --read-only \
-  --tmpfs /var/cache/nginx:rw,noexec,nosuid,nodev,size=16m \
-  --tmpfs /run:rw,noexec,nosuid,nodev,size=1m \
-  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
-  --security-opt no-new-privileges --memory 128m --pids-limit 64 \
-  --publish 127.0.0.1::80 "$image")
+  --cap-drop ALL --security-opt no-new-privileges \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 \
+  --memory 128m --pids-limit 64 \
+  --publish 127.0.0.1::8080 "$image")
 [[ $cid =~ ^[0-9a-f]{64}$ ]] || die "unexpected container ID"
 [[ $(docker inspect "$cid" --format '{{.HostConfig.ReadonlyRootfs}}') == true ]] || die "root filesystem is not read-only"
-address=$(docker port "$cid" 80/tcp | head -n 1)
+address=$(docker port "$cid" 8080/tcp | head -n 1)
 port=${address##*:}
-[[ $port =~ ^[0-9]+$ ]] || die "port 80 is not published"
+[[ $port =~ ^[0-9]+$ ]] || die "port 8080 is not published"
 base=http://127.0.0.1:$port
 
 ready=
@@ -61,6 +62,7 @@ done
 [[ $ready == y ]] || die "not serving after 30 s"
 
 printf 'LANDING_TEST_BEGIN platform=%s image=%s\n' "$platform" "$image"
+[[ $(docker exec "$cid" id -u) == 101 ]] || die "nginx does not run as uid 101"
 docker exec "$cid" nginx -t
 if docker exec "$cid" touch /usr/share/nginx/landing/.write-probe 2>/dev/null; then
   die "the served content is writable"

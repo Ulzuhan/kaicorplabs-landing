@@ -120,8 +120,9 @@ jobs:
             io.kaicorp.landing.rollback-image=${{ needs.previous.outputs.image }}
           no-cache: true
 
-      # Read-only root and tmpfs mounts, `nginx -t` inside the container, every row of the
-      # rules table with curl and its Host header, nothing critical in the log, a clean stop.
+      # The deployment's hardening (no capabilities, no new privileges, read-only root, a /tmp
+      # tmpfs), uid 101, `nginx -t` inside the container, every row of the rules table with curl
+      # and its Host header, nothing critical in the log, a clean stop.
       - name: Functional test
         run: |
           bash scripts/image-test.sh "$(docker image inspect landing-candidate:ci --format '{{.Id}}')" \

@@ -2,6 +2,7 @@
 *
 !landing/
 !arveil/
+!nginx/nginx.conf
 !nginx/kaicorplabs.conf
 !nginx/arveil/*.conf
 
