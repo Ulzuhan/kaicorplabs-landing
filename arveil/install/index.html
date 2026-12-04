@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Arveil — a step-by-step guide</title>
+<meta name="description" content="Someone invited you to Arveil. How to install the app on Android or macOS, join with your invitation, keep your identity safe and update without losing anything.">
+<link rel="canonical" href="https://arveil.kaicorplabs.com/install/">
+<link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/install/">
+<link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/instalar/">
+<link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/install/">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1413" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Arveil">
+<meta property="og:title" content="Install Arveil — a step-by-step guide">
+<meta property="og:description" content="Someone invited you to Arveil. Install the app, join with your invitation and keep your identity safe.">
+<meta property="og:url" content="https://arveil.kaicorplabs.com/install/">
+<meta property="og:image" content="https://arveil.kaicorplabs.com/assets/img/og-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-v1.png">
+<link rel="preload" href="/assets/fonts/newsreader-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrumentsans-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/arveil.css?v=b84b7a89">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/arveil-icon-v1.svg" alt="" width="32" height="32"> Arveil</a>
+    <nav aria-label="Main">
+      <a href="/#how" class="hide-sm">How it works</a>
+      <a href="/#download" class="hide-xs">Download</a>
+      <a href="/install/" class="hide-sm" aria-current="page">Install guide</a>
+      <a href="https://ulzuhan.github.io/arveil/" class="hide-sm">Docs</a>
+      <a href="https://github.com/Ulzuhan/arveil" class="hide-sm">GitHub</a>
+      <a href="/es/instalar/" class="lang" hreflang="es" lang="es">Español</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap prose">
+      <p class="crumb"><a href="/">Arveil</a> / Install guide</p>
+      <p class="eyebrow">Someone invited you</p>
+      <h1>Install Arveil in ten minutes.</h1>
+      <p class="lede">
+        You need the app and a private invitation link from the person who
+        invited you. Keep that link: after installing, open it again to
+        review the invitation and start your conversation.
+      </p>
+      <ul class="toc">
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#android">Android</a></li>
+        <li><a href="#macos">Mac</a></li>
+        <li><a href="#kit">Keep your identity safe</a></li>
+        <li><a href="#update">Updating</a></li>
+        <li><a href="#help">If something goes wrong</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="before">
+    <div class="wrap prose">
+      <h2>Before you start</h2>
+      <p>Ask for a personal invitation link, or scan its QR in Arveil. It includes the server details and the inviter's contact. With a compatible version, accepting creates your own identity and prepares a conversation with them.</p>
+      <p>Keep the link private. It can be used once by whoever accepts it first and normally expires after seven days. A name in an invitation is not proof of identity; verify your contact separately.</p>
+      <p>If the app says the code needs a newer version, update first. Older invitations still work through the separate option for server details and an invitation code; they do not add the inviter as a contact.</p>
+      <p>
+        Your phone or Mac also has to be able to reach their relay. If it is on
+        a private network, they will tell you what to set up first.
+      </p>
+      <p class="warn" role="note">
+        Arveil is experimental and has not been independently audited yet.
+        It is fine for trying out with family and friends; don't rely on it
+        alone for anything sensitive.
+      </p>
+    </div>
+  </section>
+
+  <section id="android">
+    <div class="wrap prose">
+      <h2>On Android</h2>
+      <p>Android 7.0 or later, on a 64-bit ARM phone (nearly every phone from the last several years).</p>
+      <p>If your Google account has access to the Google Play test, install through its testing link and keep using Play for updates. Accepting an Arveil invitation does not grant access to that test. Otherwise, use the direct APK:</p>
+      <ol class="steps">
+        <li>On your phone, download the Android file (<code>.apk</code>) from the <a href="/#download">download section</a>.</li>
+        <li>Open the downloaded file. Android will ask whether your browser or file manager may <span class="ui">install unknown apps</span>: allow it for that app. You can switch it off again afterwards.</li>
+        <li>Android may warn you that the app does not come from Google Play. That is expected for the direct APK. Choose <span class="ui">Install</span>.</li>
+        <li>Open Arveil and choose <span class="ui">Open profile</span>. Return to your original invitation link and choose <span class="ui">Open in Arveil</span>. You can also paste the link or scan the QR from the invitation screen.</li>
+        <li>Review who is inviting you and the server, then accept. Opening a link alone does not join the server. Your identity is independent and no previous messages are copied.</li>
+        <li>Save your identity kit when the app offers it (<a href="#kit">why it matters</a>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="macos">
+    <div class="wrap prose">
+      <h2>On a Mac</h2>
+      <p>macOS 12 or later, on a Mac with Apple silicon (M1 or newer). Intel Macs are not supported.</p>
+      <ol class="steps">
+        <li>Download the Mac file (<code>.zip</code>) from the <a href="/#download">download section</a> and open it.</li>
+        <li>Drag <strong>Arveil</strong> into your <strong>Applications</strong> folder.</li>
+        <li>Open it. The first time, macOS will warn you and refuse, because the app is not notarised by Apple (that costs a paid developer account). Go to <span class="ui">System Settings → Privacy &amp; Security</span>, scroll down and choose <span class="ui">Open Anyway</span> for Arveil. <a href="https://support.apple.com/guide/mac-help/mh40616/mac">Apple explains it here</a>.</li>
+        <li>Choose <span class="ui">Open profile</span>. If macOS asks whether Arveil may use your keychain, allow it: that is where the key to your profile is kept.</li>
+        <li>Return to the invitation link and choose <span class="ui">Open in Arveil</span>, or paste the link in the invitation screen. Review it and accept to join the server and prepare your conversation.</li>
+        <li>Save your identity kit when the app offers it.</li>
+      </ol>
+      <p>Already using Arveil on your phone? Choose <span class="ui">Link with my other device</span> instead of an invitation, and follow the steps on both screens.</p>
+      <p>Do you use <a href="https://brew.sh">Homebrew</a>? It installs and updates the same app:</p>
+      <pre><code>brew tap kaicorplabs/tap
+brew trust kaicorplabs/tap
+brew install --cask arveil</code></pre>
+    </div>
+  </section>
+
+  <section id="kit">
+    <div class="wrap prose">
+      <h2>Keep your identity safe</h2>
+      <p>
+        Your identity lives on your device, not on the server. That is what
+        keeps it private, and it also means that if you lose your only device,
+        the server cannot give it back to you.
+      </p>
+      <p>
+        So save the <strong>identity kit</strong> when the app offers it: an
+        encrypted file plus a key. Keep the file somewhere safe and the key
+        somewhere else, such as a password manager or on paper. Linking a
+        second device (a phone and a Mac, for example) protects you too.
+      </p>
+    </div>
+  </section>
+
+  <section id="update">
+    <div class="wrap prose">
+      <h2>Updating</h2>
+      <p class="warn" role="note">
+        <strong>Never uninstall Arveil to update it, and never clear its
+        storage.</strong> That deletes your profile and the keys on this device.
+      </p>
+      <p>
+        <strong>Android:</strong> from beta 1, <span class="ui">Settings →
+        Updates</span> can look for a new version, check that it is genuine and
+        hand it to Android, which asks you to confirm. You can also let it look
+        once a day when you open the app. Or download the new <code>.apk</code>,
+        open it and choose <span class="ui">Update</span>. Either way it
+        installs over the old one and keeps everything.
+      </p>
+      <p>
+        <strong>Mac:</strong> quit Arveil, replace the app in Applications with
+        the new one and open it again. With Homebrew, run
+        <code>brew upgrade --cask arveil</code>.
+      </p>
+      <p>Don't go back to an older version once you have opened a newer one.</p>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap prose">
+      <h2>If something goes wrong</h2>
+      <p>
+        Tell the person who invited you. In the app, <span class="ui">Settings →
+        Diagnostics → Save report</span> creates a report without secrets or
+        anything that identifies you, which you can send them.
+      </p>
+      <details>
+        <summary>For the technically minded: check your download</summary>
+        <p>Each release on GitHub lists SHA-256 checksums. Compare them before installing:</p>
+        <pre><code>shasum -a 256 --check SHA256SUMS-clients.txt</code></pre>
+        <p>Details, and how to build it yourself, in the <a href="https://ulzuhan.github.io/arveil/INSTALLATION/">installation guide</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Arveil is open source under the Apache 2.0 licence.</p>
+    <ul>
+      <li><a href="https://github.com/Ulzuhan/arveil">Source code</a></li>
+      <li><a href="https://ulzuhan.github.io/arveil/">Documentation</a></li>
+      <li><a href="https://github.com/Ulzuhan/arveil/blob/main/SECURITY.md">Report a security issue</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/">Arveil home</a></li>
+    </ul>
+  </div>
+</footer>
+<footer class="kc-footer">
+  <div class="kc-in">
+    <a href="https://kaicorplabs.com/"><img src="/assets/img/kaicorp-mark-v3.png" alt="" width="18" height="18"><span>Built by <b>KaiCorp Labs</b></span></a>
+  </div>
+</footer>
+</body>
+</html>

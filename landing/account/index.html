@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your account — ask for a tool, manage your sign-in · KaiCorp Labs</title>
+<meta name="description" content="One account works across all six tools, and access is asked for one tool at a time. Where to ask, where to change your password, and what happens to a request.">
+<meta name="color-scheme" content="light dark">
+<script src="/assets/theme.js?v=130c25c0"></script>
+<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kaicorplabs.com/account/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaicorplabs.com/account/">
+<meta property="og:title" content="Your account · KaiCorp Labs">
+<meta property="og:description" content="One identity across the six tools, asked for one at a time and read by a person.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
+<link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=430b6f18">
+</head>
+<body>
+<div class="bg"></div>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
+    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
+      <p class="kc-switcher-title">KaiCorp Labs</p>
+      <ul class="kc-switcher-list">
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
+      </ul>
+      <hr class="kc-switcher-sep">
+      <div class="kc-switcher-foot">
+        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
+        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
+      </div>
+    </nav>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+    <nav>
+      <a href="/#services" class="hide-xs">Services</a>
+      <a href="/projects/" class="hide-sm">Projects</a>
+      <a href="/privacy/" class="hide-sm">Privacy</a>
+      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <a href="/about/">About</a>
+      <a href="/account/" class="hide-sm">Account</a>
+      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
+      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:2rem">
+    <div class="wrap">
+      <p class="crumb"><a href="/">kaicorplabs.com</a> / account</p>
+      <p class="eyebrow"><span class="n">04</span> Your account</p>
+      <h1 class="page-title">One account. Six tools. Asked for one at a time.</h1>
+      <p class="lede">
+        The same sign-in works across everything here. Getting in the first
+        time is a decision somebody makes about you, once: a person reads the
+        request and answers. After that the tools are yours to take — ask for
+        another and it opens straight away.
+      </p>
+      <div class="page-actions">
+        <a class="btn btn-primary" href="https://account.kaicorplabs.com/registro">Create an account →</a>
+        <a class="btn btn-ghost" href="https://account.kaicorplabs.com/entrar">Sign in</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Ask for a tool</h2>
+      <p class="lede" style="margin-bottom:0">
+        Pick the one you need. Every request goes through
+        <a href="https://account.kaicorplabs.com/">account.kaicorplabs.com</a>,
+        the one door for all of them: if you already have an account, the same
+        door is how you ask for another, and you will not end up with a second
+        identity.
+      </p>
+
+      <div class="how">
+        <article>
+          <p class="k">Shared expenses</p>
+          <h3>TabUp</h3>
+          <p>
+            Who paid what on a trip or in a flat, in any currency, and the
+            fewest payments that settle it.
+          </p>
+          <a href="https://account.kaicorplabs.com/">Ask for access ↗</a>
+        </article>
+
+        <article>
+          <p class="k">Dynamic QR codes</p>
+          <h3>QR-Forge</h3>
+          <p>
+            Print the code once and change where it points afterwards. Scans
+            counted by day and country, never by person.
+          </p>
+          <a href="https://account.kaicorplabs.com/">Ask for access ↗</a>
+        </article>
+
+        <article>
+          <p class="k">Large files</p>
+          <h3>DocDrop</h3>
+          <p>
+            Multi-gigabyte transfers over links that expire when you say so.
+            Downloading what somebody sent you needs no account.
+          </p>
+          <a href="https://account.kaicorplabs.com/">Ask for access ↗</a>
+        </article>
+
+        <article>
+          <p class="k">One-time secrets</p>
+          <h3>SecretDrop</h3>
+          <p>
+            A password or a key that deletes itself once read, encrypted in your
+            browser. Reading one needs no account either.
+          </p>
+          <a href="https://account.kaicorplabs.com/">Ask for access ↗</a>
+        </article>
+
+        <article>
+          <p class="k">Images</p>
+          <h3>Pixelforge</h3>
+          <p>
+            Cut the background out of a photo, or turn a logo into a vector that
+            scales to a billboard. Your images stay on this hardware.
+          </p>
+          <a href="https://account.kaicorplabs.com/">Ask for access ↗</a>
+        </article>
+
+        <article>
+          <p class="k">Links</p>
+          <h3>LinkUp</h3>
+          <p>
+            Short links that strip the tracking parameters and keep the ones the
+            page needs. Nobody who clicks is identified — not even by us.
+          </p>
+          <a href="https://account.kaicorplabs.com/">Ask for access ↗</a>
+        </article>
+
+        <article>
+          <p class="k">What happens next</p>
+          <h3>Once, by a person</h3>
+          <p>
+            The first time: a name, an address, a password, and then it waits
+            while somebody reads it — no automatic approval, no queue to jump.
+            You get an email when it is done. Every tool you ask for after that
+            is instant.
+          </p>
+          <a href="/projects/">See what each one does →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Already have an account</h2>
+        <p>
+          Your password, your second factor and the tools you are signed in to
+          live in one place, shared by the six tools:
+          <a href="https://account.kaicorplabs.com/">account.kaicorplabs.com</a>.
+          Changing something there changes it everywhere, and signing out of a
+          tool there ends its session at once.
+        </p>
+      </div>
+
+      <div class="actions" style="margin-top:1.6rem">
+        <a class="btn btn-primary" href="https://account.kaicorplabs.com/cuenta">Manage your account ↗</a>
+        <a class="btn btn-ghost" href="https://account.kaicorplabs.com/recuperar">Forgot your password ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="second-factor" style="padding-top:0">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Add a second factor</h2>
+        <p>
+          A <strong>passkey</strong> is your phone or computer proving it is you:
+          a fingerprint, your face or the device PIN, or a security key. Nothing
+          to type and nothing to phish. An <strong>authenticator app</strong> is
+          the other option: a six-digit code that changes every thirty seconds.
+          With either, a leaked password alone opens nothing.
+        </p>
+        <p>
+          Adding one takes a minute and does not replace your password: you keep
+          signing in the way you already do, with the passkey or the code as the
+          second step. You can have both, and remove them whenever you like,
+          from the same page.
+        </p>
+      </div>
+
+      <div class="actions" style="margin-top:1.6rem">
+        <a class="btn btn-primary" href="https://account.kaicorplabs.com/cuenta">Add a second factor ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What we do not do</h2>
+        <p>
+          There is no open signup, no waiting list that exists to collect
+          addresses, and nothing to upgrade to. Asking is a form and an answer,
+          not a funnel.
+        </p>
+        <p>
+          And we do not make you wait twice. The question a person answers is
+          whether to let <em>you</em> in, and it gets asked once; whether you
+          then also want the file transfer or the QR codes is not a second
+          decision about you, it is you picking up a tool. Access is still
+          granted one tool at a time — nothing is handed over that you did not
+          ask for — but asking, after the first time, is the whole procedure.
+        </p>
+        <p>
+          If somebody shared a file or a secret with you, you do not need any of
+          this — open their link and it works. Accounts are for creating things,
+          not for reading what was sent to you. What each tool stores, and for
+          how long, is written down in
+          <a href="/projects/">its own page</a> and in its
+          <a href="https://github.com/Ulzuhan">source</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+        <p style="margin-top:.8rem;max-width:34ch;color:var(--text-3);font-size:.88rem">
+          Independent software, self-hosted on our own hardware since 2026.
+        </p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
+          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a class="link" href="/projects/">The projects</a></li>
+          <li><a class="link" href="/account/">Your account</a></li>
+          <li><a class="link" href="/for-teams/">For teams</a></li>
+          <li><a class="link" href="/about/">About the lab</a></li>
+          <li><a class="link" href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/session.js?v=3325e19c" defer></script>
+</body>
+</html>

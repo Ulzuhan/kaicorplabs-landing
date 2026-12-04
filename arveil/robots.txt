@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arveil.kaicorplabs.com/sitemap.xml

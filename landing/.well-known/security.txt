@@ -1,0 +1,21 @@
+# Cómo avisarnos de un fallo de seguridad. RFC 9116.
+#
+# Este fichero existe para que quien encuentre algo sepa a dónde escribir sin
+# tener que buscarlo: sin él, lo normal es que no avise, o que lo publique.
+
+Contact: mailto:contact@kaicorplabs.com
+Expires: 2027-08-30T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://kaicorplabs.com/.well-known/security.txt
+
+# Qué cubre: kaicorplabs.com y los seis servicios que sirve
+# (tabup, docdrop, secret, qr, pixel, link).
+#
+# Qué agradecemos en el aviso: qué hiciste, qué obtuviste y desde dónde.
+# Un enlace o una captura ahorran horas.
+#
+# Qué NO hace falta pedir permiso para hacer: mirar cabeceras, leer el
+# JavaScript que servimos, probar un enlace caducado.
+# Qué preferimos que NO hagas: fuerza bruta, denegación de servicio, ni
+# probar con datos de otra persona. Si necesitas una cuenta para probar algo,
+# pídela y te la damos.

@@ -1,0 +1,11 @@
+# Allowlist: the build context is exactly what the Dockerfile copies, nothing else.
+*
+!landing/
+!arveil/
+!nginx/kaicorplabs.conf
+!nginx/arveil/*.conf
+
+# Never editor or system leftovers, even inside the allowed directories.
+**/.DS_Store
+**/*.swp
+**/*~

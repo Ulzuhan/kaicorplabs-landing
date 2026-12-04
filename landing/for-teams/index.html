@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For teams — run these tools in your organisation · KaiCorp Labs</title>
+<meta name="description" content="Three ways to use these tools in an organisation: self-host them for free, use our instance by invitation, or have them deployed and maintained on your own infrastructure by Hesperia Labs.">
+<meta name="color-scheme" content="light dark">
+<script src="/assets/theme.js?v=130c25c0"></script>
+<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kaicorplabs.com/for-teams/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaicorplabs.com/for-teams/">
+<meta property="og:title" content="For teams · KaiCorp Labs">
+<meta property="og:description" content="Self-host them, use ours, or have them deployed on your own infrastructure and kept running.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
+<link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=430b6f18">
+</head>
+<body>
+<div class="bg"></div>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
+    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
+      <p class="kc-switcher-title">KaiCorp Labs</p>
+      <ul class="kc-switcher-list">
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
+      </ul>
+      <hr class="kc-switcher-sep">
+      <div class="kc-switcher-foot">
+        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
+        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
+      </div>
+    </nav>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+    <nav>
+      <a href="/#services" class="hide-xs">Services</a>
+      <a href="/projects/" class="hide-sm">Projects</a>
+      <a href="/privacy/" class="hide-sm">Privacy</a>
+      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <a href="/about/">About</a>
+      <a href="/account/" class="hide-sm">Account</a>
+      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
+      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:2rem">
+    <div class="wrap">
+      <p class="crumb"><a href="/">kaicorplabs.com</a> / for teams</p>
+      <p class="eyebrow"><span class="n">03</span> In your organisation</p>
+      <h1 class="page-title">Three ways to run these tools at work.</h1>
+      <p class="lede">
+        Everything here is open source and free to run yourself — that is the
+        point, and it does not change. What follows is for when a team needs one
+        of these tools and has to answer to someone about where the data lives.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="how" style="margin-top:0">
+        <article>
+          <p class="k">Option one · free</p>
+          <h2>Run it yourself</h2>
+          <p>
+            Every service publishes a container image built by CI from a tagged
+            commit, scanned for known vulnerabilities before release and shipped
+            with provenance and an SBOM. Pull it, point it at your identity
+            provider, and it is yours — no licence, no seat count, no call with
+            us. Each project page has the exact command.
+          </p>
+        </article>
+        <article>
+          <p class="k">Option two · by invitation</p>
+          <h2>Use our instance</h2>
+          <p>
+            The six services we run are open to people we approve one at a
+            time. Fine for individuals and small groups who trust us with what
+            they store. It is not sold, has no uptime guarantee, and we would
+            not recommend it for anything your organisation depends on.
+          </p>
+        </article>
+        <article>
+          <p class="k">Option three · commercial</p>
+          <h2>Have it deployed and kept running</h2>
+          <p>
+            On your own servers or your own cloud tenancy: installed,
+            integrated with your identity provider, backed up, monitored and
+            kept up to date as new versions ship. The data never leaves your
+            infrastructure — which is the entire reason most teams end up here.
+          </p>
+        </article>
+        <article>
+          <p class="k">Who does it</p>
+          <h2>Hesperia Labs</h2>
+          <p>
+            The commercial work is delivered by
+            <a href="https://hesperialabs.com/">Hesperia Labs</a>, which builds
+            local-first infrastructure for organisations that cannot send
+            sensitive data to a third party. Same principle as everything on
+            this site, with a company, a contract and a response time behind it.
+          </p>
+        </article>
+      </div>
+
+      <div class="prose">
+        <h2>What a deployment actually includes</h2>
+        <ul>
+          <li>Installation on infrastructure you own, or a tenancy you control.</li>
+          <li>Single sign-on against your existing identity provider — any standard OIDC one.</li>
+          <li>Backups, with a restore that has been tested rather than assumed.</li>
+          <li>Changes to the tool itself, when what you need is close to what it does.</li>
+          <li>The keys, at the end of it. It runs on your infrastructure and you can run it without us.</li>
+        </ul>
+
+        <p>
+          What happens after that is a conversation, not a package. Some teams
+          take the keys and run it themselves — that is a perfectly good ending,
+          and the reason everything here is open source. Others would rather we
+          kept it updated as new versions ship, and had somewhere to write when
+          something breaks. That part is agreed per engagement, with a response
+          time written into the contract rather than advertised on a page.
+        </p>
+
+        <h2>Beyond what is published</h2>
+        <p>
+          The six tools ship as a single instance on SQLite because that is the
+          right shape for a homelab or a team — a deliberate choice for how they
+          are published, not a ceiling we ran into. A larger deployment gets the
+          architecture it needs: a different database, work split across
+          machines, redundancy, whatever the load and the audit actually
+          require. The published code is where we start from, not where we stop.
+        </p>
+        <p>
+          That work happens here first. These six tools run on our own hardware,
+          on the same images, the same compose files and the same deploy-and-roll-back
+          procedure we would hand you — so when something needs to change, it gets
+          built and broken and fixed on our machine before it goes anywhere near
+          yours. A deployment on your servers is not a first attempt at a new
+          shape; it is the shape we already run.
+        </p>
+        <p>
+          And this portfolio is not a catalogue. If what you need is one of these
+          with real changes, an integration with systems you already run, or a
+          tool that does not exist here at all — that is ordinary work for us.
+          Ask.
+        </p>
+
+        <h2>Get in touch</h2>
+        <p>
+          Tell us which tool, roughly how many people, and what constraint you
+          are working under — a regulation, an audit, a data residency rule, or
+          simply not wanting your files on somebody else's server. Write to
+          <!--email_off--><a href="mailto:contact@kaicorplabs.com?subject=Deployment%20enquiry">contact@kaicorplabs.com</a><!--/email_off-->
+          and a person reads it.
+        </p>
+      </div>
+
+      <div class="page-actions">
+        <!--email_off--><a class="btn btn-primary" href="mailto:contact@kaicorplabs.com?subject=Deployment%20enquiry">Write to us →</a><!--/email_off-->
+        <a class="btn btn-ghost" href="/projects/">See the tools first</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
+        <p style="margin-top:.8rem;max-width:34ch;color:var(--text-3);font-size:.88rem">
+          Independent software, self-hosted on our own hardware since 2026.
+        </p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a class="link" href="/projects/">The projects</a></li>
+          <li><a class="link" href="/account/">Your account</a></li>
+          <li><a class="link" href="/for-teams/">For teams</a></li>
+          <li><a class="link" href="/about/">About the lab</a></li>
+          <li><a class="link" href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 KaiCorp Labs</span>
+      <span>Signal over noise</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/session.js?v=3325e19c" defer></script>
+</body>
+</html>

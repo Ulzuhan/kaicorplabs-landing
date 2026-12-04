@@ -1,0 +1,128 @@
+# What the image answers, one request per row. scripts/check-rules.sh sends each row to a running
+# container with curl and the row's Host header, and scripts/image-test.sh runs it on every build,
+# on both architectures. Rows come from nginx/kaicorplabs.conf and nginx/arveil/*.conf: change them
+# together. `check-rules.sh --coverage` fails if a server_name or a /download link has no row.
+
+# Tab-separated columns:
+#   HOST  PATH  STATUS  CHECK...
+# STATUS is the HTTP status, or `closed` for a connection closed without a response (return 444).
+# CHECK is one of:
+#   header:NAME=VALUE   the header is present with exactly this value
+#   header:NAME~TEXT    the header is present and contains this text
+#   noheader:NAME       the header is absent
+#   body~TEXT           the body contains this text
+#   body=@PATH          the body is byte-identical to this file of the commit under test
+#   +GROUP              every check of a `group` line above
+# A `group` line names a list of checks: group  NAME  CHECK...
+
+# Groups
+group	site	header:Server=nginx	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Content-Security-Policy=default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' https://account.kaicorplabs.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()
+group	page	+site	header:Content-Type=text/html	header:Cache-Control=no-cache
+group	file	+site	header:Cache-Control=no-cache
+group	asset	+site	header:Cache-Control=public, max-age=31536000, immutable
+group	blocked-html	header:Server=nginx	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Cache-Control=no-store	header:Content-Security-Policy=default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	body~Nothing lives at this address.
+group	blocked-json	header:Server=nginx	header:Content-Type=application/json	header:X-Content-Type-Options=nosniff	header:Cache-Control=no-store	header:Content-Length=21	noheader:Content-Security-Policy	body~{"error":"not_found"}
+group	retired	header:Server=nginx	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	noheader:Cache-Control	body~This address is no longer in use	body~<a href="https://account.kaicorplabs.com/">
+group	arveil	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Content-Security-Policy=default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()
+group	arveil-page	+arveil	header:Content-Type=text/html	header:Cache-Control=no-cache
+group	arveil-file	+arveil	header:Cache-Control=no-cache
+group	arveil-asset	+arveil	header:Cache-Control=public, max-age=31536000, immutable
+group	arveil-link	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=no-referrer	header:Cache-Control=no-cache	header:Content-Security-Policy=default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()	header:X-Robots-Tag=noindex
+
+# Any other Host: the default server closes the connection without answering.
+unknown.invalid	/	closed
+qr.kaicorplabs.com	/	closed
+kaicorplabs.com.invalid	/	closed
+
+# www. and qrforge.: one permanent redirect to the canonical host, path and query kept.
+www.kaicorplabs.com	/	301	header:Server=nginx	header:Location=https://kaicorplabs.com/
+www.kaicorplabs.com	/projects/?ci=1	301	header:Server=nginx	header:Location=https://kaicorplabs.com/projects/?ci=1
+qrforge.kaicorplabs.com	/	301	header:Server=nginx	header:Location=https://qr.kaicorplabs.com/
+qrforge.kaicorplabs.com	/sample?ci=1	301	header:Server=nginx	header:Location=https://qr.kaicorplabs.com/sample?ci=1
+
+# auth.: every path is the explained 404.
+auth.kaicorplabs.com	/	404	+retired
+auth.kaicorplabs.com	/settings/	404	+retired
+auth.kaicorplabs.com	/login?next=%2F	404	+retired
+
+# account. and tabup.: every path that reaches this server is a 404, JSON under /api/ and HTML elsewhere.
+account.kaicorplabs.com	/admin	404	+blocked-html
+account.kaicorplabs.com	/api/admin	404	+blocked-json
+tabup.kaicorplabs.com	/admin	404	+blocked-html
+tabup.kaicorplabs.com	/api/admin	404	+blocked-json
+account.kaicorplabs.com	/	404	+blocked-html
+account.kaicorplabs.com	/api/	404	+blocked-json
+tabup.kaicorplabs.com	/admin/users?ci=1	404	+blocked-html
+
+# kaicorplabs.com: pages, their trailing-slash redirects (relative), errors and files.
+kaicorplabs.com	/	200	+page	body=@landing/index.html
+kaicorplabs.com	/index.html	200	+page	body=@landing/index.html
+kaicorplabs.com	/about/	200	+page	body=@landing/about/index.html
+kaicorplabs.com	/account/	200	+page	body=@landing/account/index.html
+kaicorplabs.com	/for-teams/	200	+page	body=@landing/for-teams/index.html
+kaicorplabs.com	/privacy/	200	+page	body=@landing/privacy/index.html
+kaicorplabs.com	/projects/	200	+page	body=@landing/projects/index.html
+kaicorplabs.com	/projects/docdrop/	200	+page	body=@landing/projects/docdrop/index.html
+kaicorplabs.com	/projects/linkup/	200	+page	body=@landing/projects/linkup/index.html
+kaicorplabs.com	/projects/pixelforge/	200	+page	body=@landing/projects/pixelforge/index.html
+kaicorplabs.com	/projects/qr-forge/	200	+page	body=@landing/projects/qr-forge/index.html
+kaicorplabs.com	/projects/secretdrop/	200	+page	body=@landing/projects/secretdrop/index.html
+kaicorplabs.com	/projects/tabup/	200	+page	body=@landing/projects/tabup/index.html
+kaicorplabs.com	/projects	301	+page	header:Location=/projects/
+kaicorplabs.com	/about?ci=1	301	+page	header:Location=/about/?ci=1
+kaicorplabs.com	/projects/tabup?ci=1	301	+page	header:Location=/projects/tabup/?ci=1
+kaicorplabs.com	/no-such-page-ci	404	+page	body=@landing/404.html
+kaicorplabs.com	/projects/no-such-project/	404	+page	body=@landing/404.html
+kaicorplabs.com	/404.html	404	+page	body=@landing/404.html
+kaicorplabs.com	/50x.html	404	+page	body=@landing/404.html
+kaicorplabs.com	/assets/	403	+page	body~403 Forbidden
+kaicorplabs.com	/robots.txt	200	+file	header:Content-Type=text/plain	body=@landing/robots.txt
+kaicorplabs.com	/sitemap.xml	200	+file	header:Content-Type=text/xml	body=@landing/sitemap.xml
+kaicorplabs.com	/llms.txt	200	+file	header:Content-Type=text/plain	body=@landing/llms.txt
+kaicorplabs.com	/.well-known/security.txt	200	+file	header:Content-Type=text/plain	body=@landing/.well-known/security.txt
+
+# kaicorplabs.com: static assets, a year and immutable, with the same security headers.
+kaicorplabs.com	/assets/site.css	200	+asset	header:Content-Type=text/css	body=@landing/assets/site.css
+kaicorplabs.com	/assets/site.css?v=ci	200	+asset	header:Content-Type=text/css	body=@landing/assets/site.css
+kaicorplabs.com	/assets/session.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/session.js
+kaicorplabs.com	/assets/theme.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/theme.js
+kaicorplabs.com	/assets/fonts/inter-400.woff2	200	+asset	header:Content-Type=font/woff2	body=@landing/assets/fonts/inter-400.woff2
+kaicorplabs.com	/assets/og.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/og.jpg
+kaicorplabs.com	/assets/shots/tabup-v3.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/shots/tabup-v3.jpg
+kaicorplabs.com	/assets/mark-v3.png	200	+asset	header:Content-Type=image/png	body=@landing/assets/mark-v3.png
+kaicorplabs.com	/assets/favicon-32.png	200	+asset	header:Content-Type=image/png	body=@landing/assets/favicon-32.png
+kaicorplabs.com	/assets/kaicorp-k-editorial.svg	200	+asset	header:Content-Type=image/svg+xml	body=@landing/assets/kaicorp-k-editorial.svg
+
+# arveil.kaicorplabs.com: pages, app links, Android's asset links, files and assets.
+arveil.kaicorplabs.com	/	200	+arveil-page	body=@arveil/index.html
+arveil.kaicorplabs.com	/es/	200	+arveil-page	body=@arveil/es/index.html
+arveil.kaicorplabs.com	/install/	200	+arveil-page	body=@arveil/install/index.html
+arveil.kaicorplabs.com	/privacy/	200	+arveil-page	body=@arveil/privacy/index.html
+arveil.kaicorplabs.com	/es/instalar/	200	+arveil-page	body=@arveil/es/instalar/index.html
+arveil.kaicorplabs.com	/es/privacidad/	200	+arveil-page	body=@arveil/es/privacidad/index.html
+# This block does not set absolute_redirect off: its trailing-slash redirects are absolute.
+arveil.kaicorplabs.com	/install	301	+arveil-page	header:Location=http://arveil.kaicorplabs.com/install/
+arveil.kaicorplabs.com	/no-such-page-ci	404	+arveil-page	body~404 Not Found
+arveil.kaicorplabs.com	/join	200	+arveil-link	body=@arveil/join/index.html
+arveil.kaicorplabs.com	/join/	200	+arveil-link	body=@arveil/join/index.html
+arveil.kaicorplabs.com	/link	200	+arveil-link	body=@arveil/link/index.html
+arveil.kaicorplabs.com	/link/	200	+arveil-link	body=@arveil/link/index.html
+arveil.kaicorplabs.com	/contact	200	+arveil-link	body=@arveil/contact/index.html
+arveil.kaicorplabs.com	/contact/	200	+arveil-link	body=@arveil/contact/index.html
+arveil.kaicorplabs.com	/.well-known/assetlinks.json	200	header:Content-Type=application/json	header:X-Content-Type-Options=nosniff	header:Cache-Control=no-cache	header:Access-Control-Allow-Origin=*	noheader:Content-Security-Policy	noheader:X-Frame-Options	body=@arveil/.well-known/assetlinks.json
+arveil.kaicorplabs.com	/robots.txt	200	+arveil-file	header:Content-Type=text/plain	body=@arveil/robots.txt
+arveil.kaicorplabs.com	/sitemap.xml	200	+arveil-file	header:Content-Type=text/xml	body=@arveil/sitemap.xml
+arveil.kaicorplabs.com	/llms.txt	200	+arveil-file	header:Content-Type=text/plain	body=@arveil/llms.txt
+arveil.kaicorplabs.com	/updates/clients-beta.json	200	+arveil-file	header:Content-Type=application/json	body=@arveil/updates/clients-beta.json
+arveil.kaicorplabs.com	/assets/abrir.js	200	+arveil-file	header:Content-Type=application/javascript	body=@arveil/assets/abrir.js
+arveil.kaicorplabs.com	/assets/arveil.css	200	+arveil-asset	header:Content-Type=text/css	body=@arveil/assets/arveil.css
+arveil.kaicorplabs.com	/assets/fonts/newsreader-vf.woff2	200	+arveil-asset	header:Content-Type=font/woff2	body=@arveil/assets/fonts/newsreader-vf.woff2
+arveil.kaicorplabs.com	/assets/img/og-v1.png	200	+arveil-asset	header:Content-Type=image/png	body=@arveil/assets/img/og-v1.png
+arveil.kaicorplabs.com	/assets/img/phone-chats-dark-v1.webp	200	+arveil-asset	header:Content-Type=image/webp	body=@arveil/assets/img/phone-chats-dark-v1.webp
+arveil.kaicorplabs.com	/favicon.svg	200	+arveil-asset	header:Content-Type=image/svg+xml	body=@arveil/favicon.svg
+
+# arveil.kaicorplabs.com: /download links (nginx/arveil/descargas.conf).
+arveil.kaicorplabs.com	/download/android	302	+arveil-page	header:Location=https://github.com/Ulzuhan/arveil/releases/download/clients-v0.1.0-beta.7/arveil-0.1.0-28-android-arm64.apk
+arveil.kaicorplabs.com	/download/macos	302	+arveil-page	header:Location=https://github.com/Ulzuhan/arveil/releases/download/clients-v0.1.0-beta.7/arveil-0.1.0-28-macos-arm64.zip
+arveil.kaicorplabs.com	/download/notes	302	+arveil-page	header:Location=https://github.com/Ulzuhan/arveil/releases/tag/clients-v0.1.0-beta.7
+arveil.kaicorplabs.com	/download/android/	404	+arveil-page

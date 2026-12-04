@@ -1,0 +1,146 @@
+name: CI
+
+# A static site served by nginx. What CI proves, on every pull request and push to main: the
+# image serves it exactly as tests/rules.tsv says, on both architectures, with a read-only root
+# filesystem; Trivy finds nothing fixable; and the previous release can come back after it.
+# Publication (docker.yml) repeats the image checks on the exact bytes it pushes.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Scripts and rules table
+    if: github.repository == 'Ulzuhan/kaicorplabs-landing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The rollback pair resolver, with synthetic tags, runs and attestations: the normal case,
+      # the first release (bootstrap) and everything that must not pass as either.
+      - name: Rollback pair resolver
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Shell scripts
+        run: |
+          for script in scripts/*.sh; do bash -n "$script"; done
+          shellcheck --severity=warning scripts/*.sh
+
+      # Every server_name has rows, the default server has a `closed` row, every row names a host
+      # nginx serves, and every /download link has a row with its status and Location. A change
+      # to the configuration without its rules fails here, before any image is built.
+      - name: The rules table covers the configuration
+        run: bash scripts/check-rules.sh --coverage tests/rules.tsv nginx
+
+  # The release the KaiCorp CD host is running when it reaches this candidate, resolved and
+  # signature-verified before anything is built. Before the first release there is none: the
+  # result says bootstrap, the rollback label stays empty and the return test is skipped.
+  previous:
+    name: Previous release
+    if: github.repository == 'Ulzuhan/kaicorplabs-landing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+      attestations: read
+    outputs:
+      image: ${{ steps.previous.outputs.image }}
+      source: ${{ steps.previous.outputs.source }}
+      version: ${{ steps.previous.outputs.version }}
+      bootstrap: ${{ steps.previous.outputs.bootstrap }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: previous
+        name: Resolve and verify the previous signed release, then the CD lane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/rollback-baseline.py verify --json > "$RUNNER_TEMP/previous.json"
+          python3 - "$RUNNER_TEMP/previous.json" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1]))
+          print(f"image={data['image']}\nversion={data['version']}\nsource={data['source']}\n"
+                f"bootstrap={'true' if data['bootstrap'] else 'false'}")
+          PY
+          python3 scripts/rollback-baseline.py policy
+      - name: Bootstrap
+        if: steps.previous.outputs.bootstrap == 'true'
+        run: echo "::notice title=Bootstrap::No previous v* release in this repository. The rollback label stays empty and the return test is skipped."
+
+  image:
+    name: Image (${{ matrix.platform }})
+    needs: previous
+    if: github.repository == 'Ulzuhan/kaicorplabs-landing'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux/amd64
+          - runner: ubuntu-24.04-arm
+            platform: linux/arm64
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: landing-candidate
+          tags: type=raw,value=ci
+
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          push: false
+          load: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: |
+            ${{ steps.meta.outputs.labels }}
+            io.kaicorp.landing.rollback-image=${{ needs.previous.outputs.image }}
+          no-cache: true
+
+      # Read-only root and tmpfs mounts, `nginx -t` inside the container, every row of the
+      # rules table with curl and its Host header, nothing critical in the log, a clean stop.
+      - name: Functional test
+        run: |
+          bash scripts/image-test.sh "$(docker image inspect landing-candidate:ci --format '{{.Id}}')" \
+            tests/rules.tsv .
+
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: landing-candidate:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: 1
+        env:
+          TRIVY_PLATFORM: ${{ matrix.platform }}
+          TRIVY_TIMEOUT: 20m
+
+      - name: Return test against the previous release
+        env:
+          PRIOR: ${{ needs.previous.outputs.image }}
+          PRIOR_SOURCE: ${{ needs.previous.outputs.source }}
+        run: |
+          bash scripts/rehearsal.sh "$PRIOR" "$PRIOR_SOURCE" \
+            "$(docker image inspect landing-candidate:ci --format '{{.Id}}')" "$GITHUB_SHA"
