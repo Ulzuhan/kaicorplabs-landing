@@ -1,0 +1,57 @@
+# kaicorplabs-landing
+
+The KaiCorp Labs front page, [kaicorplabs.com](https://kaicorplabs.com), and the Arveil page,
+as one container image: static files served by nginx.
+
+| Path | What it is |
+|---|---|
+| `landing/` | kaicorplabs.com: the pages, `llms.txt`, `robots.txt`, `sitemap.xml`, screenshots and fonts |
+| `arveil/` | arveil.kaicorplabs.com: the Arveil project page, in English and Spanish |
+| `nginx/` | The virtual hosts: the front page, Arveil and its `/download` links, the `www.` and `qrforge.` redirects, and the hosts that only answer an explained 404 |
+| `tests/rules.tsv` | What the image must answer, one request per row |
+| `scripts/` | The checks CI runs, and the resolver of the previous release |
+
+## The image
+
+`ghcr.io/ulzuhan/kaicorplabs-landing`, for `linux/amd64` and `linux/arm64`: the nginx Alpine
+base pinned by digest, Alpine's security fixes applied at build time, and this repository's
+configuration and content. Nothing else is copied in. It serves plain HTTP on port 80 and runs
+with a read-only root filesystem, given tmpfs mounts for `/var/cache/nginx`, `/run` and `/tmp`:
+
+```sh
+docker build -t kaicorplabs-landing .
+docker run --rm --read-only --tmpfs /var/cache/nginx --tmpfs /run --tmpfs /tmp \
+  -p 8080:80 kaicorplabs-landing
+curl -H 'Host: kaicorplabs.com' http://localhost:8080/
+```
+
+## What CI checks
+
+On every pull request and push to `main`, on native amd64 and arm64 runners:
+
+- the image builds and starts with a read-only root; `nginx -t` passes inside it;
+- every row of `tests/rules.tsv` holds: a `curl` with that row's `Host` header gets the status,
+  headers (security headers and caching included) and body it lists, for every virtual host;
+- Trivy finds no fixable critical or high vulnerability;
+- the previous release, then this one, then the previous release again each pass their own
+  rules: what is deployed can always come back.
+
+`scripts/check-rules.sh --coverage` also fails when a host or a `/download` link of the nginx
+configuration has no row, so a configuration change comes with its rules. The rollback resolver
+has its own unit tests.
+
+## Publishing
+
+A push to `main` publishes `:main` and `:sha-<short>`. A tag `vX.Y.Z` publishes the release:
+each architecture is built and pushed by digest, scanned, tested and returned from; then the
+multi-arch index gets a build provenance attestation, is verified against this workflow and
+commit, and only then is tagged `X.Y.Z`, `X.Y`, `X` and `latest`.
+
+Every image records the previous release it can return to in the label
+`io.kaicorp.landing.rollback-image`: its exact digest, verified against its signed publication.
+The first release has none, so the label is empty and the return test is skipped, said in the
+run. `release/deploy.json` tells the deployment whether a release can roll out by itself
+(`auto`) or waits for a person (`manual`, with a reason).
+
+When a new Arveil client release is announced, `nginx/arveil/descargas.conf`,
+`arveil/updates/clients-beta.json` and the `/download` rows of `tests/rules.tsv` change together.
