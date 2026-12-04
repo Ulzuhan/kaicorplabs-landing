@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-04
+
+- TripPanel joins the project catalog. Its page at `/projects/trippanel/` opens the sample Philippines
+  itinerary and starts a private trip through KaiCorp Account. The home page, `/projects/`, the site
+  switcher, the account and privacy pages, the sitemap and `llms.txt` point to the same entry points.
+- Four HTTP rules cover the project page and its two destinations, the canonical redirect with its
+  query string, and the desktop and mobile screenshots.
+
 ## 1.1.0 — 2026-12-04
 
 - nginx runs unprivileged, so the image starts under the deployment's hardening: every capability
