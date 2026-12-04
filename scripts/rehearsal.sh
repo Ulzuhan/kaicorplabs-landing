@@ -76,14 +76,19 @@ if ! git -C "$top" cat-file -e "$prior_source^{commit}" 2>/dev/null; then
   git -C "$top" fetch --quiet --no-tags --depth=1 origin "$prior_source" || die "cannot fetch the previous release source"
 fi
 mkdir "$work/prior"
-git -C "$top" archive "$prior_source" tests/rules.tsv landing arveil | tar -x -C "$work/prior"
+# Each release also runs under the runtime contract of its own commit (scripts/image-test.sh:
+# user, port, hardening). Within one contract that is the same script; when a release changes
+# the contract, as 1.1.0 did, the previous release is still run the way it was built to run, and
+# the deployment treats that pair as a supervised cut, because its container settings change.
+git -C "$top" archive "$prior_source" tests/rules.tsv landing arveil scripts/image-test.sh scripts/check-rules.sh |
+  tar -x -C "$work/prior"
 
 step() {
   printf 'LANDING_PAIR_STEP %s\n' "$1"
-  bash "$here/image-test.sh" "$2" "$3/tests/rules.tsv" "$3" || die "step $1"
+  bash "$4/image-test.sh" "$2" "$3/tests/rules.tsv" "$3" || die "step $1"
 }
 printf 'LANDING_PAIR_BEGIN arch=%s prior=%s candidate=%s\n' "$arch" "$prior_source" "$cand_source"
-step prior "$prior_ref" "$work/prior"
-step candidate "$cand_ref" "$top"
-step return "$prior_ref" "$work/prior"
+step prior "$prior_ref" "$work/prior" "$work/prior/scripts"
+step candidate "$cand_ref" "$top" "$here"
+step return "$prior_ref" "$work/prior" "$work/prior/scripts"
 printf 'LANDING_PAIR_OK arch=%s prior=%s candidate=%s\n' "$arch" "$prior_source" "$cand_source"

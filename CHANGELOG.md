@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 — 2026-12-04
+
+- nginx runs unprivileged, so the image starts under the deployment's hardening: every capability
+  dropped, no new privileges, a read-only root and one tmpfs at `/tmp`. It runs as uid 101 with no
+  `user` switch, keeps its pid and temporary files in `/tmp` and listens on 8080 instead of 80.
+  `nginx/nginx.conf` replaces the base's main configuration with those changes only;
+  `port_in_redirect off` keeps absolute redirects as they were. 1.0.0 needs root and port 80, so it
+  is never deployed.
+- CI runs every image with that hardening and checks it runs as uid 101. The return test runs the
+  previous release under the runtime contract of its own commit.
+
+No change to the content, the virtual hosts' rules or the responses.
+
 ## 1.0.0 — 2026-12-04
 
 First release from this repository: the site content, nginx configuration and image build moved here.

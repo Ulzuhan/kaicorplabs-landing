@@ -15,14 +15,15 @@ as one container image: static files served by nginx.
 
 `ghcr.io/ulzuhan/kaicorplabs-landing`, for `linux/amd64` and `linux/arm64`: the nginx Alpine
 base pinned by digest, Alpine's security fixes applied at build time, and this repository's
-configuration and content. Nothing else is copied in. It serves plain HTTP on port 80 and runs
-with a read-only root filesystem, given tmpfs mounts for `/var/cache/nginx`, `/run` and `/tmp`:
+configuration and content. Nothing else is copied in. nginx runs unprivileged, as uid 101, and
+serves plain HTTP on port 8080. The image runs the way it is deployed: every capability dropped, no
+new privileges, a read-only root filesystem and one tmpfs at `/tmp`:
 
 ```sh
 docker build -t kaicorplabs-landing .
-docker run --rm --read-only --tmpfs /var/cache/nginx --tmpfs /run --tmpfs /tmp \
-  -p 8080:80 kaicorplabs-landing
-curl -H 'Host: kaicorplabs.com' http://localhost:8080/
+docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,mode=1777 -p 127.0.0.1:8080:8080 kaicorplabs-landing
+curl -H 'Host: kaicorplabs.com' http://127.0.0.1:8080/
 ```
 
 ## What CI checks
