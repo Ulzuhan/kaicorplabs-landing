@@ -68,7 +68,7 @@ kaicorplabs.com	/projects/pixelforge/	200	+page	body=@landing/projects/pixelforg
 kaicorplabs.com	/projects/qr-forge/	200	+page	body=@landing/projects/qr-forge/index.html
 kaicorplabs.com	/projects/secretdrop/	200	+page	body=@landing/projects/secretdrop/index.html
 kaicorplabs.com	/projects/tabup/	200	+page	body=@landing/projects/tabup/index.html
-kaicorplabs.com	/projects/trippanel/	200	+page	body=@landing/projects/trippanel/index.html	body~https://trippanel.kaicorplabs.com/demo	body~https://trippanel.kaicorplabs.com/?crear=1
+kaicorplabs.com	/projects/trippanel/	200	+page	body=@landing/projects/trippanel/index.html	body~href="https://trippanel.kaicorplabs.com">Open TripPanel	body~https://trippanel.kaicorplabs.com/demo
 kaicorplabs.com	/projects	301	+page	header:Location=/projects/
 kaicorplabs.com	/about?ci=1	301	+page	header:Location=/about/?ci=1
 kaicorplabs.com	/projects/tabup?ci=1	301	+page	header:Location=/projects/tabup/?ci=1
