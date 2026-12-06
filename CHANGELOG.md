@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 — 2026-12-06
+
+- The sitemap dates every page by its last change. 1.2.1 changed all thirteen pages, and the
+  sitemap still dated them 2 and 3 December.
+
+No change to the pages, the virtual hosts' rules or the other responses.
+
 ## 1.2.1 — 2026-12-05
 
 - TripPanel is linked like every other service: the home page card, the site switcher and the
