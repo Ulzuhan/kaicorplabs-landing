@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1 — 2026-12-05
+
+- TripPanel is linked like every other service: the home page card, the site switcher and the
+  footer open `trippanel.kaicorplabs.com`, and the card shows its host, details and source.
+  Its project page leads with "Open TripPanel", keeps the sample trip as a second action and drops
+  "Create a trip", which TripPanel's own front page offers. The account page asks for access to it
+  like the rest.
+- The footer lists the same seven services, in the switcher's order, on every page: eight pages
+  were missing LinkUp.
+
 ## 1.2.0 — 2026-12-04
 
 - TripPanel joins the project catalog. Its page at `/projects/trippanel/` opens the sample Philippines
