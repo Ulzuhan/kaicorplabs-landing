@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.3 — 2026-12-08
+
+- The 404 host no longer answers for `account.kaicorplabs.com`. KaiCorp Account serves that
+  address itself, its `/admin` included. A request that names it here now gets the default
+  server, which closes the connection, like any other host this image does not serve. `tabup.` keeps its 404 for `/admin` and `/api/admin`, and the rules
+  that covered `/` and `/api/` through `account.` now go through `tabup.`.
+
+No change to the pages or to the other hosts.
+
 ## 1.2.2 — 2026-12-06
 
 - The sitemap dates every page by its last change. 1.2.1 changed all thirteen pages, and the
