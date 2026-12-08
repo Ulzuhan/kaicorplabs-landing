@@ -32,6 +32,7 @@ group	arveil-link	header:Content-Type=text/html	header:X-Content-Type-Options=no
 # Any other Host: the default server closes the connection without answering.
 unknown.invalid	/	closed
 qr.kaicorplabs.com	/	closed
+account.kaicorplabs.com	/	closed
 kaicorplabs.com.invalid	/	closed
 
 # www. and qrforge.: one permanent redirect to the canonical host, path and query kept.
@@ -45,13 +46,11 @@ auth.kaicorplabs.com	/	404	+retired
 auth.kaicorplabs.com	/settings/	404	+retired
 auth.kaicorplabs.com	/login?next=%2F	404	+retired
 
-# account. and tabup.: every path that reaches this server is a 404, JSON under /api/ and HTML elsewhere.
-account.kaicorplabs.com	/admin	404	+blocked-html
-account.kaicorplabs.com	/api/admin	404	+blocked-json
+# tabup.: every path that reaches this server is a 404, JSON under /api/ and HTML elsewhere.
 tabup.kaicorplabs.com	/admin	404	+blocked-html
 tabup.kaicorplabs.com	/api/admin	404	+blocked-json
-account.kaicorplabs.com	/	404	+blocked-html
-account.kaicorplabs.com	/api/	404	+blocked-json
+tabup.kaicorplabs.com	/	404	+blocked-html
+tabup.kaicorplabs.com	/api/	404	+blocked-json
 tabup.kaicorplabs.com	/admin/users?ci=1	404	+blocked-html
 
 # kaicorplabs.com: pages, their trailing-slash redirects (relative), errors and files.
