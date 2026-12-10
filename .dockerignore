@@ -4,6 +4,7 @@
 !arveil/
 !nginx/nginx.conf
 !nginx/kaicorplabs.conf
+!nginx/snippets/*.conf
 !nginx/arveil/*.conf
 
 # Never editor or system leftovers, even inside the allowed directories.
