@@ -14,6 +14,7 @@ RUN apk upgrade --no-cache
 # directory because the Arveil host includes every *.conf in it.
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/kaicorplabs.conf /etc/nginx/conf.d/default.conf
+COPY nginx/snippets/ /etc/nginx/snippets/
 COPY nginx/arveil/ /etc/nginx/arveil/
 COPY landing/ /usr/share/nginx/landing/
 COPY arveil/ /usr/share/nginx/arveil/

@@ -16,18 +16,18 @@
 # A `group` line names a list of checks: group  NAME  CHECK...
 
 # Groups
-group	site	header:Server=nginx	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Content-Security-Policy=default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' https://account.kaicorplabs.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()
+group	site	header:Server=nginx	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Content-Security-Policy=default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://account.kaicorplabs.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()
 group	page	+site	header:Content-Type=text/html	header:Cache-Control=no-cache
 group	file	+site	header:Cache-Control=no-cache
 group	asset	+site	header:Cache-Control=public, max-age=31536000, immutable
 group	blocked-html	header:Server=nginx	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Cache-Control=no-store	header:Content-Security-Policy=default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	body~Nothing lives at this address.
 group	blocked-json	header:Server=nginx	header:Content-Type=application/json	header:X-Content-Type-Options=nosniff	header:Cache-Control=no-store	header:Content-Length=21	noheader:Content-Security-Policy	body~{"error":"not_found"}
-group	retired	header:Server=nginx	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	noheader:Cache-Control	body~This address is no longer in use	body~<a href="https://account.kaicorplabs.com/">
-group	arveil	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Content-Security-Policy=default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()
+group	retired	header:Server=nginx	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Cache-Control=no-store	header:Content-Security-Policy=default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	body~This address is no longer in use	body~<a href="https://account.kaicorplabs.com/">
+group	arveil	header:Server=nginx	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Content-Security-Policy=default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()
 group	arveil-page	+arveil	header:Content-Type=text/html	header:Cache-Control=no-cache
 group	arveil-file	+arveil	header:Cache-Control=no-cache
 group	arveil-asset	+arveil	header:Cache-Control=public, max-age=31536000, immutable
-group	arveil-link	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=no-referrer	header:Cache-Control=no-cache	header:Content-Security-Policy=default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()	header:X-Robots-Tag=noindex
+group	arveil-link	header:Server=nginx	header:Content-Type=text/html	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=no-referrer	header:Cache-Control=no-cache	header:Content-Security-Policy=default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'	header:Cross-Origin-Opener-Policy=same-origin	header:Permissions-Policy=camera=(), microphone=(), geolocation=(), payment=(), usb=()	header:X-Robots-Tag=noindex
 
 # Any other Host: the default server closes the connection without answering.
 unknown.invalid	/	closed
@@ -103,8 +103,8 @@ arveil.kaicorplabs.com	/install/	200	+arveil-page	body=@arveil/install/index.htm
 arveil.kaicorplabs.com	/privacy/	200	+arveil-page	body=@arveil/privacy/index.html
 arveil.kaicorplabs.com	/es/instalar/	200	+arveil-page	body=@arveil/es/instalar/index.html
 arveil.kaicorplabs.com	/es/privacidad/	200	+arveil-page	body=@arveil/es/privacidad/index.html
-# This block does not set absolute_redirect off: its trailing-slash redirects are absolute.
-arveil.kaicorplabs.com	/install	301	+arveil-page	header:Location=http://arveil.kaicorplabs.com/install/
+# http{} sets absolute_redirect off: trailing-slash redirects stay relative.
+arveil.kaicorplabs.com	/install	301	+arveil-page	header:Location=/install/
 arveil.kaicorplabs.com	/no-such-page-ci	404	+arveil-page	body~404 Not Found
 arveil.kaicorplabs.com	/join	200	+arveil-link	body=@arveil/join/index.html
 arveil.kaicorplabs.com	/join/	200	+arveil-link	body=@arveil/join/index.html
@@ -112,7 +112,7 @@ arveil.kaicorplabs.com	/link	200	+arveil-link	body=@arveil/link/index.html
 arveil.kaicorplabs.com	/link/	200	+arveil-link	body=@arveil/link/index.html
 arveil.kaicorplabs.com	/contact	200	+arveil-link	body=@arveil/contact/index.html
 arveil.kaicorplabs.com	/contact/	200	+arveil-link	body=@arveil/contact/index.html
-arveil.kaicorplabs.com	/.well-known/assetlinks.json	200	header:Content-Type=application/json	header:X-Content-Type-Options=nosniff	header:Cache-Control=no-cache	header:Access-Control-Allow-Origin=*	noheader:Content-Security-Policy	noheader:X-Frame-Options	body=@arveil/.well-known/assetlinks.json
+arveil.kaicorplabs.com	/.well-known/assetlinks.json	200	header:Server=nginx	header:Content-Type=application/json	header:X-Content-Type-Options=nosniff	header:X-Frame-Options=DENY	header:Referrer-Policy=strict-origin-when-cross-origin	header:Cache-Control=no-cache	header:Access-Control-Allow-Origin=*	noheader:Content-Security-Policy	body=@arveil/.well-known/assetlinks.json
 arveil.kaicorplabs.com	/robots.txt	200	+arveil-file	header:Content-Type=text/plain	body=@arveil/robots.txt
 arveil.kaicorplabs.com	/sitemap.xml	200	+arveil-file	header:Content-Type=text/xml	body=@arveil/sitemap.xml
 arveil.kaicorplabs.com	/llms.txt	200	+arveil-file	header:Content-Type=text/plain	body=@arveil/llms.txt

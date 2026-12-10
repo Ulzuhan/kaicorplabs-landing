@@ -497,3 +497,16 @@
   .nav .wrap { padding-inline: .75rem; gap: .5rem; }
   .nav .brand .wordmark { width: clamp(5.75rem, 30vw, 7.25rem); }
 }
+
+.foot-note { margin-top: .8rem; max-width: 34ch; color: var(--text-3); font-size: .88rem; }
+.pt-0 { padding-top: 0; }
+.pt-15 { padding-top: 1.5rem; }
+.pb-2 { padding-bottom: 2rem; }
+.pb-25 { padding-bottom: 2.5rem; }
+.pb-3 { padding-bottom: 3rem; }
+.mt-0 { margin-top: 0; }
+.mt-16 { margin-top: 1.6rem; }
+.mt-22 { margin-top: 2.2rem; }
+.mt-26 { margin-top: 2.6rem; }
+.mb-0 { margin-bottom: 0; }
+.text-cyan { color: var(--cyan); }
