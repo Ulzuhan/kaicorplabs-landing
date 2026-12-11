@@ -1,19 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "github>Ulzuhan/kaicorplabs-ci:renovate-preset.json"
   ],
-  "schedule": [
-    "before 7am on monday"
-  ],
-  "labels": [
-    "dependencias"
-  ],
-  "prConcurrentLimit": 3,
-  "minimumReleaseAge": "3 days",
-  "internalChecksFilter": "strict",
-  "automergeStrategy": "squash",
   "packageRules": [
     {
       "description": "La imagen base va anclada por digest (nginx:alpine es una etiqueta flotante): lo que sirve la web no cambia por debajo sin un PR que pase el CI.",

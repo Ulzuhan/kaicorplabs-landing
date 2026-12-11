@@ -53,6 +53,12 @@
       who.appendChild(sum); who.appendChild(menu);
       slot.replaceChildren(who);
       document.addEventListener("click", function (e) { if (who.open && !who.contains(e.target)) who.open = false; });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && who.open) {
+          who.open = false;
+          sum.focus();
+        }
+      });
 
       var granted = new Set(Array.isArray(s.granted) ? s.granted.map(function (h) { return String(h).toLowerCase(); }) : []);
       var pending = new Set(Array.isArray(s.pending) ? s.pending.map(function (h) { return String(h).toLowerCase(); }) : []);
@@ -61,7 +67,8 @@
           try {
             var u = new URL(a.href);
             if (u.pathname !== "/" && u.pathname !== "") return;
-            if (granted.has(u.host.toLowerCase())) {
+            var host = u.host.toLowerCase();
+            if (host.endsWith(".kaicorplabs.com") && granted.has(host)) {
               u.searchParams.set("sso", "1");
               a.href = u.toString();
             }
