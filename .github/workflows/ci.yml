@@ -42,7 +42,9 @@ jobs:
         run: bash scripts/check-rules.sh --coverage tests/rules.tsv nginx
 
       - name: Versioned assets and inline-style policy
-        run: python3 scripts/check-assets.py
+        run: |
+          python3 scripts/build-site.py --check
+          python3 scripts/check-assets.py
 
   # The release the KaiCorp CD host is running when it reaches this candidate, resolved and
   # signature-verified before anything is built. Before the first release there is none: the
