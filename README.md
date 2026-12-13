@@ -37,6 +37,14 @@ On every pull request and push to `main`, on native amd64 and arm64 runners:
 - the previous release, then this one, then the previous release again each pass their own
   rules: what is deployed can always come back.
 
+The pages are checked before any image is built. `scripts/build-site.py --check` regenerates the
+switcher, the footer's service list, the sitemap and the `?v=` hashes from `catalog.json`, and
+stops on a page whose switcher or footer does not have the expected shape instead of skipping
+it (only `landing/50x.html` carries neither). `scripts/check-assets.py` reads every page of both
+hosts, `landing/` and `arveil/`: no inline style, neither attribute nor `<style>` block, in any
+quoting; every `mailto:` inside `email_off`; every local asset present; every page in its
+sitemap (unless `noindex`) and in `tests/rules.tsv`.
+
 `scripts/check-rules.sh --coverage` also fails when a host or a `/download` link of the nginx
 configuration has no row, so a configuration change comes with its rules. The rollback resolver
 has its own unit tests.
@@ -44,9 +52,11 @@ has its own unit tests.
 ## Publishing
 
 A push to `main` publishes `:main` and `:sha-<short>`. A tag `vX.Y.Z` publishes the release:
-each architecture is built and pushed by digest, scanned, tested and returned from; then the
-multi-arch index gets a build provenance attestation, is verified against this workflow and
-commit, and only then is tagged `X.Y.Z`, `X.Y`, `X` and `latest`.
+each architecture is built once and pushed by digest, untagged; Trivy, the functional test and
+the return test all read those pushed bytes. The multi-arch index is then checked to hold exactly
+the two manifests that were scanned (the run's summary lists them), gets a build provenance
+attestation, is verified against this workflow and commit, and only then is tagged `X.Y.Z`,
+`X.Y`, `X` and `latest`.
 
 Every image records the previous release it can return to in the label
 `io.kaicorp.landing.rollback-image`: its exact digest, verified against its signed publication.
