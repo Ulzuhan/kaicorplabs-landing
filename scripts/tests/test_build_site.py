@@ -1,10 +1,12 @@
 """Pruebas de build-site.py, check-assets.py y guardas en session.js."""
 import importlib.util
+import json
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +32,7 @@ class BuildSiteTests(unittest.TestCase):
         mod = load_build_site()
         with tempfile.TemporaryDirectory() as tmp:
             troot = Path(tmp)
+            shutil.copytree(ROOT / "content", troot / "content")
             shutil.copy2(ROOT / "catalog.json", troot / "catalog.json")
             shutil.copytree(ROOT / "landing", troot / "landing")
             shutil.copytree(ROOT / "arveil", troot / "arveil")
@@ -71,12 +74,13 @@ class BuildSiteTests(unittest.TestCase):
 def site_copy(tmp):
     """El sitio, el catálogo, la tabla de reglas y los dos scripts en un directorio temporal."""
     troot = Path(tmp)
+    shutil.copytree(ROOT / "content", troot / "content")
     shutil.copy2(ROOT / "catalog.json", troot / "catalog.json")
     shutil.copytree(ROOT / "landing", troot / "landing")
     shutil.copytree(ROOT / "arveil", troot / "arveil")
     shutil.copytree(ROOT / "tests", troot / "tests")
     (troot / "scripts").mkdir()
-    for script in (BUILD_SITE, CHECK_ASSETS):
+    for script in (BUILD_SITE, CHECK_ASSETS, ROOT / "scripts/render_landing.py"):
         (troot / "scripts" / script.name).write_text(script.read_text(encoding="utf-8"), encoding="utf-8")
     return troot
 
@@ -133,6 +137,62 @@ class BuildSiteFitTests(unittest.TestCase):
         for service in catalog["services"]:
             self.assertIn(f'<li><a href="{service["url"]}" class="kc-switcher-link">', index)
             self.assertIn(f'<li><a class="link" href="{service["url"]}">{service["name"]}</a></li>', index)
+
+
+class LanguageTests(unittest.TestCase):
+    def test_account_links_preserve_language_and_return_destination(self):
+        account = "https://account.kaicorplabs.com"
+        for lang in ("en", "es", "fr", "de"):
+            prefix = "" if lang == "en" else "/" + lang
+            page = (ROOT / f"landing{prefix}/account/index.html").read_text()
+            back = quote(f"https://kaicorplabs.com{prefix}/", safe="")
+            for path in ("/entrar", "/registro", "/recuperar", "/", "/cuenta"):
+                suffix = f"&amp;next={back}" if path in ("/entrar", "/registro") else ""
+                self.assertIn(f'href="{account}{path}?lang={lang}{suffix}"', page)
+
+    def test_incomplete_locale_does_not_write_other_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = site_copy(tmp)
+            path = root / "content" / "fr.json"
+            copy = json.loads(path.read_text())
+            del copy["home.info"]
+            path.write_text(json.dumps(copy))
+            original = root / "landing" / "index.html"
+            edit(original, "TabUp", "StaleTool")
+            with self.assertRaisesRegex(ValueError, "fr:.*home.info"):
+                load_build_site().sync(root, write=True)
+            self.assertIn("StaleTool", original.read_text())
+
+    def test_translation_pages_have_reciprocal_links_and_local_navigation(self):
+        catalog = load_build_site().load_catalog()
+        paths = ["/", "/projects/", "/account/", "/workflows/", "/privacy/", "/about/", "/for-teams/"]
+        paths.extend(s["project_path"] for s in catalog["services"])
+        prefixes = {"en": "", "es": "/es", "fr": "/fr", "de": "/de"}
+        for path in paths:
+            for language, prefix in prefixes.items():
+                target = prefix + path
+                page = (ROOT / ("landing" + target + "index.html")).read_text()
+                with self.subTest(target=target):
+                    self.assertIn(f'<html lang="{language}">', page)
+                    self.assertIn(f'rel="canonical" href="{catalog["base_url"]}{target}"', page)
+                    self.assertIn(f'<a class="brand" href="{prefix}/"', page)
+                    self.assertNotIn("{name}", page)
+                    for lang, other in prefixes.items():
+                        self.assertIn(f'hreflang="{lang}" href="{other}{path}"', page)
+                        self.assertIn(f'hreflang="{lang}" href="{catalog["base_url"]}{other}{path}"', page)
+                    self.assertIn(f'hreflang="x-default" href="{catalog["base_url"]}{path}"', page)
+
+    def test_home_and_catalog_contain_every_service_in_every_language(self):
+        catalog = load_build_site().load_catalog()
+        for prefix in ("", "es/", "fr/", "de/"):
+            home = (ROOT / "landing" / prefix / "index.html").read_text()
+            tools = (ROOT / "landing" / prefix / "projects/index.html").read_text()
+            for service in catalog["services"]:
+                link = f'href="/{prefix}{service["project_path"][1:]}"'
+                self.assertIn(link, home)
+                self.assertIn(link, tools)
+            for layer in ("front", "middle", "back"):
+                self.assertIn(f'/assets/studio/k-{layer}-v1.webp', home)
 
 
 class CheckAssetsCoverageTests(unittest.TestCase):

@@ -67,7 +67,54 @@ kaicorplabs.com	/projects/pixelforge/	200	+page	body=@landing/projects/pixelforg
 kaicorplabs.com	/projects/qr-forge/	200	+page	body=@landing/projects/qr-forge/index.html
 kaicorplabs.com	/projects/secretdrop/	200	+page	body=@landing/projects/secretdrop/index.html
 kaicorplabs.com	/projects/tabup/	200	+page	body=@landing/projects/tabup/index.html
+kaicorplabs.com	/projects/statusdrop/	200	+page	body=@landing/projects/statusdrop/index.html
+kaicorplabs.com	/workflows/	200	+page	body=@landing/workflows/index.html
 kaicorplabs.com	/projects/trippanel/	200	+page	body=@landing/projects/trippanel/index.html	body~href="https://trippanel.kaicorplabs.com">Open TripPanel	body~https://trippanel.kaicorplabs.com/demo
+kaicorplabs.com	/es/	200	+page	body=@landing/es/index.html
+kaicorplabs.com	/es/about/	200	+page	body=@landing/es/about/index.html
+kaicorplabs.com	/es/account/	200	+page	body=@landing/es/account/index.html
+kaicorplabs.com	/es/for-teams/	200	+page	body=@landing/es/for-teams/index.html
+kaicorplabs.com	/es/privacy/	200	+page	body=@landing/es/privacy/index.html
+kaicorplabs.com	/es/projects/	200	+page	body=@landing/es/projects/index.html
+kaicorplabs.com	/es/projects/docdrop/	200	+page	body=@landing/es/projects/docdrop/index.html
+kaicorplabs.com	/es/projects/linkup/	200	+page	body=@landing/es/projects/linkup/index.html
+kaicorplabs.com	/es/projects/pixelforge/	200	+page	body=@landing/es/projects/pixelforge/index.html
+kaicorplabs.com	/es/projects/qr-forge/	200	+page	body=@landing/es/projects/qr-forge/index.html
+kaicorplabs.com	/es/projects/secretdrop/	200	+page	body=@landing/es/projects/secretdrop/index.html
+kaicorplabs.com	/es/projects/tabup/	200	+page	body=@landing/es/projects/tabup/index.html
+kaicorplabs.com	/es/projects/statusdrop/	200	+page	body=@landing/es/projects/statusdrop/index.html
+kaicorplabs.com	/es/workflows/	200	+page	body=@landing/es/workflows/index.html
+kaicorplabs.com	/es/projects/trippanel/	200	+page	body=@landing/es/projects/trippanel/index.html
+kaicorplabs.com	/fr/	200	+page	body=@landing/fr/index.html
+kaicorplabs.com	/fr/about/	200	+page	body=@landing/fr/about/index.html
+kaicorplabs.com	/fr/account/	200	+page	body=@landing/fr/account/index.html
+kaicorplabs.com	/fr/for-teams/	200	+page	body=@landing/fr/for-teams/index.html
+kaicorplabs.com	/fr/privacy/	200	+page	body=@landing/fr/privacy/index.html
+kaicorplabs.com	/fr/projects/	200	+page	body=@landing/fr/projects/index.html
+kaicorplabs.com	/fr/projects/docdrop/	200	+page	body=@landing/fr/projects/docdrop/index.html
+kaicorplabs.com	/fr/projects/linkup/	200	+page	body=@landing/fr/projects/linkup/index.html
+kaicorplabs.com	/fr/projects/pixelforge/	200	+page	body=@landing/fr/projects/pixelforge/index.html
+kaicorplabs.com	/fr/projects/qr-forge/	200	+page	body=@landing/fr/projects/qr-forge/index.html
+kaicorplabs.com	/fr/projects/secretdrop/	200	+page	body=@landing/fr/projects/secretdrop/index.html
+kaicorplabs.com	/fr/projects/tabup/	200	+page	body=@landing/fr/projects/tabup/index.html
+kaicorplabs.com	/fr/projects/statusdrop/	200	+page	body=@landing/fr/projects/statusdrop/index.html
+kaicorplabs.com	/fr/workflows/	200	+page	body=@landing/fr/workflows/index.html
+kaicorplabs.com	/fr/projects/trippanel/	200	+page	body=@landing/fr/projects/trippanel/index.html
+kaicorplabs.com	/de/	200	+page	body=@landing/de/index.html
+kaicorplabs.com	/de/about/	200	+page	body=@landing/de/about/index.html
+kaicorplabs.com	/de/account/	200	+page	body=@landing/de/account/index.html
+kaicorplabs.com	/de/for-teams/	200	+page	body=@landing/de/for-teams/index.html
+kaicorplabs.com	/de/privacy/	200	+page	body=@landing/de/privacy/index.html
+kaicorplabs.com	/de/projects/	200	+page	body=@landing/de/projects/index.html
+kaicorplabs.com	/de/projects/docdrop/	200	+page	body=@landing/de/projects/docdrop/index.html
+kaicorplabs.com	/de/projects/linkup/	200	+page	body=@landing/de/projects/linkup/index.html
+kaicorplabs.com	/de/projects/pixelforge/	200	+page	body=@landing/de/projects/pixelforge/index.html
+kaicorplabs.com	/de/projects/qr-forge/	200	+page	body=@landing/de/projects/qr-forge/index.html
+kaicorplabs.com	/de/projects/secretdrop/	200	+page	body=@landing/de/projects/secretdrop/index.html
+kaicorplabs.com	/de/projects/tabup/	200	+page	body=@landing/de/projects/tabup/index.html
+kaicorplabs.com	/de/projects/statusdrop/	200	+page	body=@landing/de/projects/statusdrop/index.html
+kaicorplabs.com	/de/workflows/	200	+page	body=@landing/de/workflows/index.html
+kaicorplabs.com	/de/projects/trippanel/	200	+page	body=@landing/de/projects/trippanel/index.html
 kaicorplabs.com	/projects	301	+page	header:Location=/projects/
 kaicorplabs.com	/about?ci=1	301	+page	header:Location=/about/?ci=1
 kaicorplabs.com	/projects/tabup?ci=1	301	+page	header:Location=/projects/tabup/?ci=1
@@ -90,6 +137,9 @@ kaicorplabs.com	/assets/site.css?v=ci	200	+asset	header:Content-Type=text/css	bo
 kaicorplabs.com	/assets/session.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/session.js
 kaicorplabs.com	/assets/theme.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/theme.js
 kaicorplabs.com	/assets/fonts/inter-400.woff2	200	+asset	header:Content-Type=font/woff2	body=@landing/assets/fonts/inter-400.woff2
+kaicorplabs.com	/assets/studio/k-front-v1.webp	200	+asset	header:Content-Type=image/webp	body=@landing/assets/studio/k-front-v1.webp
+kaicorplabs.com	/assets/studio/icons-v1.svg	200	+asset	header:Content-Type=image/svg+xml	body=@landing/assets/studio/icons-v1.svg
+kaicorplabs.com	/assets/studio/trippanel-v1.svg	200	+asset	header:Content-Type=image/svg+xml	body=@landing/assets/studio/trippanel-v1.svg
 kaicorplabs.com	/assets/og.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/og.jpg
 kaicorplabs.com	/assets/shots/tabup-v3.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/shots/tabup-v3.jpg
 kaicorplabs.com	/assets/mark-v3.png	200	+asset	header:Content-Type=image/png	body=@landing/assets/mark-v3.png

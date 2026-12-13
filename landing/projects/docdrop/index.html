@@ -1,180 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DocDrop — self-hosted large file transfer · KaiCorp Labs</title>
-<meta name="description" content="Send multi-gigabyte files, encrypted in your browser: resumable uploads, links that expire when you say so, files deleted for real. Open source, self-hosted.">
-<meta name="color-scheme" content="light dark">
-<script src="/assets/theme.js?v=130c25c0"></script>
-<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocDrop · Large files · KaiCorp Labs</title>
+<meta name="description" content="Send the original video in full resolution. Resume interrupted uploads and choose when the link expires.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080b11">
+<script src="/assets/theme.js?v=a32cec48"></script>
 <link rel="canonical" href="https://kaicorplabs.com/projects/docdrop/">
-
+<link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/docdrop/">
+<link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/docdrop/">
+<link rel="alternate" hreflang="fr" href="https://kaicorplabs.com/fr/projects/docdrop/">
+<link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/docdrop/">
+<link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/docdrop/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/projects/docdrop/">
-<meta property="og:title" content="DocDrop · KaiCorp Labs">
-<meta property="og:description" content="Send multi-gigabyte files, encrypted in your browser: resumable uploads, links that expire when you say so, files deleted for real. Open source, self-hosted.">
+<meta property="og:title" content="DocDrop · Large files · KaiCorp Labs">
+<meta property="og:description" content="Send the original video in full resolution. Resume interrupted uploads and choose when the link expires.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/shots/docdrop-v4.jpg">
-<meta property="og:image:alt" content="DocDrop showing large files uploading with their expiry">
 <meta name="twitter:card" content="summary_large_image">
-
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/shots/docdrop-v4.jpg", "sameAs": "https://github.com/Ulzuhan/docdrop"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=79dab92d">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "DocDrop",
-  "url": "https://docdrop.kaicorplabs.com/",
-  "image": "https://kaicorplabs.com/assets/shots/docdrop-v4.jpg",
-  "description": "Send multi-gigabyte files, encrypted in your browser: resumable uploads, links that expire when you say so, files deleted for real. Open source, self-hosted.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Web browser",
-  "license": "https://github.com/Ulzuhan/docdrop/blob/main/LICENSE",
-  "sameAs": ["https://github.com/Ulzuhan/docdrop"],
-  "author": { "@type": "Organization", "name": "KaiCorp Labs", "url": "https://kaicorplabs.com/" }
-}
-</script>
+<link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=70354bb8">
 </head>
 <body>
-<div class="bg"></div>
-<div class="grain"></div>
-
-<header class="nav">
-  <div class="wrap">
-    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
-    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
-      <p class="kc-switcher-title">KaiCorp Labs</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <details class="switcher">
+      <summary aria-label="Switch apps"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#grid"/></svg></summary>
+      <nav class="popover" aria-label="Switch apps">
+      <div class="quick"><a href="/projects/" aria-current="true">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
+      <a href="/about/">About</a></div>
       <ul class="kc-switcher-list">
-        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
-        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
-        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
-        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
-        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
-        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
-        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TripPanel</span><span class="kc-switcher-desc">Group travel itineraries</span></span></a></li>
-        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>StatusDrop</span><span class="kc-switcher-desc">Service status</span></span></a></li>
+        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="badge trippanel" aria-hidden="true">tp</span><span>TripPanel<small>Group travel</small></span></a></li>
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="badge tabup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#tabup"/></svg></span><span>TabUp<small>Shared expenses</small></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span><span>DocDrop<small>Large files</small></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span><span>SecretDrop<small>One-time secrets</small></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="badge linkup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#linkup"/></svg></span><span>LinkUp<small>Short links</small></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span><span>QR-Forge<small>Dynamic QR codes</small></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span><span>Pixelforge<small>Image tools</small></span></a></li>
+        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span><span>StatusDrop<small>Service status</small></span></a></li>
       </ul>
-      <hr class="kc-switcher-sep">
-      <div class="kc-switcher-foot">
-        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
-        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
-      </div>
-    </nav>
-    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-    <nav>
-      <a href="/#services" class="hide-xs">Services</a>
-      <a href="/projects/" class="hide-sm">Projects</a>
-      <a href="/privacy/" class="hide-sm">Privacy</a>
-      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <div class="quick"><a href="/account/">Account</a><a href="/privacy/">Privacy</a></div>
+      </nav>
+    </details>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"></a>
+    <nav class="primary-nav" aria-label="Navigation">
+      <a href="/projects/" aria-current="true">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
       <a href="/about/">About</a>
-      <a href="/account/" class="hide-sm">Account</a>
-      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
-      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
     </nav>
+    <div class="controls">
+      <details class="languages">
+        <summary aria-label="Language · English">EN <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+        <div class="popover"><a lang="en" hreflang="en" href="/projects/docdrop/" aria-current="page">English</a><a lang="es" hreflang="es" href="/es/projects/docdrop/">Español</a><a lang="fr" hreflang="fr" href="/fr/projects/docdrop/">Français</a><a lang="de" hreflang="de" href="/de/projects/docdrop/">Deutsch</a></div>
+      </details>
+      <button type="button" id="theme-toggle" hidden aria-label="Light mode" aria-pressed="false"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#sun"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#moon"/></svg></button>
+      <div data-session><a class="sign-in" href="/account/" aria-label="Account"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Account</span></a></div>
+    </div>
   </div>
 </header>
-
-<main>
-  <section class="hero pb-25">
-    <div class="wrap">
-      <p class="crumb"><a href="/">kaicorplabs.com</a> / <a href="/projects/">projects</a> / docdrop</p>
-      <p class="eyebrow"><span class="n">project</span> open source · self-hosted</p>
-      <h1 class="page-title">Send the whole file. Then let it disappear.</h1>
-      <p class="lede">The 6 GB video off your GoPro, uncompressed, over a link that survives a dropped connection — and deletes itself when its time is up.</p>
-      <div class="page-actions">
-        <a class="btn btn-primary" href="https://docdrop.kaicorplabs.com">Open DocDrop →</a>
-        <a class="btn btn-ghost" href="https://github.com/Ulzuhan/docdrop">Source on GitHub</a>
-      </div>
-      <div class="page-shot"><img src="/assets/shots/docdrop-v4.jpg" alt="DocDrop's home page: three files uploading, each with its remaining life and downloads left" width="760" height="475" srcset="/assets/shots/docdrop-v4-400.jpg 400w, /assets/shots/docdrop-v4.jpg 760w" sizes="(max-width: 1160px) 100vw, 1120px"></div>
-    </div>
-  </section>
-
-  <section class="pt-15">
-    <div class="wrap">
-      <div class="how mt-0">
-        <article>
-          <p class="k">The problem</p>
-          <h2>Everything recompresses or expires wrong</h2>
-          <p>Chat apps crush video; transfer services cap sizes or archive what you meant to be temporary. DocDrop moves the original bytes and honours the expiry you chose.</p>
-        </article>
-        <article>
-          <p class="k">Who it is for</p>
-          <h2>Small teams and families</h2>
-          <p>People who trust each other sharing big, short-lived files. Guest links let someone upload without any account at all — revocable, time-limited.</p>
-        </article>
-        <article>
-          <p class="k">Your data</p>
-          <h2>The link is the credential — and the key</h2>
-          <p>Files are encrypted in your browser by default; the key travels in the link's fragment, which never reaches the server. Every file carries its own expiry and an optional download cap; when either runs out it is deleted, not archived. There is deliberately no backup of the store: gone means gone.</p>
-        </article>
-        <article>
-          <p class="k">Honest limits</p>
-          <h2>Yours is yours</h2>
-          <p>Each account sees and manages only its own files and guest links. The storage quota is shared — defaults: 10 GB per file, 20 GB total, 30 days maximum life.</p>
-        </article>
-      </div>
-
-      <div class="prose">
-        <h2>Run your own copy</h2>
-        <p>Fail-closed by design: without a session secret and an OIDC client it starts, but nobody can sign in or upload. Any standard OIDC provider works.</p>
-        <pre>docker pull ghcr.io/ulzuhan/docdrop:latest
-# or: clone the repo and `docker compose up -d --build`
-# DEPLOYMENT.md in the repository covers the rest.</pre>
-        <p>The image is built from a tagged commit by CI, scanned for known
-        vulnerabilities before release, and published with provenance and an
-        SBOM. Or use ours: open <a href="https://docdrop.kaicorplabs.com">docdrop.kaicorplabs.com</a>
-        and ask for an account — a person approves it.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-        <p class="foot-note">
-          Independent software, self-hosted on our own hardware since 2026.
-        </p>
-      </div>
-      <div>
-        <h3>Services</h3>
-        <ul>
-          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
-          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
-          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
-          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
-          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
-          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
-          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
-          <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>About</h3>
-        <ul>
-          <li><a class="link" href="/projects/">The projects</a></li>
-          <li><a class="link" href="/account/">Your account</a></li>
-          <li><a class="link" href="/for-teams/">For teams</a></li>
-          <li><a class="link" href="/about/">About the lab</a></li>
-          <li><a class="link" href="/privacy/">Privacy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bar">
-      <span>© 2026 KaiCorp Labs</span>
-      <span>Signal over noise</span>
+<main class="wrap detail" id="main">
+<a class="back" href="/projects/">← Tools</a>
+<section class="gate docdrop">
+  <div class="visual">
+    <div class="art docdrop"><img alt="" src="/assets/studio/docdrop-v1.webp"></div>
+    <div class="pitch">
+      <div class="product-name"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span> DocDrop</div>
+      <h1>Large files,<br><span>temporary links.</span></h1>
+      <p>Send the original video in full resolution. Resume interrupted uploads and choose when the link expires.</p>
     </div>
   </div>
+  <div class="access">
+    <div class="access-body">
+      <div class="row"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span><span class="tag">Hosted</span></div>
+      <h2>DocDrop</h2>
+      <p><a href="/account/">Use KaiCorp Account to access the tools we host. We review your first request personally.</a></p>
+      <a class="btn primary" href="https://docdrop.kaicorplabs.com">Open DocDrop →</a>
+
+      <a class="source" href="https://github.com/Ulzuhan/docdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> Source on GitHub</a>
+    </div>
+    <details class="screenshot">
+      <summary>View screenshot <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+      <a href="/assets/shots/docdrop-v4.jpg">
+        <img loading="lazy" src="/assets/shots/docdrop-v4.jpg" srcset="/assets/shots/docdrop-v4-400.jpg 400w, /assets/shots/docdrop-v4.jpg 760w" sizes="(max-width: 760px) 90vw, 40vw" width="760" height="475" alt="DocDrop · Large files">
+      </a>
+    </details>
+  </div>
+</section>
+<div class="panels">
+  <article class="panel"><h2>How it works</h2><p>Recipients can download without an account. A guest link lets someone upload to you. Default limits are 10 GB per file, 20 GB shared storage and 30 days per transfer.</p></article>
+  <article class="panel"><h2>Privacy</h2><p>By default the browser encrypts each file. The key stays in the URL fragment, which the browser keeps out of server requests. Anyone with the full link can read the file. If you disable encryption we can read it too. Files are deleted on expiry or at the download limit, without backups.</p>
+    <a href="/privacy/#docdrop">Learn more →</a></article>
+</div>
+<div class="prose"><h2>Run your own copy</h2><p>Set storage quotas and expiry limits for your installation.</p><pre>docker pull ghcr.io/ulzuhan/docdrop:latest</pre>
+  <div class="actions"><a class="btn" href="https://github.com/Ulzuhan/docdrop#readme">Setup guide <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
+    <a class="btn" href="/for-teams/">Deploy for your team <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
+</div>
+</main>
+<footer class="wrap">
+  <a href="/">© 2026 KaiCorp Labs</a>
+  <details class="service-list">
+    <summary>Services <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+    <div class="popover"><div>
+        <h3>Services</h3>
+        <ul>
+          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
+          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
+          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
+          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
+          <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
+        </ul>
+      </div></div>
+  </details>
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="https://status.kaicorplabs.com"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg> System status</a>
+  <a href="https://github.com/Ulzuhan"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> GitHub</a>
 </footer>
-<script src="/assets/session.js?v=c7591515" defer></script>
+<script defer src="/assets/session.js?v=335a46bb" data-account="Account" data-mytools="Your tools" data-security="Security" data-admin="Administration" data-logout="Sign out" data-pending="Pending"></script>
 </body>
 </html>

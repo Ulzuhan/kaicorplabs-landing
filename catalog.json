@@ -3,6 +3,19 @@
   "base_url": "https://kaicorplabs.com",
   "services": [
     {
+      "slug": "trippanel",
+      "name": "TripPanel",
+      "host": "trippanel.kaicorplabs.com",
+      "url": "https://trippanel.kaicorplabs.com",
+      "desc": "Group travel",
+      "status": "preview",
+      "in_switcher": true,
+      "in_footer": true,
+      "project_path": "/projects/trippanel/",
+      "shot_version": "v1",
+      "category": "Travel"
+    },
+    {
       "slug": "tabup",
       "name": "TabUp",
       "host": "tabup.kaicorplabs.com",
@@ -12,31 +25,21 @@
       "in_switcher": true,
       "in_footer": true,
       "project_path": "/projects/tabup/",
-      "shot_version": "v3"
-    },
-    {
-      "slug": "qr-forge",
-      "name": "QR-Forge",
-      "host": "qr.kaicorplabs.com",
-      "url": "https://qr.kaicorplabs.com",
-      "desc": "Dynamic QR codes",
-      "status": "live",
-      "in_switcher": true,
-      "in_footer": true,
-      "project_path": "/projects/qr-forge/",
-      "shot_version": "v4"
+      "shot_version": "v3",
+      "category": "Travel"
     },
     {
       "slug": "docdrop",
       "name": "DocDrop",
       "host": "docdrop.kaicorplabs.com",
       "url": "https://docdrop.kaicorplabs.com",
-      "desc": "Encrypted file drops",
+      "desc": "Large file transfers",
       "status": "live",
       "in_switcher": true,
       "in_footer": true,
       "project_path": "/projects/docdrop/",
-      "shot_version": "v4"
+      "shot_version": "v4",
+      "category": "Share"
     },
     {
       "slug": "secretdrop",
@@ -48,7 +51,34 @@
       "in_switcher": true,
       "in_footer": true,
       "project_path": "/projects/secretdrop/",
-      "shot_version": "v4"
+      "shot_version": "v4",
+      "category": "Share"
+    },
+    {
+      "slug": "linkup",
+      "name": "LinkUp",
+      "host": "link.kaicorplabs.com",
+      "url": "https://link.kaicorplabs.com",
+      "desc": "Short links",
+      "status": "live",
+      "in_switcher": true,
+      "in_footer": true,
+      "project_path": "/projects/linkup/",
+      "shot_version": "v5",
+      "category": "Create"
+    },
+    {
+      "slug": "qr-forge",
+      "name": "QR-Forge",
+      "host": "qr.kaicorplabs.com",
+      "url": "https://qr.kaicorplabs.com",
+      "desc": "Dynamic QR codes",
+      "status": "live",
+      "in_switcher": true,
+      "in_footer": true,
+      "project_path": "/projects/qr-forge/",
+      "shot_version": "v4",
+      "category": "Create"
     },
     {
       "slug": "pixelforge",
@@ -60,31 +90,8 @@
       "in_switcher": true,
       "in_footer": true,
       "project_path": "/projects/pixelforge/",
-      "shot_version": "v4"
-    },
-    {
-      "slug": "linkup",
-      "name": "LinkUp",
-      "host": "link.kaicorplabs.com",
-      "url": "https://link.kaicorplabs.com",
-      "desc": "Privacy short links",
-      "status": "live",
-      "in_switcher": true,
-      "in_footer": true,
-      "project_path": "/projects/linkup/",
-      "shot_version": "v5"
-    },
-    {
-      "slug": "trippanel",
-      "name": "TripPanel",
-      "host": "trippanel.kaicorplabs.com",
-      "url": "https://trippanel.kaicorplabs.com",
-      "desc": "Group travel itineraries",
-      "status": "preview",
-      "in_switcher": true,
-      "in_footer": true,
-      "project_path": "/projects/trippanel/",
-      "shot_version": "v1"
+      "shot_version": "v4",
+      "category": "Create"
     },
     {
       "slug": "statusdrop",
@@ -95,8 +102,10 @@
       "status": "live",
       "in_switcher": true,
       "in_footer": true,
-      "project_path": null,
-      "shot_version": null
+      "project_path": "/projects/statusdrop/",
+      "shot_version": null,
+      "category": "Monitor",
+      "access": "public"
     }
   ]
 }
