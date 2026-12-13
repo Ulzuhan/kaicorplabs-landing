@@ -105,33 +105,6 @@ jobs:
             type=ref,event=branch
             type=sha,format=short,enable=${{ !startsWith(github.ref, 'refs/tags/v') }}
 
-      - id: scan-build
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          platforms: ${{ matrix.platform }}
-          push: false
-          load: true
-          tags: landing-candidate:scan
-          labels: |
-            ${{ steps.meta.outputs.labels }}
-            io.kaicorp.landing.rollback-image=${{ needs.previous.outputs.image }}
-          cache-from: type=gha,scope=${{ matrix.slug }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.slug }}
-          no-cache: ${{ startsWith(github.ref, 'refs/tags/') }}
-          # Refresh the Alpine security packages in the served image on every push.
-          no-cache-filters: ${{ !startsWith(github.ref, 'refs/tags/') && 'runtime' || '' }}
-
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: landing-candidate:scan
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: 1
-        env:
-          TRIVY_PLATFORM: ${{ matrix.platform }}
-          TRIVY_TIMEOUT: 20m
-
       - id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -149,6 +122,46 @@ jobs:
           # Refresh the Alpine security packages in the served image on every push.
           no-cache-filters: ${{ !startsWith(github.ref, 'refs/tags/') && 'runtime' || '' }}
 
+      # Built once and pushed by digest, untagged: nothing can deploy it yet. Everything below
+      # checks these exact bytes, so what gets tagged is what was scanned and tested.
+      - name: Platform manifest that will be scanned and published
+        id: scanned
+        env:
+          CANDIDATE: ${{ env.REGISTRY }}/${{ steps.ref.outputs.ref }}@${{ steps.build.outputs.digest }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          docker buildx imagetools inspect "$CANDIDATE" --raw > "$RUNNER_TEMP/pushed.json"
+          manifest=$(python3 - "$RUNNER_TEMP/pushed.json" "$PLATFORM" <<'PY'
+          import json, sys
+          doc = json.load(open(sys.argv[1]))
+          os_, arch = sys.argv[2].split("/")
+          found = [m["digest"] for m in doc.get("manifests", [])
+                   if m.get("platform", {}).get("os") == os_ and m.get("platform", {}).get("architecture") == arch]
+          if len(found) != 1:
+              sys.exit(f"expected one {sys.argv[2]} manifest in the pushed index, found {len(found)}")
+          print(found[0])
+          PY
+          )
+          [[ "$manifest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "manifest=${manifest}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### ${PLATFORM}: scanned and tested"
+            echo "- pushed by digest: \`${{ steps.build.outputs.digest }}\`"
+            echo "- platform manifest: \`${manifest}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.REGISTRY }}/${{ steps.ref.outputs.ref }}@${{ steps.scanned.outputs.manifest }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: 1
+        env:
+          # The registry, never a local image with the same name: the scan reads the pushed bytes.
+          TRIVY_IMAGE_SRC: remote
+          TRIVY_PLATFORM: ${{ matrix.platform }}
+          TRIVY_TIMEOUT: 20m
+
       # Exact pushed bytes for this architecture, run the way they will run: read-only root,
       # `nginx -t` inside, every row of tests/rules.tsv.
       - name: Functional test of the pushed image
@@ -165,15 +178,18 @@ jobs:
           CANDIDATE: ${{ env.REGISTRY }}/${{ steps.ref.outputs.ref }}@${{ steps.build.outputs.digest }}
         run: bash scripts/rehearsal.sh "$PRIOR" "$PRIOR_SOURCE" "$CANDIDATE" "$GITHUB_SHA"
 
-      - name: Export arch digest
+      - name: Export arch digest and scanned manifest
         run: |
           mkdir -p "${{ runner.temp }}/digests"
           printf '%s\n' "${{ steps.build.outputs.digest }}" > "${{ runner.temp }}/digests/${{ matrix.slug }}"
+          printf '%s\n' "${{ steps.scanned.outputs.manifest }}" > "${{ runner.temp }}/digests/${{ matrix.slug }}.scanned"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: digest-${{ matrix.slug }}
-          path: ${{ runner.temp }}/digests/${{ matrix.slug }}
+          path: |
+            ${{ runner.temp }}/digests/${{ matrix.slug }}
+            ${{ runner.temp }}/digests/${{ matrix.slug }}.scanned
           if-no-files-found: error
           retention-days: 1
 
@@ -246,6 +262,30 @@ jobs:
           echo "$INSPECT" | grep -q 'linux/amd64'
           echo "$INSPECT" | grep -q 'linux/arm64'
           echo "digest=${INDEX_DIGEST}" >> "$GITHUB_OUTPUT"
+
+      # The gate for "what is published is what was scanned": the index's image manifests must
+      # be exactly the two platform manifests Trivy and the tests read in the build jobs.
+      - name: The index holds only the scanned manifests
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ steps.ref.outputs.ref }}
+          DIGEST: ${{ steps.merge.outputs.digest }}
+          DIGEST_DIR: ${{ runner.temp }}/digests
+        run: |
+          docker buildx imagetools inspect "${IMAGE}@${DIGEST}" --raw > "$RUNNER_TEMP/index.json"
+          python3 - "$RUNNER_TEMP/index.json" "$DIGEST_DIR" "$DIGEST" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          from pathlib import Path
+          index = json.load(open(sys.argv[1]))
+          scanned = {slug: (Path(sys.argv[2]) / f"{slug}.scanned").read_text().strip() for slug in ("amd64", "arm64")}
+          images = {m["platform"]["architecture"]: m["digest"] for m in index["manifests"]
+                    if m.get("platform", {}).get("os") == "linux"}
+          if images != scanned:
+              sys.exit(f"index image manifests {images} != scanned {scanned}")
+          print(f"### Published index `{sys.argv[3]}`")
+          print("Its image manifests are the ones scanned and tested in the build jobs:")
+          for arch, digest in sorted(images.items()):
+              print(f"- linux/{arch}: `{digest}`")
+          PY
 
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:

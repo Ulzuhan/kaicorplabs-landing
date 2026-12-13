@@ -68,5 +68,116 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn("missing referenced local asset", res.stderr)
 
 
+def site_copy(tmp):
+    """El sitio, el catálogo, la tabla de reglas y los dos scripts en un directorio temporal."""
+    troot = Path(tmp)
+    shutil.copy2(ROOT / "catalog.json", troot / "catalog.json")
+    shutil.copytree(ROOT / "landing", troot / "landing")
+    shutil.copytree(ROOT / "arveil", troot / "arveil")
+    shutil.copytree(ROOT / "tests", troot / "tests")
+    (troot / "scripts").mkdir()
+    for script in (BUILD_SITE, CHECK_ASSETS):
+        (troot / "scripts" / script.name).write_text(script.read_text(encoding="utf-8"), encoding="utf-8")
+    return troot
+
+
+def edit(path, old, new):
+    text = path.read_text(encoding="utf-8")
+    if old not in text:
+        raise AssertionError(f"{old!r} no está en {path}")
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+def run(script, *args):
+    return subprocess.run([sys.executable, str(script), *args], capture_output=True, text=True, check=False)
+
+
+class BuildSiteFitTests(unittest.TestCase):
+    """build-site.py para en vez de saltarse una página que no encaja, y entonces no escribe nada."""
+
+    def test_page_without_the_switcher_stops_the_build_and_writes_nothing(self):
+        mod = load_build_site()
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = site_copy(tmp)
+            about = troot / "landing" / "about" / "index.html"
+            edit(about, '<ul class="kc-switcher-list">', '<ul class="kc-switcher-list kc-otra">')
+            index = troot / "landing" / "index.html"
+            edit(index, "TabUp", "StaleTool")
+            stale = index.read_text(encoding="utf-8")
+            with self.assertRaises(mod.PaginaNoEncaja) as ctx:
+                mod.sync(troot, write=True)
+            self.assertIn("landing/about/index.html: el selector de apps no encaja", str(ctx.exception))
+            self.assertEqual(index.read_text(encoding="utf-8"), stale)
+
+    def test_footer_that_does_not_fit_fails_on_the_command_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = site_copy(tmp)
+            edit(troot / "landing" / "privacy" / "index.html", "<h3>Services</h3>", "<h3>Servicios</h3>")
+            res = run(troot / "scripts" / "build-site.py", "--check")
+            self.assertEqual(res.returncode, 2, res.stderr)
+            self.assertIn("BUILD_SITE_FAIL landing/privacy/index.html: la lista de servicios del pie no encaja", res.stderr)
+
+    def test_page_without_chrome_must_not_grow_one(self):
+        mod = load_build_site()
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = site_copy(tmp)
+            edit(troot / "landing" / "50x.html", "</main>", '<nav class="kc-switcher"></nav></main>')
+            with self.assertRaises(mod.PaginaNoEncaja) as ctx:
+                mod.sync(troot, write=False)
+            self.assertIn("landing/50x.html: está en SIN_CROMO", str(ctx.exception))
+
+    def test_every_catalog_service_reaches_switcher_and_footer(self):
+        mod = load_build_site()
+        catalog = mod.load_catalog(ROOT)
+        index = (ROOT / "landing" / "index.html").read_text(encoding="utf-8")
+        for service in catalog["services"]:
+            self.assertIn(f'<li><a href="{service["url"]}" class="kc-switcher-link">', index)
+            self.assertIn(f'<li><a class="link" href="{service["url"]}">{service["name"]}</a></li>', index)
+
+
+class CheckAssetsCoverageTests(unittest.TestCase):
+    """check-assets.py cubre arveil/, los bloques <style> y las comillas simples."""
+
+    def assert_rejected(self, rel, old, new, message):
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = site_copy(tmp)
+            edit(troot / rel, old, new)
+            res = run(troot / "scripts" / "check-assets.py")
+            self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+            self.assertIn(f"ASSET_CHECK_FAIL {rel}: {message}", res.stderr)
+
+    def test_single_quoted_inline_style_in_arveil(self):
+        self.assert_rejected("arveil/install/index.html", "<main", "<main style='margin:0'", "inline style attribute")
+
+    def test_double_quoted_inline_style_in_landing(self):
+        self.assert_rejected("landing/about/index.html", "<main", '<main style="margin:0"', "inline style attribute")
+
+    def test_style_block_in_both_hosts(self):
+        self.assert_rejected("landing/index.html", "</head>", "<style>body{}</style></head>", "<style> block")
+        self.assert_rejected("arveil/index.html", "</head>", "<STYLE media='all'>p{}</STYLE></head>", "<style> block")
+
+    def test_single_quoted_unhashed_and_missing_assets(self):
+        self.assert_rejected("landing/about/index.html", "</head>", "<link rel='stylesheet' href='/assets/site.css'></head>",
+                             "unhashed reference to /assets/site.css")
+        self.assert_rejected("arveil/es/index.html", "</head>", "<link rel='icon' href='/assets/img/missing-v9.png'></head>",
+                             "missing referenced local asset /assets/img/missing-v9.png")
+
+    def test_arveil_mailto_and_sitemap(self):
+        self.assert_rejected("arveil/contact/index.html", "</main>", '<a href="mailto:raw@example.com">x</a></main>',
+                             "mailto: must be wrapped")
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = site_copy(tmp)
+            edit(troot / "arveil" / "sitemap.xml", "<loc>https://arveil.kaicorplabs.com/install/</loc>",
+                 "<loc>https://arveil.kaicorplabs.com/old/</loc>")
+            res = run(troot / "scripts" / "check-assets.py")
+            self.assertEqual(res.returncode, 1)
+            self.assertIn("arveil/install/index.html: missing /install/ from arveil/sitemap.xml", res.stderr)
+
+    def test_noindex_pages_stay_out_of_the_sitemap(self):
+        text = (ROOT / "arveil" / "join" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('name="robots" content="noindex"', text)
+        self.assertNotIn("/join/", (ROOT / "arveil" / "sitemap.xml").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
