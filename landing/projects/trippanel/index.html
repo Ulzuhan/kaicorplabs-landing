@@ -1,171 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TripPanel — group travel itineraries · KaiCorp Labs</title>
-<meta name="description" content="Keep the group's flights, ferries, stays and transfers in one itinerary. Review schedule changes and take the tickets you need offline.">
-<meta name="color-scheme" content="light dark">
-<script src="/assets/theme.js?v=130c25c0"></script>
-<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripPanel · Group travel · KaiCorp Labs</title>
+<meta name="description" content="Keep bookings, tickets and schedule changes together. See who needs to leave earlier when a flight changes.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080b11">
+<script src="/assets/theme.js?v=a32cec48"></script>
 <link rel="canonical" href="https://kaicorplabs.com/projects/trippanel/">
-
+<link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/trippanel/">
+<link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/trippanel/">
+<link rel="alternate" hreflang="fr" href="https://kaicorplabs.com/fr/projects/trippanel/">
+<link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/trippanel/">
+<link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/trippanel/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/projects/trippanel/">
-<meta property="og:title" content="TripPanel · KaiCorp Labs">
-<meta property="og:description" content="Keep the group's flights, ferries, stays and transfers in one itinerary. Review schedule changes and take the tickets you need offline.">
+<meta property="og:title" content="TripPanel · Group travel · KaiCorp Labs">
+<meta property="og:description" content="Keep bookings, tickets and schedule changes together. See who needs to leave earlier when a flight changes.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/shots/trippanel-v1.jpg">
-<meta property="og:image:alt" content="TripPanel's sample Philippines itinerary showing two flight departures after a schedule change and the ferry that arrives before them">
 <meta name="twitter:card" content="summary_large_image">
-
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/projects/trippanel/", "@type": "SoftwareApplication", "name": "TripPanel", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/shots/trippanel-v1.jpg", "sameAs": "https://github.com/Ulzuhan/trippanel"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=79dab92d">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "TripPanel",
-  "url": "https://kaicorplabs.com/projects/trippanel/",
-  "image": "https://kaicorplabs.com/assets/shots/trippanel-v1.jpg",
-  "description": "Keep the group's flights, ferries, stays and transfers in one itinerary. Review schedule changes and take the tickets you need offline.",
-  "applicationCategory": "TravelApplication",
-  "operatingSystem": "Web browser",
-  "license": "https://github.com/Ulzuhan/trippanel/blob/main/LICENSE",
-  "sameAs": ["https://github.com/Ulzuhan/trippanel"],
-  "author": { "@type": "Organization", "name": "KaiCorp Labs", "url": "https://kaicorplabs.com/" }
-}
-</script>
+<link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=70354bb8">
 </head>
 <body>
-<div class="bg"></div>
-<div class="grain"></div>
-
-<header class="nav">
-  <div class="wrap">
-    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
-    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
-      <p class="kc-switcher-title">KaiCorp Labs</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <details class="switcher">
+      <summary aria-label="Switch apps"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#grid"/></svg></summary>
+      <nav class="popover" aria-label="Switch apps">
+      <div class="quick"><a href="/projects/" aria-current="true">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
+      <a href="/about/">About</a></div>
       <ul class="kc-switcher-list">
-        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
-        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
-        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
-        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
-        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
-        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
-        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TripPanel</span><span class="kc-switcher-desc">Group travel itineraries</span></span></a></li>
-        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>StatusDrop</span><span class="kc-switcher-desc">Service status</span></span></a></li>
+        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="badge trippanel" aria-hidden="true">tp</span><span>TripPanel<small>Group travel</small></span></a></li>
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="badge tabup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#tabup"/></svg></span><span>TabUp<small>Shared expenses</small></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span><span>DocDrop<small>Large files</small></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span><span>SecretDrop<small>One-time secrets</small></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="badge linkup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#linkup"/></svg></span><span>LinkUp<small>Short links</small></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span><span>QR-Forge<small>Dynamic QR codes</small></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span><span>Pixelforge<small>Image tools</small></span></a></li>
+        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span><span>StatusDrop<small>Service status</small></span></a></li>
       </ul>
-      <hr class="kc-switcher-sep">
-      <div class="kc-switcher-foot">
-        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
-        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
-      </div>
-    </nav>
-    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-    <nav>
-      <a href="/#services" class="hide-xs">Services</a>
-      <a href="/projects/" class="hide-sm">Projects</a>
-      <a href="/privacy/" class="hide-sm">Privacy</a>
-      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <div class="quick"><a href="/account/">Account</a><a href="/privacy/">Privacy</a></div>
+      </nav>
+    </details>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"></a>
+    <nav class="primary-nav" aria-label="Navigation">
+      <a href="/projects/" aria-current="true">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
       <a href="/about/">About</a>
-      <a href="/account/" class="hide-sm">Account</a>
-      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
-      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
     </nav>
+    <div class="controls">
+      <details class="languages">
+        <summary aria-label="Language · English">EN <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+        <div class="popover"><a lang="en" hreflang="en" href="/projects/trippanel/" aria-current="page">English</a><a lang="es" hreflang="es" href="/es/projects/trippanel/">Español</a><a lang="fr" hreflang="fr" href="/fr/projects/trippanel/">Français</a><a lang="de" hreflang="de" href="/de/projects/trippanel/">Deutsch</a></div>
+      </details>
+      <button type="button" id="theme-toggle" hidden aria-label="Light mode" aria-pressed="false"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#sun"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#moon"/></svg></button>
+      <div data-session><a class="sign-in" href="/account/" aria-label="Account"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Account</span></a></div>
+    </div>
   </div>
 </header>
-
-<main>
-  <section class="hero pb-25">
-    <div class="wrap">
-      <p class="crumb"><a href="/">kaicorplabs.com</a> / <a href="/projects/">projects</a> / trippanel</p>
-      <p class="eyebrow"><span class="n">project</span> TripPanel · preview</p>
-      <h1 class="page-title">One itinerary for everyone on the trip.</h1>
-      <p class="lede">When an airline moves three travellers to an earlier flight, the group needs to know if their ferry still gets them there in time. TripPanel keeps the confirmed times, the people on each booking and their tickets together.</p>
-      <div class="page-actions">
-        <a class="btn btn-primary" href="https://trippanel.kaicorplabs.com">Open TripPanel →</a>
-        <a class="btn btn-ghost" href="https://trippanel.kaicorplabs.com/demo">Explore the sample trip</a>
-        <a class="btn btn-ghost" href="https://github.com/Ulzuhan/trippanel">Source on GitHub</a>
-      </div>
-      <div class="page-shot"><img src="/assets/shots/trippanel-v1.jpg" alt="TripPanel's sample Philippines itinerary showing two flight departures after a schedule change and the ferry that arrives before them" width="760" height="475" srcset="/assets/shots/trippanel-v1-400.jpg 400w, /assets/shots/trippanel-v1.jpg 760w" sizes="(max-width: 1160px) 100vw, 1120px"></div>
-    </div>
-  </section>
-
-  <section class="pt-15">
-    <div class="wrap">
-      <div class="how mt-0">
-        <article>
-          <p class="k">The sample trip</p>
-          <h2>Follow a flight change in the Philippines</h2>
-          <p>Open the fictional itinerary in Spanish. Follow a forwarded ticket, an offer and an approved change. Three travellers now have 25 minutes between the ferry and bag drop. Luz keeps her original flight.</p>
-        </article>
-        <article>
-          <p class="k">Bookings</p>
-          <h2>Bring the confirmation you already have</h2>
-          <p>Enter the details yourself or attach a PDF or screenshot. Review the extracted times and names before saving. A proposed change stays in review until it is approved.</p>
-          <p>For a hire car, add where and when to collect it and return it. Travellers on the booking can get a reminder for each appointment.</p>
-        </article>
-        <article>
-          <p class="k">Offline</p>
-          <h2>Take the next leg with you</h2>
-          <p>Download the group itinerary as a PDF, or choose a personal PDF with your connections. To take original tickets on your iPhone, select them and download the ZIP. Unzip it in Files before you leave. Open <code>viaje.html</code> for your itinerary or a ticket in <code>adjuntos</code>. Download a fresh copy after a schedule change.</p>
-          <p>Enter the shortest and longest time you expect a transfer to take. TripPanel shows how much time that leaves between the ferry’s arrival and bag drop.</p>
-        </article>
-        <article>
-          <p class="k">Sharing</p>
-          <h2>Choose who sees the trip and its tickets</h2>
-          <p>Use your KaiCorp account to create a trip and invite people. A read-only link or calendar shares the itinerary. Booking references and original tickets stay with authorised travellers. <a href="/privacy/#trippanel">TripPanel and your data →</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-        <p class="foot-note">
-          Independent software, self-hosted on our own hardware since 2026.
-        </p>
-      </div>
-      <div>
-        <h3>Services</h3>
-        <ul>
-          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
-          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
-          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
-          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
-          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
-          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
-          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
-          <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>About</h3>
-        <ul>
-          <li><a class="link" href="/projects/">The projects</a></li>
-          <li><a class="link" href="/account/">Your account</a></li>
-          <li><a class="link" href="/for-teams/">For teams</a></li>
-          <li><a class="link" href="/about/">About the lab</a></li>
-          <li><a class="link" href="/privacy/">Privacy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bar">
-      <span>© 2026 KaiCorp Labs</span>
-      <span>Signal over noise</span>
+<main class="wrap detail" id="main">
+<a class="back" href="/projects/">← Tools</a>
+<section class="gate trippanel">
+  <div class="visual">
+    <div class="art trippanel"><img alt="" src="/assets/studio/trippanel-v1.svg"></div>
+    <div class="pitch">
+      <div class="product-name"><span class="badge trippanel" aria-hidden="true">tp</span> TripPanel</div>
+      <h1>One trip,<br><span>one shared plan.</span></h1>
+      <p>Keep bookings, tickets and schedule changes together. See who needs to leave earlier when a flight changes.</p>
     </div>
   </div>
+  <div class="access">
+    <div class="access-body">
+      <div class="row"><span class="badge trippanel" aria-hidden="true">tp</span><span class="tag">Preview</span></div>
+      <h2>TripPanel</h2>
+      <p><a href="/account/">Use KaiCorp Account to access the tools we host. We review your first request personally.</a></p>
+      <a class="btn primary" href="https://trippanel.kaicorplabs.com">Open TripPanel →</a>
+      <a class="btn accent" href="https://trippanel.kaicorplabs.com/demo">Explore the sample trip <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
+      <a class="source" href="https://github.com/Ulzuhan/trippanel"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> Source on GitHub</a>
+    </div>
+    <details class="screenshot">
+      <summary>View screenshot <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+      <a href="/assets/shots/trippanel-v1.jpg">
+        <img loading="lazy" src="/assets/shots/trippanel-v1.jpg" srcset="/assets/shots/trippanel-v1-400.jpg 400w, /assets/shots/trippanel-v1.jpg 760w" sizes="(max-width: 760px) 90vw, 40vw" width="760" height="475" alt="TripPanel · Group travel">
+      </a>
+    </details>
+  </div>
+</section>
+<div class="panels">
+  <article class="panel"><h2>How it works</h2><p>Open the Philippines example without an account. Three travellers have just 25 minutes between the ferry and bag drop. For your own trip, review imported PDFs or screenshots, invite travellers and download a group or personal itinerary. Refresh offline copies after a change.</p></article>
+  <article class="panel"><h2>Privacy</h2><p>TripPanel stores travellers, bookings, uploaded files and change history. Shared links show the itinerary. Access to private details and tickets depends on the booking and the traveller.</p>
+    <a href="/privacy/#trippanel">Learn more →</a></article>
+</div>
+<div class="prose"><h2>Run your own copy</h2><p>Follow the repository guide to configure sign-in, storage and optional mail import.</p>
+  <div class="actions"><a class="btn" href="https://github.com/Ulzuhan/trippanel#readme">Setup guide <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
+    <a class="btn" href="/for-teams/">Deploy for your team <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
+</div>
+</main>
+<footer class="wrap">
+  <a href="/">© 2026 KaiCorp Labs</a>
+  <details class="service-list">
+    <summary>Services <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+    <div class="popover"><div>
+        <h3>Services</h3>
+        <ul>
+          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
+          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
+          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
+          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
+          <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
+        </ul>
+      </div></div>
+  </details>
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="https://status.kaicorplabs.com"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg> System status</a>
+  <a href="https://github.com/Ulzuhan"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> GitHub</a>
 </footer>
-<script src="/assets/session.js?v=c7591515" defer></script>
+<script defer src="/assets/session.js?v=335a46bb" data-account="Account" data-mytools="Your tools" data-security="Security" data-admin="Administration" data-logout="Sign out" data-pending="Pending"></script>
 </body>
 </html>

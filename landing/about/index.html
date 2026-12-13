@@ -1,182 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About the lab · KaiCorp Labs</title>
-<meta name="description" content="KaiCorp Labs is an independent software lab: we write the tools we wanted to exist, run them on hardware we own, and publish the source for our live services. Small on purpose.">
-<meta name="color-scheme" content="light dark">
-<script src="/assets/theme.js?v=130c25c0"></script>
-<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · KaiCorp Labs</title>
+<meta name="description" content="KaiCorp Labs is an independent software lab. We build open-source tools for everyday tasks, run them ourselves and publish the code so you can run them too.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080b11">
+<script src="/assets/theme.js?v=a32cec48"></script>
 <link rel="canonical" href="https://kaicorplabs.com/about/">
-
+<link rel="alternate" hreflang="en" href="https://kaicorplabs.com/about/">
+<link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/about/">
+<link rel="alternate" hreflang="fr" href="https://kaicorplabs.com/fr/about/">
+<link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/about/">
+<link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/about/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/about/">
 <meta property="og:title" content="About · KaiCorp Labs">
-<meta property="og:description" content="An independent software lab. Small on purpose.">
+<meta property="og:description" content="KaiCorp Labs is an independent software lab. We build open-source tools for everyday tasks, run them ourselves and publish the code so you can run them too.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
+<link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=79dab92d">
+<link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=70354bb8">
 </head>
 <body>
-<div class="bg"></div>
-<div class="grain"></div>
-
-<header class="nav">
-  <div class="wrap">
-    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
-    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
-      <p class="kc-switcher-title">KaiCorp Labs</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <details class="switcher">
+      <summary aria-label="Switch apps"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#grid"/></svg></summary>
+      <nav class="popover" aria-label="Switch apps">
+      <div class="quick"><a href="/projects/">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
+      <a href="/about/" aria-current="page">About</a></div>
       <ul class="kc-switcher-list">
-        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
-        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
-        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
-        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
-        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
-        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
-        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TripPanel</span><span class="kc-switcher-desc">Group travel itineraries</span></span></a></li>
-        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>StatusDrop</span><span class="kc-switcher-desc">Service status</span></span></a></li>
+        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="badge trippanel" aria-hidden="true">tp</span><span>TripPanel<small>Group travel</small></span></a></li>
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="badge tabup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#tabup"/></svg></span><span>TabUp<small>Shared expenses</small></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span><span>DocDrop<small>Large files</small></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span><span>SecretDrop<small>One-time secrets</small></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="badge linkup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#linkup"/></svg></span><span>LinkUp<small>Short links</small></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span><span>QR-Forge<small>Dynamic QR codes</small></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span><span>Pixelforge<small>Image tools</small></span></a></li>
+        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span><span>StatusDrop<small>Service status</small></span></a></li>
       </ul>
-      <hr class="kc-switcher-sep">
-      <div class="kc-switcher-foot">
-        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
-        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
-      </div>
+      <div class="quick"><a href="/account/">Account</a><a href="/privacy/">Privacy</a></div>
+      </nav>
+    </details>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"></a>
+    <nav class="primary-nav" aria-label="Navigation">
+      <a href="/projects/">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
+      <a href="/about/" aria-current="page">About</a>
     </nav>
-    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-    <nav>
-      <a href="/#services" class="hide-xs">Services</a>
-      <a href="/projects/" class="hide-sm">Projects</a>
-      <a href="/privacy/" class="hide-sm">Privacy</a>
-      <a href="/for-teams/" class="hide-sm">For teams</a>
-      <a href="/about/">About</a>
-      <a href="/account/" class="hide-sm">Account</a>
-      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
-      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
-    </nav>
+    <div class="controls">
+      <details class="languages">
+        <summary aria-label="Language · English">EN <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+        <div class="popover"><a lang="en" hreflang="en" href="/about/" aria-current="page">English</a><a lang="es" hreflang="es" href="/es/about/">Español</a><a lang="fr" hreflang="fr" href="/fr/about/">Français</a><a lang="de" hreflang="de" href="/de/about/">Deutsch</a></div>
+      </details>
+      <button type="button" id="theme-toggle" hidden aria-label="Light mode" aria-pressed="false"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#sun"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#moon"/></svg></button>
+      <div data-session><a class="sign-in" href="/account/" aria-label="Account"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Account</span></a></div>
+    </div>
   </div>
 </header>
-
-<main>
-  <section class="hero pb-2">
-    <div class="wrap">
-      <p class="crumb"><a href="/">kaicorplabs.com</a> / about</p>
-      <p class="eyebrow"><span class="n">02</span> About the lab</p>
-      <h1 class="page-title">An independent lab. Small on purpose.</h1>
-      <p class="lede">
-        KaiCorp Labs writes the tools we wanted to exist and runs them on
-        hardware we own. No growth team, no investors, no data to resell —
-        which is why everything on this site can afford to be honest.
-      </p>
-    </div>
-  </section>
-
-  <section class="pt-0">
-    <div class="wrap">
-      <div class="how mt-0">
-        <article>
-          <p class="k">What this is</p>
-          <h2>Built here, run here</h2>
-          <p>
-            Every service on this site was written by us, for a need we
-            actually had — and then operated by us, daily, before anyone else
-            was let near it. If we would not run it ourselves, it does not ship.
-          </p>
-        </article>
-        <article>
-          <p class="k">Open source</p>
-          <h2>Take the code, not our word</h2>
-          <p>
-            The seven live services are MIT-licensed on
-            <a href="https://github.com/Ulzuhan" class="text-cyan">GitHub</a>,
-            with their security notes published alongside the code. Releases are
-            container images built by CI from tagged commits, vulnerability-scanned
-            before publishing, with provenance and an SBOM attached.
-          </p>
-        </article>
-        <article>
-          <p class="k">Accounts</p>
-          <h2>Approved by a person</h2>
-          <p>
-            There is no open signup and no funnel. Each service has its own
-            front door: ask for an account there, and a person reads the
-            request and approves it — one identity works across all seven.
-          </p>
-        </article>
-        <article>
-          <p class="k">The discipline</p>
-          <h2>Measured, not assumed</h2>
-          <p>
-            Each repository documents what its service stores, what it never
-            stores, and what was actually verified — not what we hope is true.
-            When an audit finds something, the finding and the fix are written
-            down where anyone can read them.
-          </p>
-        </article>
-      </div>
-
-      <div class="prose">
-        <h2>Contact</h2>
-        <p>
-          The code, the issues and the releases all live on
-          <a href="https://github.com/Ulzuhan">github.com/Ulzuhan</a> — an issue
-          on the relevant repository is the fastest way to reach us about a
-          project. For anything else — a question, a bug you would rather not
-          file in public, or wanting one of these deployed somewhere else —
-          write to <!--email_off--><a href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com</a><!--/email_off-->.
-        </p>
-      </div>
-    </div>
-  </section>
+<main class="wrap about" id="main">
+<div class="intro"><p class="eyebrow">About</p><h1>Built and run by us.</h1><p class="lede">KaiCorp Labs is an independent software lab. We build open-source tools for everyday tasks, run them ourselves and publish the code so you can run them too.</p></div>
+<div class="panels">
+  <article class="panel"><h2>Open development</h2><p>Each tool has a public repository with source code, installation instructions and release history. You can inspect how it works before deciding where to run it.</p></article>
+  <article class="panel"><h2>Where your data goes</h2><p>Every product page describes the data the tool uses, its limits and how to host it yourself. Our privacy page covers the services we run.</p></article>
+</div>
+<div class="prose"><h2>Get in touch</h2><p>Use the project’s GitHub issues for public feedback. For private questions and deployment enquiries, email us.</p>
+  <div class="actions"><!--email_off--><a class="btn primary" href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><!--/email_off--><a class="btn" href="https://github.com/Ulzuhan">GitHub <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a></div>
+</div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-        <p class="foot-note">
-          Independent software, self-hosted on our own hardware since 2026.
-        </p>
-      </div>
-      <div>
+<footer class="wrap">
+  <a href="/">© 2026 KaiCorp Labs</a>
+  <details class="service-list">
+    <summary>Services <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+    <div class="popover"><div>
         <h3>Services</h3>
         <ul>
+          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
           <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
-          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
           <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
           <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
-          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
           <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
-          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
           <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>About</h3>
-        <ul>
-          <li><a class="link" href="/projects/">The projects</a></li>
-          <li><a class="link" href="/account/">Your account</a></li>
-          <li><a class="link" href="/for-teams/">For teams</a></li>
-          <li><a class="link" href="/about/">About the lab</a></li>
-          <li><a class="link" href="/privacy/">Privacy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bar">
-      <span>© 2026 KaiCorp Labs</span>
-      <span>Signal over noise</span>
-    </div>
-  </div>
+      </div></div>
+  </details>
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="https://status.kaicorplabs.com"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg> System status</a>
+  <a href="https://github.com/Ulzuhan"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> GitHub</a>
 </footer>
-<script src="/assets/session.js?v=c7591515" defer></script>
+<script defer src="/assets/session.js?v=335a46bb" data-account="Account" data-mytools="Your tools" data-security="Security" data-admin="Administration" data-logout="Sign out" data-pending="Pending"></script>
 </body>
 </html>

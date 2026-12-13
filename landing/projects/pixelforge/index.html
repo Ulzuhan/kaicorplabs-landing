@@ -1,180 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixelforge — background removal and vectorisation, self-hosted · KaiCorp Labs</title>
-<meta name="description" content="Cut backgrounds out of photos or turn logos into scalable vectors, on hardware you control. Full resolution, no watermark, nothing kept. Open source.">
-<meta name="color-scheme" content="light dark">
-<script src="/assets/theme.js?v=130c25c0"></script>
-<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelforge · Image tools · KaiCorp Labs</title>
+<meta name="description" content="Cut out a photo at full resolution or turn artwork into a vector that scales for print.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080b11">
+<script src="/assets/theme.js?v=a32cec48"></script>
 <link rel="canonical" href="https://kaicorplabs.com/projects/pixelforge/">
-
+<link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/pixelforge/">
+<link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/pixelforge/">
+<link rel="alternate" hreflang="fr" href="https://kaicorplabs.com/fr/projects/pixelforge/">
+<link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/pixelforge/">
+<link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/pixelforge/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/projects/pixelforge/">
-<meta property="og:title" content="Pixelforge · KaiCorp Labs">
-<meta property="og:description" content="Cut backgrounds out of photos or turn logos into scalable vectors, on hardware you control. Full resolution, no watermark, nothing kept. Open source.">
+<meta property="og:title" content="Pixelforge · Image tools · KaiCorp Labs">
+<meta property="og:description" content="Cut out a photo at full resolution or turn artwork into a vector that scales for print.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/shots/pixelforge-v4.jpg">
-<meta property="og:image:alt" content="Pixelforge showing a photo before and after its background is removed">
 <meta name="twitter:card" content="summary_large_image">
-
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/projects/pixelforge/", "@type": "SoftwareApplication", "name": "Pixelforge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/shots/pixelforge-v4.jpg", "sameAs": "https://github.com/Ulzuhan/pixelforge"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=79dab92d">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Pixelforge",
-  "url": "https://pixel.kaicorplabs.com/",
-  "image": "https://kaicorplabs.com/assets/shots/pixelforge-v4.jpg",
-  "description": "Cut backgrounds out of photos or turn logos into scalable vectors, on hardware you control. Full resolution, no watermark, nothing kept. Open source.",
-  "applicationCategory": "DesignApplication",
-  "operatingSystem": "Web browser",
-  "license": "https://github.com/Ulzuhan/pixelforge/blob/main/LICENSE",
-  "sameAs": ["https://github.com/Ulzuhan/pixelforge"],
-  "author": { "@type": "Organization", "name": "KaiCorp Labs", "url": "https://kaicorplabs.com/" }
-}
-</script>
+<link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=70354bb8">
 </head>
 <body>
-<div class="bg"></div>
-<div class="grain"></div>
-
-<header class="nav">
-  <div class="wrap">
-    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
-    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
-      <p class="kc-switcher-title">KaiCorp Labs</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <details class="switcher">
+      <summary aria-label="Switch apps"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#grid"/></svg></summary>
+      <nav class="popover" aria-label="Switch apps">
+      <div class="quick"><a href="/projects/" aria-current="true">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
+      <a href="/about/">About</a></div>
       <ul class="kc-switcher-list">
-        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
-        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
-        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
-        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
-        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
-        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
-        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TripPanel</span><span class="kc-switcher-desc">Group travel itineraries</span></span></a></li>
-        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>StatusDrop</span><span class="kc-switcher-desc">Service status</span></span></a></li>
+        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="badge trippanel" aria-hidden="true">tp</span><span>TripPanel<small>Group travel</small></span></a></li>
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="badge tabup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#tabup"/></svg></span><span>TabUp<small>Shared expenses</small></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span><span>DocDrop<small>Large files</small></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span><span>SecretDrop<small>One-time secrets</small></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="badge linkup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#linkup"/></svg></span><span>LinkUp<small>Short links</small></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span><span>QR-Forge<small>Dynamic QR codes</small></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span><span>Pixelforge<small>Image tools</small></span></a></li>
+        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span><span>StatusDrop<small>Service status</small></span></a></li>
       </ul>
-      <hr class="kc-switcher-sep">
-      <div class="kc-switcher-foot">
-        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
-        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
-      </div>
-    </nav>
-    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-    <nav>
-      <a href="/#services" class="hide-xs">Services</a>
-      <a href="/projects/" class="hide-sm">Projects</a>
-      <a href="/privacy/" class="hide-sm">Privacy</a>
-      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <div class="quick"><a href="/account/">Account</a><a href="/privacy/">Privacy</a></div>
+      </nav>
+    </details>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"></a>
+    <nav class="primary-nav" aria-label="Navigation">
+      <a href="/projects/" aria-current="true">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
       <a href="/about/">About</a>
-      <a href="/account/" class="hide-sm">Account</a>
-      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
-      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
     </nav>
+    <div class="controls">
+      <details class="languages">
+        <summary aria-label="Language · English">EN <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+        <div class="popover"><a lang="en" hreflang="en" href="/projects/pixelforge/" aria-current="page">English</a><a lang="es" hreflang="es" href="/es/projects/pixelforge/">Español</a><a lang="fr" hreflang="fr" href="/fr/projects/pixelforge/">Français</a><a lang="de" hreflang="de" href="/de/projects/pixelforge/">Deutsch</a></div>
+      </details>
+      <button type="button" id="theme-toggle" hidden aria-label="Light mode" aria-pressed="false"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#sun"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#moon"/></svg></button>
+      <div data-session><a class="sign-in" href="/account/" aria-label="Account"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Account</span></a></div>
+    </div>
   </div>
 </header>
-
-<main>
-  <section class="hero pb-25">
-    <div class="wrap">
-      <p class="crumb"><a href="/">kaicorplabs.com</a> / <a href="/projects/">projects</a> / pixelforge</p>
-      <p class="eyebrow"><span class="n">project</span> open source · self-hosted</p>
-      <h1 class="page-title">Cut the background. Keep the pixels. Keep nothing else.</h1>
-      <p class="lede">Background removal and image vectorisation running on our own machine: full resolution out, no watermark, and your image is gone the moment the job ends.</p>
-      <div class="page-actions">
-        <a class="btn btn-primary" href="https://pixel.kaicorplabs.com">Open Pixelforge →</a>
-        <a class="btn btn-ghost" href="https://github.com/Ulzuhan/pixelforge">Source on GitHub</a>
-      </div>
-      <div class="page-shot"><img src="/assets/shots/pixelforge-v4.jpg" alt="Pixelforge's home page: a photo split by a draggable line, background still there on one side and gone on the other" width="760" height="475" srcset="/assets/shots/pixelforge-v4-400.jpg 400w, /assets/shots/pixelforge-v4.jpg 760w" sizes="(max-width: 1160px) 100vw, 1120px"></div>
-    </div>
-  </section>
-
-  <section class="pt-15">
-    <div class="wrap">
-      <div class="how mt-0">
-        <article>
-          <p class="k">The problem</p>
-          <h2>Good cutouts cost a subscription — and your images</h2>
-          <p>The usual tools watermark the free tier and upload your originals to somebody else's cloud. This one runs the models locally and charges nobody.</p>
-        </article>
-        <article>
-          <p class="k">Who it is for</p>
-          <h2>Design work, shops, one-off jobs</h2>
-          <p>Product photos that need clean cutouts; logos that need to scale to a billboard. Four segmentation models to choose from, plus vectorisation with real controls.</p>
-        </article>
-        <article>
-          <p class="k">Your data</p>
-          <h2>Alive for one request, then gone</h2>
-          <p>Uploads live in a private temporary space for exactly the duration of the job and are deleted in a finally block — with sweeps for anything orphaned. Nothing is stored, so there is nothing to leak.</p>
-        </article>
-        <article>
-          <p class="k">Honest limits</p>
-          <h2>Real CPU, real queues</h2>
-          <p>Neural networks on CPU cost seconds per job: two run at once, the rest queue, uploads cap at 50 MB, and every job requires an account — an open endpoint would be free compute for strangers.</p>
-        </article>
-      </div>
-
-      <div class="prose">
-        <h2>Run your own copy</h2>
-        <p>First start downloads the four ONNX models (~400 MB) with their sha256 pinned — if upstream ever served different bytes, it refuses to boot. The heaviest image of the family.</p>
-        <pre>docker pull ghcr.io/ulzuhan/pixelforge:latest
-# or: clone the repo and `docker compose up -d --build`
-# DEPLOYMENT.md in the repository covers the rest.</pre>
-        <p>The image is built from a tagged commit by CI, scanned for known
-        vulnerabilities before release, and published with provenance and an
-        SBOM. Or use ours: open <a href="https://pixel.kaicorplabs.com">pixel.kaicorplabs.com</a>
-        and ask for an account — a person approves it.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-        <p class="foot-note">
-          Independent software, self-hosted on our own hardware since 2026.
-        </p>
-      </div>
-      <div>
-        <h3>Services</h3>
-        <ul>
-          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
-          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
-          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
-          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
-          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
-          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
-          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
-          <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>About</h3>
-        <ul>
-          <li><a class="link" href="/projects/">The projects</a></li>
-          <li><a class="link" href="/account/">Your account</a></li>
-          <li><a class="link" href="/for-teams/">For teams</a></li>
-          <li><a class="link" href="/about/">About the lab</a></li>
-          <li><a class="link" href="/privacy/">Privacy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bar">
-      <span>© 2026 KaiCorp Labs</span>
-      <span>Signal over noise</span>
+<main class="wrap detail" id="main">
+<a class="back" href="/projects/">← Tools</a>
+<section class="gate pixelforge">
+  <div class="visual">
+    <div class="art pixelforge"><img alt="" src="/assets/studio/pixelforge-v1.webp"></div>
+    <div class="pitch">
+      <div class="product-name"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span> Pixelforge</div>
+      <h1>Keep the subject.<br><span>Remove the background.</span></h1>
+      <p>Cut out a photo at full resolution or turn artwork into a vector that scales for print.</p>
     </div>
   </div>
+  <div class="access">
+    <div class="access-body">
+      <div class="row"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span><span class="tag">Hosted</span></div>
+      <h2>Pixelforge</h2>
+      <p><a href="/account/">Use KaiCorp Account to access the tools we host. We review your first request personally.</a></p>
+      <a class="btn primary" href="https://pixel.kaicorplabs.com">Open Pixelforge →</a>
+
+      <a class="source" href="https://github.com/Ulzuhan/pixelforge"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> Source on GitHub</a>
+    </div>
+    <details class="screenshot">
+      <summary>View screenshot <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+      <a href="/assets/shots/pixelforge-v4.jpg">
+        <img loading="lazy" src="/assets/shots/pixelforge-v4.jpg" srcset="/assets/shots/pixelforge-v4-400.jpg 400w, /assets/shots/pixelforge-v4.jpg 760w" sizes="(max-width: 760px) 90vw, 40vw" width="760" height="475" alt="Pixelforge · Image tools">
+      </a>
+    </details>
+  </div>
+</section>
+<div class="panels">
+  <article class="panel"><h2>How it works</h2><p>Upload an image up to 50 MB. Download the result without a watermark. Two jobs can run at once and further jobs wait in the queue.</p></article>
+  <article class="panel"><h2>Privacy</h2><p>Our server processes images without forwarding them to an external image service. Uploaded images are deleted when the job finishes.</p>
+    <a href="/privacy/#pixelforge">Learn more →</a></article>
+</div>
+<div class="prose"><h2>Run your own copy</h2><p>The first start downloads four models, around 400 MB in total, and checks their hashes.</p><pre>docker pull ghcr.io/ulzuhan/pixelforge:latest</pre>
+  <div class="actions"><a class="btn" href="https://github.com/Ulzuhan/pixelforge#readme">Setup guide <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
+    <a class="btn" href="/for-teams/">Deploy for your team <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
+</div>
+</main>
+<footer class="wrap">
+  <a href="/">© 2026 KaiCorp Labs</a>
+  <details class="service-list">
+    <summary>Services <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+    <div class="popover"><div>
+        <h3>Services</h3>
+        <ul>
+          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
+          <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
+          <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
+          <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
+          <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
+          <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
+        </ul>
+      </div></div>
+  </details>
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="https://status.kaicorplabs.com"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg> System status</a>
+  <a href="https://github.com/Ulzuhan"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> GitHub</a>
 </footer>
-<script src="/assets/session.js?v=c7591515" defer></script>
+<script defer src="/assets/session.js?v=335a46bb" data-account="Account" data-mytools="Your tools" data-security="Security" data-admin="Administration" data-logout="Sign out" data-pending="Pending"></script>
 </body>
 </html>

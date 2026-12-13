@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 — 2026-12-13
+
+- The home page now highlights what people can do with the tools. Product
+  pages, workflows and team deployment options share the new design, with
+  dark and light themes and locally served artwork, icons and typefaces.
+- English keeps its existing URLs. Spanish, French and German pages live
+  under `/es/`, `/fr/` and `/de/`. The language selector keeps the current
+  page, and links to KaiCorp Account carry the selected language.
+- The static generator checks that translations have matching keys and
+  emits localized navigation, page metadata, language links and the sitemap.
+
 ## 1.3.0 — 2026-12-13
 
 - StatusDrop joins the site switcher and the footer's services on every page, after TripPanel,

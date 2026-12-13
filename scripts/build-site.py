@@ -3,12 +3,14 @@
 import argparse
 import datetime
 import hashlib
-import html
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_landing import pages
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = {
@@ -18,7 +20,7 @@ ASSETS = {
     "/assets/arveil.css": "arveil/assets/arveil.css",
 }
 SWITCHER_RE = re.compile(r'<ul class="kc-switcher-list">\n.*?\n      </ul>', re.S)
-FOOTER_SERVICES_RE = re.compile(r'<div>\n        <h3>Services</h3>\n        <ul>\n.*?\n        </ul>\n      </div>', re.S)
+FOOTER_SERVICES_RE = re.compile(r'<div>\n        <h3>(?:Services|Servicios|Dienste)</h3>\n        <ul>\n.*?\n        </ul>\n      </div>', re.S)
 ASSET_VER_RE = re.compile(r'(/assets/(?:site\.css|theme\.js|session\.js|arveil\.css))\?v=[0-9a-f]{8}\b')
 SITEMAP_LOC_RE = re.compile(r'<url><loc>([^<]+)</loc><lastmod>([^<]+)</lastmod></url>')
 
@@ -51,24 +53,6 @@ def asset_hashes(root=ROOT):
             raise FileNotFoundError(f"Falta asset {rel}")
         out[url] = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
     return out
-
-
-def render_switcher_list(catalog):
-    items = [
-        f'        <li><a href="{html.escape(s["url"], quote=True)}" class="kc-switcher-link">'
-        f'<span class="kc-switcher-meta"><span>{html.escape(s["name"])}</span>'
-        f'<span class="kc-switcher-desc">{html.escape(s["desc"])}</span></span></a></li>'
-        for s in catalog["services"] if s.get("in_switcher")
-    ]
-    return '<ul class="kc-switcher-list">\n' + "\n".join(items) + "\n      </ul>"
-
-
-def render_footer_services(catalog):
-    items = [
-        f'          <li><a class="link" href="{html.escape(s["url"], quote=True)}">{html.escape(s["name"])}</a></li>'
-        for s in catalog["services"] if s.get("in_footer")
-    ]
-    return '<div>\n        <h3>Services</h3>\n        <ul>\n' + "\n".join(items) + "\n        </ul>\n      </div>"
 
 
 def git_lastmod(root, rel_path):
@@ -119,6 +103,10 @@ def encaje_landing(rel, text):
             return [f"{rel}: está en SIN_CROMO pero lleva selector o pie; quítala de la lista"]
         return []
     errores = []
+    lang = rel.split("/")[1]
+    services = {"es": "Servicios", "de": "Dienste"}.get(lang, "Services")
+    if f"<h3>{services}</h3>" not in text:
+        errores.append(f"{rel}: la lista de servicios del pie no encaja (idioma)")
     for nombre, regex in (("el selector de apps", SWITCHER_RE), ("la lista de servicios del pie", FOOTER_SERVICES_RE)):
         n = len(regex.findall(text))
         if n != 1:
@@ -129,8 +117,7 @@ def encaje_landing(rel, text):
 def sync(root=ROOT, *, write=False):
     catalog = load_catalog(root)
     hashes = asset_hashes(root)
-    switcher = render_switcher_list(catalog)
-    footer = render_footer_services(catalog)
+    rendered = dict(pages(root, catalog))
     pendientes = []
     errores = []
 
@@ -148,11 +135,19 @@ def sync(root=ROOT, *, write=False):
                     errores.extend(fallos)
                     continue
                 if rel not in SIN_CROMO:
-                    updated = SWITCHER_RE.sub(switcher, updated, count=1)
-                    updated = FOOTER_SERVICES_RE.sub(footer, updated, count=1)
+                    if rel not in rendered:
+                        errores.append(f"{rel}: no hay plantilla para esta página")
+                        continue
+                    updated = rendered.pop(rel)
+                    errores.extend(encaje_landing(rel, updated))
             updated = ASSET_VER_RE.sub(lambda m: f"{m.group(1)}?v={hashes[m.group(1)]}", updated)
             if updated != original:
                 pendientes.append((page, rel, updated))
+
+    for rel, page_text in rendered.items():
+        errores.extend(encaje_landing(rel, page_text))
+        updated = ASSET_VER_RE.sub(lambda m: f"{m.group(1)}?v={hashes[m.group(1)]}", page_text)
+        pendientes.append((root / rel, rel, updated))
 
     # Nada se escribe si una sola página no encaja: o se regenera todo o no se toca nada.
     if errores:
@@ -160,6 +155,7 @@ def sync(root=ROOT, *, write=False):
     changed = []
     for page, rel, updated in pendientes:
         if write:
+            page.parent.mkdir(exist_ok=True, parents=True)
             page.write_text(updated, encoding="utf-8")
         changed.append(rel)
 
