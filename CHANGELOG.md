@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.0 — 2026-12-13
+
+- StatusDrop joins the site switcher and the footer's services on every page, after TripPanel,
+  as `status.kaicorplabs.com` ("Service status"). It is the public status page, not a tool you
+  ask for, so it gets no card under "Open services". KaiCorp Account's switcher already lists it.
+- No inline styles left: every `style="…"` became a class in `site.css`, and the site's policy
+  drops `'unsafe-inline'` from `style-src`. The pages look the same.
+- The security headers live in two snippets, one per host, included wherever a location repeats
+  them. `server_tokens off` and `absolute_redirect off` moved to `http{}`, so Arveil's
+  trailing-slash redirects are now relative too (they named `http://`). The retired `auth.` page
+  and Arveil's `assetlinks.json` gained the missing `X-Frame-Options` and `Referrer-Policy`.
+  Text responses are gzipped, and request bodies are limited to 1 KB: nothing here takes one.
+- `session.js` closes the account menu with Escape and only adds `?sso=1` to links on
+  `*.kaicorplabs.com`.
+- The switcher, the footer's services, the sitemap and the `?v=` hashes come from `catalog.json`
+  through `scripts/build-site.py`. It now stops on a page whose switcher or footer does not fit,
+  instead of skipping it, and then writes nothing.
+- `scripts/check-assets.py` covers Arveil's pages as well, rejects `<style>` blocks and
+  single-quoted style attributes, and checks each host's own sitemap and rules.
+- The image Trivy scans is the image that is published: each architecture is built once and
+  pushed by digest, the scan reads those pushed bytes, and the index must hold exactly the
+  scanned manifests before it is attested and tagged. Since 1.2.3 a second, unscanned build was
+  pushed.
+
 ## 1.2.3 — 2026-12-08
 
 - The 404 host no longer answers for `account.kaicorplabs.com`. KaiCorp Account serves that
