@@ -85,6 +85,18 @@
       "in_footer": true,
       "project_path": "/projects/trippanel/",
       "shot_version": "v1"
+    },
+    {
+      "slug": "statusdrop",
+      "name": "StatusDrop",
+      "host": "status.kaicorplabs.com",
+      "url": "https://status.kaicorplabs.com",
+      "desc": "Service status",
+      "status": "live",
+      "in_switcher": true,
+      "in_footer": true,
+      "project_path": null,
+      "shot_version": null
     }
   ]
 }

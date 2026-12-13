@@ -22,6 +22,19 @@ FOOTER_SERVICES_RE = re.compile(r'<div>\n        <h3>Services</h3>\n        <ul>
 ASSET_VER_RE = re.compile(r'(/assets/(?:site\.css|theme\.js|session\.js|arveil\.css))\?v=[0-9a-f]{8}\b')
 SITEMAP_LOC_RE = re.compile(r'<url><loc>([^<]+)</loc><lastmod>([^<]+)</lastmod></url>')
 
+# Las páginas de landing/ que no llevan selector ni pie: la de error que nginx sirve cuando algo
+# falla, que no debe depender de nada más. Todas las demás tienen que llevar los dos bloques,
+# exactamente una vez y con la forma que este script reescribe.
+SIN_CROMO = {"landing/50x.html"}
+
+
+class PaginaNoEncaja(ValueError):
+    """Una página no tiene la forma que el generador espera: se para en vez de saltársela."""
+
+    def __init__(self, errores):
+        self.errores = errores
+        super().__init__("\n".join(errores))
+
 
 def load_catalog(root=ROOT):
     data = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
@@ -99,30 +112,56 @@ def sync_sitemap(root, sitemap_path, write):
     return []
 
 
+def encaje_landing(rel, text):
+    """Los errores de forma de una página de landing/: vacío si el generador puede reescribirla."""
+    if rel in SIN_CROMO:
+        if "kc-switcher" in text or "<h3>Services</h3>" in text:
+            return [f"{rel}: está en SIN_CROMO pero lleva selector o pie; quítala de la lista"]
+        return []
+    errores = []
+    for nombre, regex in (("el selector de apps", SWITCHER_RE), ("la lista de servicios del pie", FOOTER_SERVICES_RE)):
+        n = len(regex.findall(text))
+        if n != 1:
+            errores.append(f"{rel}: {nombre} no encaja ({n} bloques con la forma esperada; hace falta 1)")
+    return errores
+
+
 def sync(root=ROOT, *, write=False):
     catalog = load_catalog(root)
     hashes = asset_hashes(root)
     switcher = render_switcher_list(catalog)
     footer = render_footer_services(catalog)
-    changed = []
+    pendientes = []
+    errores = []
 
     for base in ("landing", "arveil"):
         base_dir = root / base
         if not base_dir.is_dir():
             continue
         for page in sorted(base_dir.rglob("*.html")):
+            rel = page.relative_to(root).as_posix()
             original = page.read_text(encoding="utf-8")
             updated = original
             if base == "landing":
-                if SWITCHER_RE.search(updated):
+                fallos = encaje_landing(rel, original)
+                if fallos:
+                    errores.extend(fallos)
+                    continue
+                if rel not in SIN_CROMO:
                     updated = SWITCHER_RE.sub(switcher, updated, count=1)
-                if FOOTER_SERVICES_RE.search(updated):
                     updated = FOOTER_SERVICES_RE.sub(footer, updated, count=1)
             updated = ASSET_VER_RE.sub(lambda m: f"{m.group(1)}?v={hashes[m.group(1)]}", updated)
             if updated != original:
-                if write:
-                    page.write_text(updated, encoding="utf-8")
-                changed.append(page.relative_to(root).as_posix())
+                pendientes.append((page, rel, updated))
+
+    # Nada se escribe si una sola página no encaja: o se regenera todo o no se toca nada.
+    if errores:
+        raise PaginaNoEncaja(errores)
+    changed = []
+    for page, rel, updated in pendientes:
+        if write:
+            page.write_text(updated, encoding="utf-8")
+        changed.append(rel)
 
     sitemap_path = root / "landing" / "sitemap.xml"
     if sitemap_path.is_file():
@@ -136,7 +175,12 @@ def main(argv=None):
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
-    changed = sync(ROOT, write=args.write)
+    try:
+        changed = sync(ROOT, write=args.write)
+    except PaginaNoEncaja as exc:
+        for error in exc.errores:
+            print(f"BUILD_SITE_FAIL {error}", file=sys.stderr)
+        return 2
     if args.check and changed:
         for path in changed:
             print(f"BUILD_SITE_DRIFT {path}", file=sys.stderr)
