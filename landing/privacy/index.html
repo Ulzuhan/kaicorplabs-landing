@@ -1,346 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy — what each tool stores, and where it lives · KaiCorp Labs</title>
-<meta name="description" content="What each tool stores, what it never stores, how long it keeps it, and the cases where something leaves our own hardware. Written per tool, with the limits stated.">
-<meta name="color-scheme" content="light dark">
-<script src="/assets/theme.js?v=130c25c0"></script>
-<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · KaiCorp Labs</title>
+<meta name="description" content="We run our hosted tools on hardware we manage. We do not sell your data, profile you or use advertising trackers. Some tools count clicks or scans as described below.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080b11">
+<script src="/assets/theme.js?v=a32cec48"></script>
 <link rel="canonical" href="https://kaicorplabs.com/privacy/">
-
+<link rel="alternate" hreflang="en" href="https://kaicorplabs.com/privacy/">
+<link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/privacy/">
+<link rel="alternate" hreflang="fr" href="https://kaicorplabs.com/fr/privacy/">
+<link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/privacy/">
 <meta property="og:title" content="Privacy · KaiCorp Labs">
-<meta property="og:description" content="What each tool stores, where it lives, and the two times something leaves.">
+<meta property="og:description" content="We run our hosted tools on hardware we manage. We do not sell your data, profile you or use advertising trackers. Some tools count clicks or scans as described below.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
+<link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/kaicorp-k-editorial.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jetbrainsmono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=79dab92d">
+<link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=70354bb8">
 </head>
 <body>
-<div class="bg"></div>
-<div class="grain"></div>
-
-<header class="nav">
-  <div class="wrap">
-    <button type="button" class="kc-switcher-btn" popovertarget="kc-app-switcher" popovertargetaction="toggle" aria-controls="kc-app-switcher" aria-expanded="false" aria-label="KaiCorp Labs apps" title="KaiCorp Labs apps"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></button>
-    <nav id="kc-app-switcher" popover="auto" class="kc-switcher-panel" aria-label="KaiCorp Labs apps">
-      <p class="kc-switcher-title">KaiCorp Labs</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <details class="switcher">
+      <summary aria-label="Switch apps"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#grid"/></svg></summary>
+      <nav class="popover" aria-label="Switch apps">
+      <div class="quick"><a href="/projects/">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
+      <a href="/about/">About</a></div>
       <ul class="kc-switcher-list">
-        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TabUp</span><span class="kc-switcher-desc">Shared expenses</span></span></a></li>
-        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>QR-Forge</span><span class="kc-switcher-desc">Dynamic QR codes</span></span></a></li>
-        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>DocDrop</span><span class="kc-switcher-desc">Encrypted file drops</span></span></a></li>
-        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>SecretDrop</span><span class="kc-switcher-desc">One-time secrets</span></span></a></li>
-        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>Pixelforge</span><span class="kc-switcher-desc">Image tools</span></span></a></li>
-        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>LinkUp</span><span class="kc-switcher-desc">Privacy short links</span></span></a></li>
-        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>TripPanel</span><span class="kc-switcher-desc">Group travel itineraries</span></span></a></li>
-        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="kc-switcher-meta"><span>StatusDrop</span><span class="kc-switcher-desc">Service status</span></span></a></li>
+        <li><a href="https://trippanel.kaicorplabs.com" class="kc-switcher-link"><span class="badge trippanel" aria-hidden="true">tp</span><span>TripPanel<small>Group travel</small></span></a></li>
+        <li><a href="https://tabup.kaicorplabs.com" class="kc-switcher-link"><span class="badge tabup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#tabup"/></svg></span><span>TabUp<small>Shared expenses</small></span></a></li>
+        <li><a href="https://docdrop.kaicorplabs.com" class="kc-switcher-link"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span><span>DocDrop<small>Large files</small></span></a></li>
+        <li><a href="https://secret.kaicorplabs.com" class="kc-switcher-link"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span><span>SecretDrop<small>One-time secrets</small></span></a></li>
+        <li><a href="https://link.kaicorplabs.com" class="kc-switcher-link"><span class="badge linkup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#linkup"/></svg></span><span>LinkUp<small>Short links</small></span></a></li>
+        <li><a href="https://qr.kaicorplabs.com" class="kc-switcher-link"><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span><span>QR-Forge<small>Dynamic QR codes</small></span></a></li>
+        <li><a href="https://pixel.kaicorplabs.com" class="kc-switcher-link"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span><span>Pixelforge<small>Image tools</small></span></a></li>
+        <li><a href="https://status.kaicorplabs.com" class="kc-switcher-link"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span><span>StatusDrop<small>Service status</small></span></a></li>
       </ul>
-      <hr class="kc-switcher-sep">
-      <div class="kc-switcher-foot">
-        <a href="https://account.kaicorplabs.com/" class="kc-switcher-link">Your account</a>
-        <a href="https://kaicorplabs.com/" aria-current="page" class="kc-switcher-link"><span>kaicorplabs.com</span><span class="kc-switcher-badge">Current</span></a>
-      </div>
-    </nav>
-    <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-    <nav>
-      <a href="/#services" class="hide-xs">Services</a>
-      <a href="/projects/" class="hide-sm">Projects</a>
-      <a href="/privacy/" class="hide-sm">Privacy</a>
-      <a href="/for-teams/" class="hide-sm">For teams</a>
+      <div class="quick"><a href="/account/">Account</a><a href="/privacy/">Privacy</a></div>
+      </nav>
+    </details>
+    <a class="brand" href="/" aria-label="KaiCorp Labs"></a>
+    <nav class="primary-nav" aria-label="Navigation">
+      <a href="/projects/">Tools</a>
+      <a href="/workflows/">Workflows</a>
+      <a href="/for-teams/">For teams</a>
       <a href="/about/">About</a>
-      <a href="/account/" class="hide-sm">Account</a>
-      <span class="session" data-session><a href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F" class="hide-sm">Sign in</a><a class="cta hide-sm" href="https://account.kaicorplabs.com/registro?next=https%3A%2F%2Fkaicorplabs.com%2F">Create account</a><a class="cta show-sm" href="https://account.kaicorplabs.com/entrar?next=https%3A%2F%2Fkaicorplabs.com%2F">Sign in</a></span>
-      <button type="button" class="kc-theme-btn" id="theme-toggle"><span class="kc-theme-to-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="kc-sr-only">Switch to light theme</span></span><span class="kc-theme-to-dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="kc-sr-only">Switch to dark theme</span></span></button>
     </nav>
+    <div class="controls">
+      <details class="languages">
+        <summary aria-label="Language · English">EN <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+        <div class="popover"><a lang="en" hreflang="en" href="/privacy/" aria-current="page">English</a><a lang="es" hreflang="es" href="/es/privacy/">Español</a><a lang="fr" hreflang="fr" href="/fr/privacy/">Français</a><a lang="de" hreflang="de" href="/de/privacy/">Deutsch</a></div>
+      </details>
+      <button type="button" id="theme-toggle" hidden aria-label="Light mode" aria-pressed="false"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#sun"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#moon"/></svg></button>
+      <div data-session><a class="sign-in" href="/account/" aria-label="Account"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Account</span></a></div>
+    </div>
   </div>
 </header>
-
-<main>
-  <section class="hero pb-2">
-    <div class="wrap">
-      <p class="crumb"><a href="/">kaicorplabs.com</a> / privacy</p>
-      <p class="eyebrow"><span class="n">05</span> Privacy</p>
-      <h1 class="page-title">What each tool stores, where it lives, and the two times something leaves.</h1>
-      <p class="lede">
-        Not a promise that nothing ever leaves this hardware — that would be
-        easy to write and false. This is the list: what each tool keeps, what it
-        refuses to keep, how long, and the exact cases where data is handed to
-        somebody else. Where the honest answer is uncomfortable, it is here too.
-      </p>
-    </div>
-  </section>
-
-  <section class="pt-0">
-    <div class="wrap">
-      <div class="prose">
-        <h2>The short version</h2>
-        <p>
-          There is no analytics, no advertising, no profiling and nothing sold or
-          shared for money — there is no business model that would pay for it.
-          The services run on hardware we own and administer, not on rented
-          compute. What we hold is what the tools need to work, and it is deleted
-          when the thing it belonged to is deleted.
-        </p>
-        <p>
-          Two things do leave that hardware, and both are named below:
-          <strong>email</strong> and the <strong>network in front of
-          everything</strong> — ordinary companies with worldwide operations, so
-          neither is under our roof the way the rest of this is. A third is the
-          encrypted backup, described where the backups are.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="pt-0">
-    <div class="wrap">
-      <h2>Tool by tool</h2>
-
-      <div class="how">
-        <article>
-          <p class="k">TabUp</p>
-          <h3>Shared expenses</h3>
-          <p>
-            Your groups, expenses, payments, comments and the record of who did
-            what. Receipt photos are re-encoded on upload, which strips EXIF and
-            the GPS coordinates inside it before anything reaches disk. Exchange
-            rates come from a public reference API — it is asked about
-            currencies and dates, never about you.
-          </p>
-          <a href="/projects/tabup/">What it stores in detail →</a>
-        </article>
-
-        <article>
-          <p class="k">TabUp · what we turned off</p>
-          <h3>Receipts are kept, not read</h3>
-          <p>
-            Photographing a receipt attaches it to the expense — and that is all
-            it does here. Having a model read the amounts for you is switched off
-            on our instance: the model that reads a creased receipt well is far
-            too large for this machine, and the alternative was sending your
-            photo to somebody else's. Until there is a paid tier with hardware
-            behind it, off is the honest answer.
-          </p>
-        </article>
-
-        <article>
-          <p class="k">SecretDrop</p>
-          <h3>We cannot read your secrets</h3>
-          <p>
-            The text is encrypted in your browser and the key travels in the part
-            of the link that browsers never send to a server. What is stored is
-            ciphertext we have no way to open, and it deletes itself when read or
-            when it expires. Reading one needs no account.
-          </p>
-          <a href="/projects/secretdrop/">What it stores in detail →</a>
-        </article>
-
-        <article>
-          <p class="k">DocDrop</p>
-          <h3>We cannot read your files, unless you switch that off</h3>
-          <p>
-            Files are encrypted in your browser before upload by default, and the
-            key travels in the part of the link a browser never sends to a server.
-            What is stored is ciphertext under a neutral name, until its expiry or
-            its download limit — then deleted for real. Whoever uploads can turn
-            encryption off for a file, and the control says what that means: then
-            we can read it. The link holds the only key,
-            so treat it like the file itself. There is deliberately no backup: a
-            copy that outlives the expiry would make the expiry a decoration.
-          </p>
-          <a href="/projects/docdrop/">What it stores in detail →</a>
-        </article>
-
-        <article>
-          <p class="k">QR-Forge</p>
-          <h3>Counted, not identified</h3>
-          <p>
-            Your codes and where they point, plus a scan count. A scan records
-            the date, the country the network says it came from and a shortened
-            browser name — never the IP address, never the page you came from,
-            and nothing that follows a person between scans.
-          </p>
-          <a href="/projects/qr-forge/">What it stores in detail →</a>
-        </article>
-
-        <article>
-          <p class="k">Pixelforge</p>
-          <h3>Images processed here</h3>
-          <p>
-            Background removal and vectorisation run on this machine, not on
-            anybody's API: the image is not sent anywhere. What you upload is
-            deleted when the job finishes — what you keep is the result you
-            downloaded.
-          </p>
-          <a href="/projects/pixelforge/">What it stores in detail →</a>
-        </article>
-
-        <article>
-          <p class="k">LinkUp</p>
-          <h3>The link, not the person</h3>
-          <p>
-            A shortened link stores where it points, its slug, who created it,
-            and an aggregate count: how many times it was followed and when the
-            last one was. Nothing about the people who followed it — no
-            address, no cookie, no referrer. The browser's User-Agent is read
-            in flight when a link has different destinations for iOS and
-            Android, and is never written down. Tracking parameters
-            (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>) are
-            stripped from the destination when the link is created.
-          </p>
-          <a href="/projects/linkup/">What it stores in detail →</a>
-        </article>
-
-        <article id="trippanel">
-          <p class="k">TripPanel</p>
-          <h3>Itineraries, names and tickets</h3>
-          <p>TripPanel stores trip membership, traveller names, booking details, uploaded originals and a history of changes. It reads PDFs and screenshots locally. A read-only link shows the shared itinerary, including car hire offices, cruise ports and sailing times. The person who adds a booking and the travellers on each leg can read that leg’s private details, such as their cabin number, key return instructions or an activity’s meeting point. When one ticket covers several legs, anyone assigned to one of those legs can download the whole ticket and see its shared booking reference. Only the person who pasted a multi-leg confirmation can reopen its full original text.</p>
-          <p>If your installation offers a mail connection, you can choose a folder for one trip. TripPanel stores its name, your mailbox username and an encrypted app password. It opens the folder in read-only mode to import messages into your personal trip inbox. You can read it on demand or every 15 minutes. Disconnecting removes the saved connection from the active database and leaves previously imported messages in your trip inbox.</p>
-          <p>If you upload several files together, only you can open the batch receipt. For 24 hours you can use it to resume the upload and review individual entries. It records file names, sizes, content fingerprints and links to your imports. Starting a batch clears expired receipts from the live database. Confirmed bookings keep their sources.</p>
-          <p>Tasks and packing items start out personal. If you share an item, trip members can see its name, assignee, date and status. Your offline itinerary includes the lists you can see. An offline change file records item identifiers, versions and check marks so you can review and apply them when you reconnect.</p>
-          <p>Only you can see your saved checklist templates. Applying a template makes its shared items visible to members of the trip you choose. When you duplicate a trip, you start as its only member. The original tickets, booking references, costs and invitations stay in the original trip.</p>
-          <p>Only you can see costs marked personal. Sharing a cost lets trip members see its description, date, amount, currency and any booking you link. You choose which costs to include in an HTML or ZIP download.</p>
-          <p>You choose which travel ideas to include in an offline HTML copy and whether to include their coordinates. You can edit your own ideas offline. The change file contains the original and edited values of the fields you changed. New ideas start out private when you import them.</p>
-          <p>If you choose to prepare schedule changes offline, your copy includes the dates, times and internal identifiers of bookings you can edit. The change file records the original and proposed values for the times or dates you changed, together with your reason. When you import the file, you can compare it with the current schedule and submit a proposal. Shared calendars and notifications use the approved schedule.</p>
-          <p>Trip notes start out private. Sharing a note lets other trip members read it. You decide which notes to download. If you edit one offline, the change file contains the revised text until you delete the file from your device.</p>
-          <p>Your browser can put the stops you choose in order by straight-line distance, even in a downloaded itinerary. The calculation runs on your device. You can save the proposed order as a text file. Shared itineraries and calendars keep the confirmed bookings.</p>
-          <p>The trip map opens with a built-in basemap. If you choose “Mostrar calles”, your browser asks the map provider named on the button’s notice for street tiles. The provider receives your IP address, the area in view and the site origin. Your browser adds stop names and markers locally. Downloaded maps use the built-in basemap.</p>
-          <p>A downloaded itinerary and any tickets you include stay on your device until you delete them. Revoking a link prevents further online access. If you subscribe to email reminders, our mail provider receives your verified address and the notification text. Booking references and tickets are excluded from those emails.</p>
-          <p>If you enable push notifications for a trip, we store your browser’s delivery address and encryption keys. Your browser’s push service receives an encrypted message and can see when it was sent. The lock screen shows a short reminder or change alert. Open the trip to see the booking details. You can turn these alerts off for each trip and device.</p>
-          <p>You can keep an operator’s Apple Wallet pass or Google Wallet link for a booking assigned to you. Only you can open it from TripPanel. Personal passes stay out of shared itineraries, calendars and trip downloads. Opening your Google Wallet link takes you to Google. Removing a pass from TripPanel leaves any copies on your devices under your control.</p>
-          <p>Your personal flight history brings together the flights assigned to you across your trips. Only you can see whether you marked a flight as taken or missed. TripPanel calculates your statistics locally using the bookings and any departure and arrival coordinates already saved.</p>
-          <p>When you open a flight status link, FlightStats receives the flight number and departure date, or Flightradar24 receives the flight number. The Skyscanner link opens a blank search. These links leave out your name and booking reference.</p>
-          <a href="https://trippanel.kaicorplabs.com/demo">Explore the sample trip →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="pt-0">
-    <div class="wrap">
-      <div class="prose">
-        <h2>Your account</h2>
-        <p>
-          One sign-in covers the hosted tools. It holds your email address, the
-          name you chose, your password as a hash — never the password itself —
-          and your second-factor settings. Each tool also keeps a small copy of
-          your identity so it can put your name next to your things.
-        </p>
-        <p>
-          You can change or delete what is in the sign-in yourself, from
-          <a href="/account/">your account page</a>. Deleting the sign-in stops
-          you getting in; it does not, on its own, erase what each tool holds —
-          today only TabUp closes an account from inside. If you want everything
-          gone, say so and it gets done by hand, in every tool.
-        </p>
-
-        <h2>The two exceptions</h2>
-        <p>
-          <strong>Email.</strong> Messages about your account — the request, the
-          approval, a password reset — are delivered by an email provider, which
-          therefore sees the address and the message. The same applies to the optional TripPanel reminders. Mail written to us is
-          routed to a mailbox held with a mail provider, like anybody's.
-        </p>
-        <p>
-          <strong>The network in front.</strong> Traffic reaches this machine
-          through a content delivery network, which terminates the encryption of
-          the connection and can see the requests as any such network can. It is
-          what lets these services be published without opening a port at home.
-        </p>
-        <p>
-          Both are ordinary companies with worldwide operations, so those two
-          hops are the part of this we do not get to control by saying so.
-          Everything the tools themselves store stays on our own hardware.
-        </p>
-
-        <h2>What we cannot promise</h2>
-        <p>
-          Whoever operates this hardware can technically read what is on it. The
-          protection is not a technical impossibility, it is that we do not, and
-          that the tools are built so that most of it is not worth reading —
-          SecretDrop's and DocDrop's contents are unreadable by
-          design (DocDrop files from before encryption arrived simply age out on
-          their own expiry), and everything in DocDrop is gone on expiry anyway.
-        </p>
-        <p>
-          Backups are taken nightly of the two tools that hold lasting data
-          (TabUp and QR-Forge) and of the sign-in itself, so something you delete
-          today can survive in a backup until it rotates out — about two weeks
-          here, and at most three in the copy we keep elsewhere. That copy is on
-          hardware we own as well, and it is encrypted before it leaves this
-          machine, so the machine holding it cannot read what it holds. Nothing
-          is kept indefinitely. DocDrop and SecretDrop have no backup at all, on
-          purpose.
-        </p>
-        <p>
-          Server errors are recorded so that a failure is not invisible; they
-          carry what broke and where, not your content. Ordinary request logs
-          rotate and are not analysed.
-        </p>
-
-        <h2>Asking us anything about this</h2>
-        <p>
-          Write to <!--email_off--><a href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com</a><!--/email_off-->
-          — to get a copy of what a tool holds about you, to correct it, or to
-          have it deleted. There is no form and no ticket queue; a person reads
-          it. Every claim on this page can be checked against the
-          <a href="https://github.com/Ulzuhan">source</a>, which is where the
-          detail lives.
-        </p>
-      </div>
-    </div>
-  </section>
+<main class="wrap privacy" id="main">
+<div class="intro"><p class="eyebrow">Privacy</p><h1>What each tool stores.</h1><p class="lede">We run our hosted tools on hardware we manage. We do not sell your data, profile you or use advertising trackers. Some tools count clicks or scans as described below.</p></div><div class="prose policies"><details id="trippanel" class="policy">
+  <summary><span class="badge trippanel" aria-hidden="true">tp</span> TripPanel <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>TripPanel stores travellers, bookings, uploaded files and change history. Shared links show the itinerary. Access to private details and tickets depends on the booking and the traveller.</p><p>PDFs and screenshots are read locally. Links include shared times and stops. The booking author and travellers assigned to each leg can see its private details. Anyone assigned to a leg on a combined ticket can download the whole ticket and see the shared reference. Only the person who pasted a confirmation can reopen its original text.</p><p>Optional read-only mail import stores a folder name, username and encrypted app password. It runs on demand or every 15 minutes. Disconnecting deletes the connection from the active database. Imported mail stays in your personal trip inbox.</p><p>For 24 hours a private batch receipt lets you resume uploads. It holds file names, sizes, fingerprints and import links. Starting a new batch clears expired receipts. Confirmed bookings retain their sources.</p><p>Tasks, packing items, notes and templates start private. Shared lists expose names, assignees, dates and status. Applying a template shares its shared items. Shared costs show amount, currency, date, description and linked booking. You choose what to export. A duplicate trip starts with just you and excludes tickets, references, costs and invitations.</p><p>Offline files stay on your device after link revocation. They include visible lists and selected tickets, notes, ideas or coordinates. Change files can include IDs, versions, ticks, revised notes, old and proposed values, dates, times and reasons. Imported ideas start private. Only approved times reach shared calendars. Your device can order stops by straight-line distance and save a text file.</p><p>The built-in map works offline. Enabling street tiles shares your IP, map area and site origin with the named provider. Markers and labels stay local. FlightStats receives flight number and date, Flightradar24 the flight number. Skyscanner opens a blank search. No name or booking reference is included.</p><p>Email reminders include the verified address and text without tickets or references. Push alerts store the browser endpoint and keys. The push provider sees an encrypted message and its timing. Short alerts can appear on your lock screen. Disable them per trip and device.</p><p>Only you can open your personal Apple Wallet pass or Google Wallet link. Passes stay out of shared plans, calendars and exports. Opening Google Wallet takes you to Google. Deleting a pass leaves device copies intact. Your flight history and flown or missed flags are private. Statistics use saved bookings and coordinates locally.</p><a href="/projects/trippanel/">Learn more →</a></div>
+</details>
+<details id="tabup" class="policy">
+  <summary><span class="badge tabup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#tabup"/></svg></span> TabUp <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>Groups, expenses, payments, comments and activity are stored. Receipt photos are re-encoded to remove EXIF and GPS data. Automated receipt reading is off here. The exchange-rate provider receives currencies and dates.</p><a href="/projects/tabup/">Learn more →</a></div>
+</details>
+<details id="docdrop" class="policy">
+  <summary><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span> DocDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>By default the browser encrypts each file. The key stays in the URL fragment, which the browser keeps out of server requests. Anyone with the full link can read the file. If you disable encryption we can read it too. Files are deleted on expiry or at the download limit, without backups.</p><a href="/projects/docdrop/">Learn more →</a></div>
+</details>
+<details id="secretdrop" class="policy">
+  <summary><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span> SecretDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>Your browser uses AES-256-GCM. The key stays in the URL fragment. The server stores ciphertext and an initialisation vector until the first read or expiry. There is no backup.</p><a href="/projects/secretdrop/">Learn more →</a></div>
+</details>
+<details id="linkup" class="policy">
+  <summary><span class="badge linkup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#linkup"/></svg></span> LinkUp <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>We keep the destination, short name, creator, total clicks and last click time. LinkUp stores no visitor IP, cookie or referrer. Device routing reads the browser identifier without saving it.</p><a href="/projects/linkup/">Learn more →</a></div>
+</details>
+<details id="qr-forge" class="policy">
+  <summary><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span> QR-Forge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>We store codes and destinations. Scan records include date, country and a shortened browser identifier, excluding IP addresses and referrers. Default retention is 365 days.</p><a href="/projects/qr-forge/">Learn more →</a></div>
+</details>
+<details id="pixelforge" class="policy">
+  <summary><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span> Pixelforge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>Our server processes images without forwarding them to an external image service. Uploaded images are deleted when the job finishes.</p><a href="/projects/pixelforge/">Learn more →</a></div>
+</details>
+<details id="statusdrop" class="policy">
+  <summary><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span> StatusDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+  <div><p>The public page, JSON feed and badges show checks marked public. Internal checks and their history are restricted to administrators.</p><a href="/projects/statusdrop/">Learn more →</a></div>
+</details><h2>Account and deletion</h2><p>KaiCorp Account stores your name, email, password hash and second-factor settings. Each tool keeps a local identity record. Deleting your account blocks access but leaves tool data in place. TabUp also offers account closure in the app. Contact us to remove data across tools.</p><h2>Email and traffic</h2><p>Our mail provider handles addresses and messages for account requests, reset links, reminders and correspondence. Our content delivery network terminates TLS and can see requests. Both providers operate internationally. People who administer our hardware can technically access data held in readable form.</p><h2>Backups and logs</h2><p>Nightly backups of TabUp, QR-Forge and Account can retain deleted items for about two weeks locally and up to three weeks in an encrypted off-site copy on hardware we own. DocDrop and SecretDrop have no backups. We log errors without your content. Routine request logs rotate and are not analysed.</p><h2>Your data requests</h2><p>Email us to request a copy, correction or deletion of your data.</p><!--email_off--><a class="btn primary" href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><!--/email_off--></div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="KaiCorp Labs"><img class="wordmark wordmark--light" src="/assets/kaicorp-wordmark-claro.svg" alt="" width="605" height="107"><img class="wordmark wordmark--dark" src="/assets/kaicorp-wordmark-oscuro.svg" alt="" width="605" height="107"></a>
-        <p class="foot-note">
-          Independent software, self-hosted on our own hardware since 2026.
-        </p>
-      </div>
-      <div>
+<footer class="wrap">
+  <a href="/">© 2026 KaiCorp Labs</a>
+  <details class="service-list">
+    <summary>Services <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+    <div class="popover"><div>
         <h3>Services</h3>
         <ul>
+          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
           <li><a class="link" href="https://tabup.kaicorplabs.com">TabUp</a></li>
-          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
           <li><a class="link" href="https://docdrop.kaicorplabs.com">DocDrop</a></li>
           <li><a class="link" href="https://secret.kaicorplabs.com">SecretDrop</a></li>
-          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
           <li><a class="link" href="https://link.kaicorplabs.com">LinkUp</a></li>
-          <li><a class="link" href="https://trippanel.kaicorplabs.com">TripPanel</a></li>
+          <li><a class="link" href="https://qr.kaicorplabs.com">QR-Forge</a></li>
+          <li><a class="link" href="https://pixel.kaicorplabs.com">Pixelforge</a></li>
           <li><a class="link" href="https://status.kaicorplabs.com">StatusDrop</a></li>
         </ul>
-      </div>
-      <div>
-        <h3>About</h3>
-        <ul>
-          <li><a class="link" href="/projects/">The projects</a></li>
-          <li><a class="link" href="/account/">Your account</a></li>
-          <li><a class="link" href="/for-teams/">For teams</a></li>
-          <li><a class="link" href="/about/">About the lab</a></li>
-          <li><a class="link" href="/privacy/">Privacy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bar">
-      <span>© 2026 KaiCorp Labs</span>
-      <span>Signal over noise</span>
-    </div>
-  </div>
+      </div></div>
+  </details>
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="https://status.kaicorplabs.com"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg> System status</a>
+  <a href="https://github.com/Ulzuhan"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> GitHub</a>
 </footer>
-<script src="/assets/session.js?v=c7591515" defer></script>
+<script defer src="/assets/session.js?v=335a46bb" data-account="Account" data-mytools="Your tools" data-security="Security" data-admin="Administration" data-logout="Sign out" data-pending="Pending"></script>
 </body>
 </html>

@@ -11,6 +11,28 @@ as one container image: static files served by nginx.
 | `tests/rules.tsv` | What the image must answer, one request per row |
 | `scripts/` | The checks CI runs, and the resolver of the previous release |
 
+## Local preview and translations
+
+Run these commands in the repository root with Python 3.
+
+```sh
+python3 scripts/build-site.py --write
+python3 scripts/check-assets.py
+python3 -m http.server 4173 --bind 127.0.0.1 --directory landing
+```
+
+Open [the English home page](http://127.0.0.1:4173/). Spanish, French and German
+use `/es/`, `/fr/` and `/de/`. The language picker retains the current page.
+The preview skips the live account session check. Links that open hosted apps
+and account actions still lead to the actual services.
+
+Edit `content/{en,es,fr,de}.json` for copy, `catalog.json` for service metadata,
+and `scripts/render_landing.py` for shared markup. Keep the same keys across all
+languages. Run the generator and include the resulting static HTML in the same
+commit. The service index, project pages and language links work without JS.
+The server error document in `landing/50x.html` is maintained separately.
+The Arveil host has its own pages and styles.
+
 ## The image
 
 `ghcr.io/ulzuhan/kaicorplabs-landing`, for `linux/amd64` and `linux/arm64`: the nginx Alpine
@@ -37,8 +59,8 @@ On every pull request and push to `main`, on native amd64 and arm64 runners:
 - the previous release, then this one, then the previous release again each pass their own
   rules: what is deployed can always come back.
 
-The pages are checked before any image is built. `scripts/build-site.py --check` regenerates the
-switcher, the footer's service list, the sitemap and the `?v=` hashes from `catalog.json`, and
+The pages are checked before any image is built. `scripts/build-site.py --check` checks the
+localised pages, switcher, footer, sitemap and `?v=` hashes against their sources. It
 stops on a page whose switcher or footer does not have the expected shape instead of skipping
 it (only `landing/50x.html` carries neither). `scripts/check-assets.py` reads every page of both
 hosts, `landing/` and `arveil/`: no inline style, neither attribute nor `<style>` block, in any
