@@ -108,6 +108,44 @@ def registry_digest(tag):
     return digest
 
 
+# The registry and build attestations retain the original source revisions.
+# Pin both the current Git object and the original successful run. Only the
+# Git comparison uses the new revision. Verification always uses the original.
+_HISTORICAL = {
+    ("v1.2.2", "492142ab7707f0c67cf740ace86e25eb3afebba9"): (
+        47658895035, "691f9a909d547fae333c3c42fa96823242e6bf41e47929f3cae811540596392b",
+    ),
+    ("v1.2.3", "3814452173658be233a397ef99a1de0bd9baec83"): (
+        48036976651, "0037ecd32b0b5e87e5c520d909bb768ef109dbac145ab825adcdf20f46cc9570",
+    ),
+    ("v1.3.0", "c46c00e1a72a0ac303b094495bdc1faba6bcaf60"): (
+        49085945015, "756e83079d132e7e666afce0d462c5686c92ee17fdb82d765d9559163cb65fd4",
+    ),
+    ("v1.4.0", "da605ed7a5d02f26314fc8d34101d9f4febfcae4"): (
+        49136308894, "86f28592854170b4ba92859e4782195c4209319e0e7b53127e25f9eaec644145",
+    ),
+}
+
+
+def _published_source(tag, current, runs):
+    import hashlib
+
+    pinned = _HISTORICAL.get((tag, current))
+    if pinned is None:
+        return current
+    run_id, expected = pinned
+    for run in runs:
+        original = run.get("head_sha", "")
+        if (run.get("id") == run_id and run.get("path") == WORKFLOW
+                and run.get("event") == "push" and run.get("head_branch") == tag
+                and run.get("status") == "completed" and run.get("conclusion") == "success"
+                and (run.get("head_repository") or {}).get("full_name") == REPO
+                and isinstance(original, str) and re.fullmatch(r"[0-9a-f]{40}", original)
+                and hashlib.sha256(original.encode()).hexdigest() == expected):
+            return original
+    raise Refused("the original release record does not match the pinned source for " + tag)
+
+
 def resolve():
     """Highest vX.Y.Z tag that is not this commit and has a successful publication run, or None.
 
@@ -131,6 +169,7 @@ def resolve():
     for _, tag, source in sorted(eligible, reverse=True):
         runs = command("gh", "api", f"repos/{REPO}/actions/workflows/docker.yml/runs"
                        f"?event=push&branch={tag}&status=success&per_page=20").get("workflow_runs", [])
+        source = _published_source(tag, source, runs)
         runs = [r for r in runs if r.get("head_sha") == source and r.get("path") == WORKFLOW]
         if runs:
             run = max(runs, key=lambda r: r["id"])
