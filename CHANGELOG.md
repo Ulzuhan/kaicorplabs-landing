@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-12-14
+
+- Share the navigation component, app catalog, translations and local assets
+  with KaiCorp Account and DocDrop. The app switcher keeps a consistent order
+  and has separate links to Labs, Account and system status.
+- Preserve language and appearance when opening supported tools. The mobile
+  site menu is separate from the app switcher.
+
 ## 1.4.0 — 2026-12-13
 
 - The home page now highlights what people can do with the tools. Product

@@ -13,7 +13,8 @@
       "in_footer": true,
       "project_path": "/projects/trippanel/",
       "shot_version": "v1",
-      "category": "Travel"
+      "category": "Travel",
+      "account_id": "trippanel"
     },
     {
       "slug": "tabup",
@@ -26,7 +27,8 @@
       "in_footer": true,
       "project_path": "/projects/tabup/",
       "shot_version": "v3",
-      "category": "Travel"
+      "category": "Travel",
+      "account_id": "tabup"
     },
     {
       "slug": "docdrop",
@@ -39,7 +41,8 @@
       "in_footer": true,
       "project_path": "/projects/docdrop/",
       "shot_version": "v4",
-      "category": "Share"
+      "category": "Share",
+      "account_id": "docdrop"
     },
     {
       "slug": "secretdrop",
@@ -52,7 +55,8 @@
       "in_footer": true,
       "project_path": "/projects/secretdrop/",
       "shot_version": "v4",
-      "category": "Share"
+      "category": "Share",
+      "account_id": "secret"
     },
     {
       "slug": "linkup",
@@ -65,7 +69,8 @@
       "in_footer": true,
       "project_path": "/projects/linkup/",
       "shot_version": "v5",
-      "category": "Create"
+      "category": "Create",
+      "account_id": "linkup"
     },
     {
       "slug": "qr-forge",
@@ -78,7 +83,8 @@
       "in_footer": true,
       "project_path": "/projects/qr-forge/",
       "shot_version": "v4",
-      "category": "Create"
+      "category": "Create",
+      "account_id": "qr"
     },
     {
       "slug": "pixelforge",
@@ -91,7 +97,8 @@
       "in_footer": true,
       "project_path": "/projects/pixelforge/",
       "shot_version": "v4",
-      "category": "Create"
+      "category": "Create",
+      "account_id": "pixelforge"
     },
     {
       "slug": "statusdrop",
@@ -100,12 +107,13 @@
       "url": "https://status.kaicorplabs.com",
       "desc": "Service status",
       "status": "live",
-      "in_switcher": true,
+      "in_switcher": false,
       "in_footer": true,
       "project_path": "/projects/statusdrop/",
       "shot_version": null,
       "category": "Monitor",
-      "access": "public"
+      "access": "public",
+      "account_id": "statusdrop"
     }
   ]
 }

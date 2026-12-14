@@ -1,32 +1,7 @@
-// Apply the saved theme before loading the stylesheet.
+// Page-specific interactions. The shared header owns the colour scheme.
 (function () {
   "use strict";
-  const key = "color-scheme";
-  const root = document.documentElement;
-  function setTheme(value) {
-    const light = value === "light";
-    root.dataset.theme = light ? "light" : "dark";
-    document.querySelector('meta[name="color-scheme"]').content = root.dataset.theme;
-    document.querySelector('meta[name="theme-color"]').content = light ? "#f6f8fc" : "#080b11";
-    document.getElementById("theme-toggle")?.setAttribute("aria-pressed", String(light));
-  }
-
-  try { setTheme(localStorage.getItem(key)); } catch (_) { setTheme("dark"); }
-  window.addEventListener("storage", event => {
-    if (event.key === key || event.key === null) setTheme(event.newValue);
-  });
-
   document.addEventListener("DOMContentLoaded", () => {
-    const theme = document.getElementById("theme-toggle");
-    if (theme) {
-      theme.hidden = false;
-      setTheme(root.dataset.theme);
-      theme.addEventListener("click", () => {
-        setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-        try { localStorage.setItem(key, root.dataset.theme); } catch (_) {}
-      });
-    }
-
     const layers = document.querySelector(".layers");
     if (layers) {
       layers.disabled = false;
@@ -35,7 +10,7 @@
       });
     }
 
-    const menus = "header details, footer details";
+    const menus = "footer details";
     function closeMenus(target) {
       document.querySelectorAll(menus).forEach(menu => {
         if (menu.open && !menu.contains(target)) menu.open = false;
@@ -45,18 +20,11 @@
     document.addEventListener("focusin", e => closeMenus(e.target));
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        const active = document.querySelector("header details[open], footer details[open]");
+        const active = document.querySelector("footer details[open]");
         if (active) {
           active.open = false;
           active.querySelector("summary").focus();
         }
-      }
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        const menu = document.querySelector(".switcher");
-        if (!menu) return;
-        e.preventDefault();
-        menu.open = !menu.open;
-        menu.querySelector("summary").focus();
       }
     });
 
@@ -72,7 +40,7 @@
       }
       const target = document.getElementById(location.hash.slice(1));
       if (target?.matches(".policy")) target.open = true;
-      document.querySelectorAll(".languages a").forEach(a => { a.hash = location.hash; });
+      document.querySelectorAll(".kn-languages a").forEach(a => { a.hash = location.hash; });
     }
     if (filters) {
       filters.hidden = false;
