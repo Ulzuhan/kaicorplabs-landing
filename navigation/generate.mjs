@@ -43,6 +43,8 @@ function template(current) {
   const slot = k => '@@'+k+'@@';
   const options = {
     current,name:acc?'KaiCorp Account':'KaiCorp Labs',
+    // Keep the decorative initial out of the link text at desktop widths.
+    logo:acc ? undefined : createElement('span',{className:'kn-badge','data-product':'labs','aria-hidden':true}),
     brandHref:slot('brand'),sprite:acc?'/static/studio/icons-v1.svg':'/assets/studio/icons-v1.svg',
     language:'xx',text:k=>slot('label:'+k),
     links:{labs:slot('labs'),account:slot('account'),status:slot('status')},
