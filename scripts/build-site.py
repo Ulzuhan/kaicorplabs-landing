@@ -16,12 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = {
     "/assets/site.css": "landing/assets/site.css",
     "/assets/theme.js": "landing/assets/theme.js",
+    "/assets/nav.js": "landing/assets/nav.js",
+    "/assets/nav.css": "landing/assets/nav.css",
     "/assets/session.js": "landing/assets/session.js",
     "/assets/arveil.css": "arveil/assets/arveil.css",
 }
 SWITCHER_RE = re.compile(r'<ul class="kc-switcher-list">\n.*?\n      </ul>', re.S)
 FOOTER_SERVICES_RE = re.compile(r'<div>\n        <h3>(?:Services|Servicios|Dienste)</h3>\n        <ul>\n.*?\n        </ul>\n      </div>', re.S)
-ASSET_VER_RE = re.compile(r'(/assets/(?:site\.css|theme\.js|session\.js|arveil\.css))\?v=[0-9a-f]{8}\b')
+ASSET_VER_RE = re.compile(r'(/assets/(?:site\.css|theme\.js|nav\.js|nav\.css|session\.js|arveil\.css))\?v=[0-9a-f]{8}\b')
 SITEMAP_LOC_RE = re.compile(r'<url><loc>([^<]+)</loc><lastmod>([^<]+)</lastmod></url>')
 
 # Las páginas de landing/ que no llevan selector ni pie: la de error que nginx sirve cuando algo

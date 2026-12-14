@@ -80,7 +80,7 @@ def site_copy(tmp):
     shutil.copytree(ROOT / "arveil", troot / "arveil")
     shutil.copytree(ROOT / "tests", troot / "tests")
     (troot / "scripts").mkdir()
-    for script in (BUILD_SITE, CHECK_ASSETS, ROOT / "scripts/render_landing.py"):
+    for script in (BUILD_SITE, CHECK_ASSETS, ROOT / "scripts/render_landing.py", ROOT / "scripts/header.html"):
         (troot / "scripts" / script.name).write_text(script.read_text(encoding="utf-8"), encoding="utf-8")
     return troot
 
@@ -135,7 +135,7 @@ class BuildSiteFitTests(unittest.TestCase):
         catalog = mod.load_catalog(ROOT)
         index = (ROOT / "landing" / "index.html").read_text(encoding="utf-8")
         for service in catalog["services"]:
-            self.assertIn(f'<li><a href="{service["url"]}" class="kc-switcher-link">', index)
+            self.assertEqual(f'<li><a href="{service["url"]}" class="kc-switcher-link">' in index, service["in_switcher"])
             self.assertIn(f'<li><a class="link" href="{service["url"]}">{service["name"]}</a></li>', index)
 
 
@@ -175,7 +175,7 @@ class LanguageTests(unittest.TestCase):
                 with self.subTest(target=target):
                     self.assertIn(f'<html lang="{language}">', page)
                     self.assertIn(f'rel="canonical" href="{catalog["base_url"]}{target}"', page)
-                    self.assertIn(f'<a class="brand" href="{prefix}/"', page)
+                    self.assertIn(f'<a href="{prefix}/" class="kn-brand"', page)
                     self.assertNotIn("{name}", page)
                     for lang, other in prefixes.items():
                         self.assertIn(f'hreflang="{lang}" href="{other}{path}"', page)

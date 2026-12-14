@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = {
     "/assets/site.css": ROOT / "landing/assets/site.css",
     "/assets/theme.js": ROOT / "landing/assets/theme.js",
+    "/assets/nav.js": ROOT / "landing/assets/nav.js",
+    "/assets/nav.css": ROOT / "landing/assets/nav.css",
     "/assets/session.js": ROOT / "landing/assets/session.js",
     "/assets/arveil.css": ROOT / "arveil/assets/arveil.css",
 }
@@ -29,8 +31,8 @@ HOSTS = {
     "arveil": "arveil.kaicorplabs.com",
 }
 
-REF_RE = re.compile(r'(/assets/(?:site\.css|theme\.js|session\.js|arveil\.css))\?v=([0-9a-f]{8})\b')
-UNHASHED_RE = re.compile(r'["\'](/assets/(?:site\.css|theme\.js|session\.js|arveil\.css))["\']')
+REF_RE = re.compile(r'(/assets/(?:site\.css|theme\.js|nav\.js|nav\.css|session\.js|arveil\.css))\?v=([0-9a-f]{8})\b')
+UNHASHED_RE = re.compile(r'["\'](/assets/(?:site\.css|theme\.js|nav\.js|nav\.css|session\.js|arveil\.css))["\']')
 INLINE_STYLE_RE = re.compile(r'<[a-zA-Z][^>]*\sstyle\s*=\s*["\']', re.I)
 STYLE_TAG_RE = re.compile(r'<style\b', re.I)
 LOCAL_ASSET_RE = re.compile(r'(?:href|src)\s*=\s*["\'](/assets/[^"\'?#]+)(?:[?#][^"\']*)?["\']', re.I)

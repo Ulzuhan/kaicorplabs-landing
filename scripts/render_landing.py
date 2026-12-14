@@ -1,8 +1,11 @@
 """Static pages for the public KaiCorp site. All visitor-facing copy lives in content/."""
 import json
+import re
+from pathlib import Path
 from html import escape
 from urllib.parse import quote
 
+HEADER = Path(__file__).with_name("header.html").read_text(encoding="utf8")
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "de": "Deutsch"}
 ACCOUNT = "https://account.kaicorplabs.com"
 GITHUB = "https://github.com/Ulzuhan"
@@ -80,42 +83,24 @@ class Site:
                 ' aria-current="true"' if key == "tools" and page in self.apps else '')
             links.append(f'<a href="{self.url(key)}"{current}>{t[key]}</a>')
         nav = '\n      '.join(links)
-        switcher = '\n'.join(
-            f'        <li><a href="{escape(s["url"])}" class="kc-switcher-link">{badge(k)}'
-            f'<span>{escape(s["name"])}<small>{t[k+".desc"]}</small></span></a></li>'
-            for k, s in self.apps.items() if s["in_switcher"])
         path = self.paths.get(page, "/")
-        languages = ''.join(
-            f'<a lang="{lc}" hreflang="{lc}" href="{local(lc, path)}"'
-            + (' aria-current="page"' if lc == self.lang else '') + f'>{label}</a>'
-            for lc, label in LANGUAGES.items())
-        return f'''<a class="skip" href="#main">{t["skip"]}</a>
-<header>
-  <div class="wrap bar">
-    <details class="switcher">
-      <summary aria-label="{t["apps"]}">{icon("grid")}</summary>
-      <nav class="popover" aria-label="{t["apps"]}">
-      <div class="quick">{nav}</div>
-      <ul class="kc-switcher-list">
-{switcher}
-      </ul>
-      <div class="quick"><a href="{self.url('account')}">{t['account']}</a><a href="{self.url('privacy')}">{t['privacy']}</a></div>
-      </nav>
-    </details>
-    <a class="brand" href="{self.url('home')}" aria-label="KaiCorp Labs"></a>
-    <nav class="primary-nav" aria-label="{t['navigation']}">
-      {nav}
-    </nav>
-    <div class="controls">
-      <details class="languages">
-        <summary aria-label="{t['language']} · {LANGUAGES[self.lang]}">{self.lang.upper()} {icon("next")}</summary>
-        <div class="popover">{languages}</div>
-      </details>
-      <button type="button" id="theme-toggle" hidden aria-label="{t['theme']}" aria-pressed="false">{icon("sun")}{icon("moon")}</button>
-      <div data-session><a class="sign-in" href="{self.url("account")}" aria-label="{t['account']}">{icon("user")}<span>{t['account']}</span></a></div>
-    </div>
-  </div>
-</header>'''
+        account = f"{ACCOUNT}/entrar?lang={self.lang}"
+        slots = {
+            "lang": self.lang.upper(), "locale": self.lang, "labs": self.url("home"), "brand": self.url("home"),
+            "account": account, "status": self.apps["statusdrop"]["url"],
+            "sections": f'<nav class="primary-nav" aria-label="{t["navigation"]}">{nav}</nav>',
+            "actions": f'<div data-session><a class="sign-in" href="{account}" aria-label="{t["loginLabel"]}">{icon("user")}<span>{t["loginLabel"]}</span></a></div>',
+        }
+        for lang in LANGUAGES:
+            slots["loc:" + lang] = local(lang, path)
+            slots["selected:" + lang] = ' aria-current="page"' if lang == self.lang else ""
+        for slug, service in self.apps.items():
+            if service["in_switcher"]:
+                slots["app:" + slug] = escape(service["url"])
+        def fill(match):
+            key = match[1]
+            return t[key[6:]] if key.startswith("label:") else slots[key]
+        return f'<a class="skip" href="#main">{t["skip"]}</a>\n' + re.sub(r"@@(.*?)@@", fill, HEADER)
 
     def footer(self):
         t = self.t
@@ -384,6 +369,7 @@ class Site:
 <meta name="description" content="{desc}">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
+<script src="/assets/nav.js?v=00000000"></script>
 <script src="/assets/theme.js?v=00000000"></script>
 {seo}
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
@@ -392,6 +378,7 @@ class Site:
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=00000000">
+<link rel="stylesheet" href="/assets/nav.css?v=00000000">
 </head>
 <body>
 {self.header(key)}

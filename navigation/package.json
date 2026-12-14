@@ -1,0 +1,12 @@
+{
+  "name": "@kaicorp/navigation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc Header.tsx --jsx react-jsx --target es2022 --module nodenext --outDir build --strict --skipLibCheck && node generate.mjs",
+    "check": "npm run build -- --check"
+  },
+  "dependencies": {"react": "19.3.1", "react-dom": "19.3.1"},
+  "devDependencies": {"@types/react": "^19", "typescript": "^6.0.3"}
+}
