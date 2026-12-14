@@ -154,6 +154,12 @@ arveil.kaicorplabs.com	/privacy/	200	+arveil-page	body=@arveil/privacy/index.htm
 arveil.kaicorplabs.com	/es/instalar/	200	+arveil-page	body=@arveil/es/instalar/index.html
 arveil.kaicorplabs.com	/es/privacidad/	200	+arveil-page	body=@arveil/es/privacidad/index.html
 # http{} sets absolute_redirect off: trailing-slash redirects stay relative.
+arveil.kaicorplabs.com	/de/	200	+arveil-page	body=@arveil/de/index.html
+arveil.kaicorplabs.com	/de/privacy/	200	+arveil-page	body=@arveil/de/privacy/index.html
+arveil.kaicorplabs.com	/de/install/	200	+arveil-page	body=@arveil/de/install/index.html
+arveil.kaicorplabs.com	/fr/	200	+arveil-page	body=@arveil/fr/index.html
+arveil.kaicorplabs.com	/fr/privacy/	200	+arveil-page	body=@arveil/fr/privacy/index.html
+arveil.kaicorplabs.com	/fr/install/	200	+arveil-page	body=@arveil/fr/install/index.html
 arveil.kaicorplabs.com	/install	301	+arveil-page	header:Location=/install/
 arveil.kaicorplabs.com	/no-such-page-ci	404	+arveil-page	body~404 Not Found
 arveil.kaicorplabs.com	/join	200	+arveil-link	body=@arveil/join/index.html

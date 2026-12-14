@@ -1,0 +1,16 @@
+/* Keep controls in the header from restyling the product's account menu. */
+.kn {flex:none;box-sizing:border-box}
+.kn .kn-controls [role=menu] :is(button,a) {justify-content:flex-start;padding:8px 10px;gap:8px;font-size:14px;width:100%}
+.kn .kn-controls button[aria-haspopup=menu] {padding:4px 8px;border:1px solid var(--kn-line);gap:8px}
+.kn .kn-controls .account-trigger {color:var(--kn-fg)}
+.kn .kn-controls [role=menu] {color:var(--kn-fg);background:var(--kn-bg)}
+.kn .kn-controls [role=menu] :is(a,button):hover {background:var(--kn-hover)}
+@media(max-width:740px){
+  .kn .kn-controls button[aria-haspopup=menu] {padding:3px}
+  .kn .kn-controls button[aria-haspopup=menu] :is(.account-name,.account-chevron,.truncate) {display:none}
+}
+@media(max-width:410px){
+  .kn:has(.top-action) .kn-brand .kn-badge {display:grid}
+  .kn:has(.top-action) .kn-brand>span:last-child {display:none}
+}
+.kn .kn-languages small:not([hidden]) {display:block;padding:5px 10px;color:var(--kn-sub);max-width:168px;font-size:13px;line-height:1.35}

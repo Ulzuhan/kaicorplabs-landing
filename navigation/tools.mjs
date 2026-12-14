@@ -1,0 +1,156 @@
+import {readFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {createElement as el} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {createHash} from "node:crypto";
+
+const messages = {
+  en:["Settings","Signing out…","New QR","Administration","Administrator","Links","Content in English"],
+  es:["Ajustes","Saliendo…","Nuevo QR","Administración","Administrador","Enlaces","Contenido en inglés"],
+  fr:["Paramètres","Déconnexion…","Nouveau QR","Administration","Administrateur","Liens","Contenu en anglais"],
+  de:["Einstellungen","Abmeldung…","Neuer QR-Code","Verwaltung","Administrator","Links","Inhalt auf Englisch"],
+};
+const fields = ["settings","leaving","newQR","admin","administrator","links","fallback"];
+const fonts = `@font-face{font-family:"Sofia Sans";src:url("./sofia-sans-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("./spacegrotesk-700.woff2") format("woff2");font-weight:700;font-display:swap}
+`;
+export function tools({emit, read, data, css, js, Header}) {
+  const targets = JSON.parse(process.env.KC_TOOLS || "{}");
+  const labels = {};
+  for(const lang of Object.keys(data.langs)) {
+    labels[lang] = {...data.labels[lang],...Object.fromEntries(fields.map((key,i)=>[key,messages[lang][i]]))};
+  }
+  const catalog = {...data,labels};
+  const assets = (out, extra="")=>{
+    for(const name of ["studio/icons-v1.svg","studio/LICENSE-lucide.txt","fonts/sofia-sans-latin.woff2","fonts/OFL-Sofia-Sans.txt","fonts/spacegrotesk-700.woff2","fonts/OFL-Space-Grotesk.txt"]) {
+      emit(resolve(out,name.split("/")[1]),readFileSync("../landing/assets/"+name));
+    }
+    emit(out+"/nav.css",fonts+css+extra);
+  };
+  const ctx={emit,read,js,Header,catalog,assets};
+  arveil(ctx);
+  for(const [slug,root] of Object.entries(targets)) {
+    if(["secretdrop","qr-forge","tabup","pixelforge","trippanel"].includes(slug)){
+      const out=resolve(root,slug==="qr-forge"?"web/src/suite":"src/suite");
+      const trip=slug==="trippanel";
+      let adapter=read("ToolHeader.tsx");
+      // Vite library mode inlines assets. Serve them through TripPanel's Go
+      // allowlist instead so the CSP needs no data: exemption.
+      if(trip) adapter=adapter.replace('import "./nav.css";\n','')
+        .replace('new URL("./icons-v1.svg", import.meta.url).href','"/kc/icons-v1.svg"');
+      emit(out+"/Header.tsx",read("Header.tsx"));
+      emit(out+"/ToolHeader.tsx",adapter);
+      emit(out+"/catalog.json",JSON.stringify(catalog,null,2)+"\n");
+      emit(out+"/nav.js",js);
+      assets(trip?resolve(root,"web/kc"):out,read("tools.css"));
+    } else if(slug==="statusdrop") statusdrop(ctx,root);
+    else if(slug==="linkup") linkup(ctx,root);
+    else throw Error("Unsupported navigation target "+slug);
+  }
+}
+const modes = ["system","light","dark"];
+const locales = ["en","es","fr","de"];
+const prefix = lang => lang==="en" ? "/" : "/"+lang+"/";
+
+function render({catalog,Header}, current, language, options) {
+  const t = catalog.labels[language];
+  const native = current!=="linkup";
+  const status = catalog.services.find(s=>s.slug==="statusdrop");
+  const props = {
+    current, name:catalog.services.find(s=>s.slug===current)?.name || "Arveil",
+    language,native,brandHref:"/",text:key=>t[key],
+    sprite:(current==="arveil"?"/assets":"/static")+"/kc/icons-v1.svg",
+    entries:catalog.services.filter(s=>s.in_switcher).map(s=>({
+      ...s,description:t[s.slug+".desc"],href:current===s.slug?"/":s.url+options.suffix,
+    })),
+    languages:locales.map(code=>({code,name:catalog.langs[code],href:options.route(code)})),
+    links:{
+      labs:"https://kaicorplabs.com"+prefix(language),
+      account:"https://account.kaicorplabs.com/"+(language==="en"?"":"?lang="+language),
+      status:current==="statusdrop"?"/":status.url+"/?lang="+language,
+    },
+    ...options,
+  };
+  return renderToStaticMarkup(el(Header,props)).replaceAll("hrefLang=","hreflang=")
+    .replaceAll("<li>","\n<li>").replaceAll("<details ",native?'\n<details name="kn" ':'\n<details ');
+}
+
+function linkup(ctx,root) {
+  const {assets,emit,read,js,catalog}=ctx;
+  const out=resolve(root,"internal/web");
+  assets(out+"/static/kc",read("tools.css"));
+  emit(out+"/static/js/theme.js",js);
+  emit(out+"/static/kc/locale.js",read("linkup.js").replace("/* catalog */ {}",JSON.stringify(catalog.labels)));
+  const html=render(ctx,"linkup","en",{
+    suffix:"@@sso@@",route:()=>"#",actions:"@@actions@@",
+  }).replaceAll("@@sso@@","{{if .User.Username}}/?sso=1{{end}}")
+    .replace('<details class="kn-switch">','{{if .FooterLinks}}<details class="kn-switch">')
+    .replace('<a href="/" class="kn-brand"', '{{end}}<a href="/" class="kn-brand"')
+    .replace('<span>'+catalog.labels.en.applications+'</span>', '<span data-kn-text="applications">'+catalog.labels.en.applications+'</span>')
+    .replace('@@actions@@','{{template "suite-actions" .}}');
+  emit(out+"/templates/navigation.html", '{{define "suite-navigation"}}\n'+html+'\n{{end}}\n');
+}
+
+function statusdrop(ctx,root) {
+  const {assets,emit,read,catalog}=ctx;
+  const out=resolve(root,"internal/handlers");
+  assets(out+"/assets/kc",read("native.css"));
+  const captions={};
+  for(const lang of locales) {
+    const t=catalog.labels[lang];
+    captions[lang]={admin:t.admin,account:t.myAccount,tools:t.toolsLabel,logout:t.logoutLabel};
+    const html=render(ctx,"statusdrop",lang,{
+      languageNote:lang==="en" ? undefined : t.fallback, suffix:"@@destination@@",route:code=>"@@locale-"+code+"@@",actions:"@@actions@@",
+      themeOptions:modes.map(mode=>el("a",{key:mode,href:"@@mode-"+mode+"@@"},t[mode])),
+    }).replace(/href="@@mode-(\w+)@@"/g,'href="@@mode-$1@@"@@current-$1@@')
+      .replace('<div class="kn-switch">','@@begin@@<div class="kn-switch">')
+      .replace('<a href="/" class="kn-brand"','@@end@@<a href="/" class="kn-brand"');
+    emit(out+"/assets/header-"+lang+".html",html+"\n");
+  }
+  emit(out+"/assets/labels.json",JSON.stringify(captions,null,2)+"\n");
+}
+
+
+
+function arveil(ctx) {
+  const {catalog,assets,emit,read}=ctx;
+  const root="../arveil";
+  const sections={
+    en:["How it works","Download","Install guide","Docs"],
+    es:["Cómo funciona","Descargar","Guía de instalación","Documentación"],
+    fr:["Fonctionnement","Télécharger","Installation","Documentation"],
+    de:["Funktionsweise","Download","Installation","Dokumentation"],
+  };
+  const path=(code,page)=>prefix(code)+(code==="es"?["","instalar/","privacidad/"]:["","install/","privacy/"])[page];
+  const native=read("native.css")+read("arveil.css");
+  assets(root+"/assets/kc",native);
+  const version=createHash("sha256").update(read("nav.css")+native).digest("hex").slice(0,8);
+  for(const code of locales) for(const page of [0,1,2]) {
+    const backup=code==="fr" || code==="de";
+    const es=code==="es";
+    const base=prefix(code);
+    const t=catalog.labels[code];
+    const [how,download,install,docs]=sections[code];
+    const links=[
+      [base+(es?"#como":"#how"),how],
+      [base+(es?"#descargar":"#download"),download],
+      [path(code,1),install],
+      ["https://ulzuhan.github.io/arveil/"+(es?"es/":""),docs],
+      ["https://github.com/Ulzuhan/arveil","GitHub"],
+    ];
+    const html=render(ctx,"arveil",code,{
+      languageNote:backup?t.fallback:undefined, brandHref:base, route:c=>path(c,page), suffix:"/?lang="+code,
+      logo:el("img",{src:"/assets/img/arveil-icon-v1.svg",className:"kn-badge",alt:"",width:31,height:31,loading:"lazy"}),
+      sections:el("nav",{"aria-label":t.navigation},links.map(([href,title])=>el("a",{href,key:href,
+        "aria-current":href===path(code,page)?"page":undefined}, title))),
+      themeOptions:modes.map(mode=>el("label",{key:mode},el("input",{type:"radio",name:"kn-mode",value:mode,defaultChecked:mode==="system"}),t[mode])),
+    });
+    // Link handoff pages (/join, /link, /contact) are deliberately excluded.
+    let pageText=read(root+path(backup?"en":code,page)+"index.html")
+      .replace(/<header class="(?:top|kn)"[\s\S]*?<\/header>/,html)
+      .replace(/<link rel="stylesheet" href="\/assets\/kc\/nav.css\?v=\w+">\n/g,"")
+      .replace('</head>','<link rel="stylesheet" href="/assets/kc/nav.css?v='+version+'">\n</head>');
+    if(backup) pageText=pageText.replace("<title>",'<meta name="robots" content="noindex">\n<title>');
+    emit(root+path(code,page)+"index.html",pageText);
+  }
+}
