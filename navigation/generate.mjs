@@ -37,7 +37,7 @@ function emit(path,content) {
 }
 const json = JSON.stringify(data,null,2)+'\n';
 const css = read('nav.css');
-const js = read('nav.js');
+const js = read('build/nav.js');
 function template(current) {
   const acc = current==='account';
   const slot = k => '@@'+k+'@@';
@@ -102,3 +102,6 @@ if(acc){
   if(!src.includes(a)||!src.includes(b))throw Error('No header markers in '+p);
   emit(p,src.slice(0,src.indexOf(a)+a.length)+'\n'+template('account')+'\n'+src.slice(src.indexOf(b)));
 }
+
+import {tools} from "./tools.mjs";
+tools({emit,read,data,css,js,Header});

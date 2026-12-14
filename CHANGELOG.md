@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 — 2026-12-14
+
+- Extend the shared app switcher to the Arveil information pages. Provide
+  English, Spanish, French and German navigation and native controls without
+  scripts on Arveil. Carry language and theme from Labs to the tool home
+  pages.
+
 ## 1.5.0 — 2026-12-14
 
 - Share the navigation component, app catalog, translations and local assets

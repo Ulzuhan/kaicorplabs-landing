@@ -4,11 +4,7 @@
    Identidad PROPIA de Arveil (la de su cliente: docs/CLIENT_DESIGN.md del
    repo Ulzuhan/arveil): papel cálido, tinta, verde pino y la A de marfil;
    Newsreader en los títulos, Instrument Sans en el texto, IBM Plex Mono en
-   lo que se copia. Lo único de KaiCorp es el pie (`.kc-footer`, al final),
-   que calca theme/kaicorp-footer.tsx: es el estándar desde el 26-09, cada
-   herramienta con su identidad y el pie compartido.
-
-   Sin JavaScript: el modo oscuro sigue al sistema y no hay selector.
+   lo que se copia. La cabecera nativa comparte la navegación de KaiCorp.
    ══════════════════════════════════════════════════════════════════════ */
 
 @font-face {
@@ -65,7 +61,7 @@
   --wrap: 68rem;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(input[name="kn-mode"][value="light"]:checked)) {
     --paper: #0e1413;
     --paper-2: #131b19;
     --card: #151e1c;
@@ -223,9 +219,9 @@ section + section { border-top: 1px solid var(--line); }
 .warn a { color: inherit; }
 .toc { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .toc a { display: inline-block; padding: .45rem .95rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--card); }
-details { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; background: var(--card); }
-details + details { margin-top: .75rem; }
-summary { cursor: pointer; font-weight: 600; }
+main details { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; background: var(--card); }
+main details + details { margin-top: .75rem; }
+main summary { cursor: pointer; font-weight: 600; }
 .prose { max-width: 44rem; }
 .prose p, .prose ul { margin: 0 0 1rem; }
 

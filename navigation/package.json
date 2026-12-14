@@ -1,10 +1,10 @@
 {
   "name": "@kaicorp/navigation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc Header.tsx --jsx react-jsx --target es2022 --module nodenext --outDir build --strict --skipLibCheck && node generate.mjs",
+    "build": "tsc nav.ts --module esnext --moduleDetection legacy --target es2022 --outDir build --strict --skipLibCheck && tsc Header.tsx --jsx react-jsx --target es2022 --module nodenext --outDir build --strict --skipLibCheck && node generate.mjs",
     "check": "npm run build -- --check"
   },
   "dependencies": {"react": "19.3.1", "react-dom": "19.3.1"},
