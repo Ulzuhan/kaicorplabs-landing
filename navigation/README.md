@@ -1,6 +1,6 @@
 # Navegación de KaiCorp · 0.2.0
 
-La cabecera se mantiene en `Header.tsx`. Usa el catálogo de `../catalog.json` y las traducciones de `../content`. La marca activa y los destinos los resuelve cada aplicación. Las entradas del selector conservan el orden del catálogo. El identificador de Account se declara en `account_id`. Estado se enlaza al pie del selector.
+La cabecera se mantiene en `Header.tsx`. La lógica de tema, teclado y preferencias se mantiene en `nav.ts`. TripPanel recibe esa fuente TypeScript y los demás consumidores con scripts reciben su compilación como script clásico. Usa el catálogo de `../catalog.json` y las traducciones de `../content`. La marca activa y los destinos los resuelve cada aplicación. Las entradas del selector conservan el orden del catálogo. El identificador de Account se declara en `account_id`. Estado se enlaza al pie del selector.
 
 ## Generar y comprobar
 

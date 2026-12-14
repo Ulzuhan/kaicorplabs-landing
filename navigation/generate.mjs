@@ -37,7 +37,7 @@ function emit(path,content) {
 }
 const json = JSON.stringify(data,null,2)+'\n';
 const css = read('nav.css');
-const js = read('nav.js');
+const js = read('build/nav.js');
 function template(current) {
   const acc = current==='account';
   const slot = k => '@@'+k+'@@';

@@ -36,12 +36,13 @@ export function tools({emit, read, data, css, js, Header}) {
       let adapter=read("ToolHeader.tsx");
       // Vite library mode inlines assets. Serve them through TripPanel's Go
       // allowlist instead so the CSP needs no data: exemption.
-      if(trip) adapter=adapter.replace('import "./nav.css";\n','')
+      if(trip) adapter=adapter.replace('import "./nav.js";','import "./nav";').replace('import "./nav.css";\n','')
         .replace('new URL("./icons-v1.svg", import.meta.url).href','"/kc/icons-v1.svg"');
       emit(out+"/Header.tsx",read("Header.tsx"));
       emit(out+"/ToolHeader.tsx",adapter);
       emit(out+"/catalog.json",JSON.stringify(catalog,null,2)+"\n");
-      emit(out+"/nav.js",js);
+      if(trip) emit(out+"/nav.ts",read("nav.ts"));
+      else emit(out+"/nav.js",js);
       assets(trip?resolve(root,"web/kc"):out,read("tools.css"));
     } else if(slug==="statusdrop") statusdrop(ctx,root);
     else if(slug==="linkup") linkup(ctx,root);
