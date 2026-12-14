@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1 — 2026-12-14
+
+- Keep the decorative K separate from the accessible name of the KaiCorp
+  Labs home link on desktop and mobile.
+
 ## 1.6.0 — 2026-12-14
 
 - Extend the shared app switcher to the Arveil information pages. Provide
