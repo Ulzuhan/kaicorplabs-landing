@@ -30,9 +30,23 @@ export function tools({emit, read, data, css, js, Header}) {
   const ctx={emit,read,js,Header,catalog,assets};
   arveil(ctx);
   for(const [slug,root] of Object.entries(targets)) {
+    // Products can own localized adapters, templates and catalog extensions.
+    // A runtime patch must not replace those with the original scaffold.
+    if(process.argv.includes("--runtime-only") && slug==="linkup") {
+      emit(resolve(root,"internal/web/static/js/theme.js"),js);
+      const p=resolve(root,"internal/web/templates/navigation.html");
+      const version=JSON.parse(read("package.json")).version;
+      emit(p,read(p).replace(/data-kc-version="[^"]+"/,'data-kc-version="'+version+'"'));
+      continue;
+    }
     if(["secretdrop","qr-forge","tabup","pixelforge","trippanel"].includes(slug)){
       const out=resolve(root,slug==="qr-forge"?"web/src/suite":"src/suite");
       const trip=slug==="trippanel";
+      if(process.argv.includes("--runtime-only")){
+        emit(out+"/Header.tsx",read("Header.tsx"));
+        emit(out+(trip?"/nav.ts":"/nav.js"),trip?read("nav.ts"):js);
+        continue;
+      }
       let adapter=read("ToolHeader.tsx");
       // Vite library mode inlines assets. Serve them through TripPanel's Go
       // allowlist instead so the CSP needs no data: exemption.

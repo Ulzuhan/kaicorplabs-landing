@@ -2,14 +2,6 @@
 (function () {
   "use strict";
   document.addEventListener("DOMContentLoaded", () => {
-    const layers = document.querySelector(".layers");
-    if (layers) {
-      layers.disabled = false;
-      layers.addEventListener("click", () => {
-        layers.setAttribute("aria-pressed", String(layers.getAttribute("aria-pressed") !== "true"));
-      });
-    }
-
     const menus = "footer details";
     function closeMenus(target) {
       document.querySelectorAll(menus).forEach(menu => {

@@ -37,6 +37,7 @@ function emit(path,content) {
 }
 const json = JSON.stringify(data,null,2)+'\n';
 const css = read('nav.css');
+const brandedCSS = css + '\n' + read('ribbon.css');
 const js = read('build/nav.js');
 function template(current) {
   const acc = current==='account';
@@ -78,14 +79,15 @@ function template(current) {
     .replace('<details class="kn-theme">','{{end}}<details class="kn-theme">');
 }
 emit('../scripts/header.html',template('labs'));
-emit('../landing/assets/nav.css',css);
+emit('../landing/assets/nav.css',brandedCSS);
 emit('../landing/assets/nav.js',js);
+const checkRuntime=process.argv.includes("--runtime-only");
 const doc=process.env.KC_DOCDROP;
 const acc=process.env.KC_ACCOUNT;
 if(doc){
   const out=resolve(doc,'src/navigation');
   emit(out+'/Header.tsx',read('Header.tsx'));
-  emit(out+'/catalog.json',json);
+  if(!checkRuntime) emit(out+'/catalog.json',json);
   emit(out+'/nav.css',css);
   emit(out+'/nav.js',js);
   for(const asset of ['studio/icons-v1.svg','studio/LICENSE-lucide.txt','fonts/sofia-sans-latin.woff2','fonts/OFL-Sofia-Sans.txt']){
@@ -94,15 +96,18 @@ if(doc){
 }
 if(acc){
   const out=resolve(acc,'internal/web');
-  emit(out+'/static/css/nav.css',css);
+  emit(out+'/static/css/nav.css',brandedCSS);
+  emit(out+'/static/studio/k-ribbon-v1.svg',readFileSync('../landing/assets/studio/k-ribbon-v1.svg'));
   emit(out+'/static/js/nav.js',js);
 
-  emit(out+'/navigation.json',json);
+  if(!checkRuntime) emit(out+'/navigation.json',json);
   const p=out+'/templates/layout.html';
   const a='<!-- kc:header -->',b='<!-- /kc:header -->';
   const src=read(p);
   if(!src.includes(a)||!src.includes(b))throw Error('No header markers in '+p);
-  emit(p,src.slice(0,src.indexOf(a)+a.length)+'\n'+template('account')+'\n'+src.slice(src.indexOf(b)));
+  const version=JSON.parse(read("package.json")).version;
+  emit(p,checkRuntime ? src.replace(/data-kc-version="[^"]+"/,'data-kc-version="'+version+'"')
+    : src.slice(0,src.indexOf(a)+a.length)+'\n'+template('account')+'\n'+src.slice(src.indexOf(b)));
 }
 
 import {tools} from "./tools.mjs";

@@ -138,6 +138,7 @@ kaicorplabs.com	/assets/session.js	200	+asset	header:Content-Type=application/ja
 kaicorplabs.com	/assets/theme.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/theme.js
 kaicorplabs.com	/assets/fonts/inter-400.woff2	200	+asset	header:Content-Type=font/woff2	body=@landing/assets/fonts/inter-400.woff2
 kaicorplabs.com	/assets/studio/k-front-v1.webp	200	+asset	header:Content-Type=image/webp	body=@landing/assets/studio/k-front-v1.webp
+kaicorplabs.com	/assets/studio/k-ribbon-v1.svg	200	+asset	header:Content-Type=image/svg+xml	body=@landing/assets/studio/k-ribbon-v1.svg
 kaicorplabs.com	/assets/studio/icons-v1.svg	200	+asset	header:Content-Type=image/svg+xml	body=@landing/assets/studio/icons-v1.svg
 kaicorplabs.com	/assets/studio/trippanel-v1.svg	200	+asset	header:Content-Type=image/svg+xml	body=@landing/assets/studio/trippanel-v1.svg
 kaicorplabs.com	/assets/og.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/og.jpg
