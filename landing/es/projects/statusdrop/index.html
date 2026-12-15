@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StatusDrop · Estado de servicios · KaiCorp Labs</title>
-<meta name="description" content="Consulta la disponibilidad y sigue las incidencias en una página de estado pública.">
+<meta name="description" content="Ofrece una página pública donde consultar la disponibilidad, identificar los servicios afectados y seguir cada incidencia sin iniciar sesión.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=4f5269d7"></script>
@@ -18,17 +18,22 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/statusdrop/">
 <meta property="og:title" content="StatusDrop · Estado de servicios · KaiCorp Labs">
-<meta property="og:description" content="Consulta la disponibilidad y sigue las incidencias en una página de estado pública.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/og.jpg">
+<meta property="og:description" content="Ofrece una página pública donde consultar la disponibilidad, identificar los servicios afectados y seguir cada incidencia sin iniciar sesión.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-statusdrop-es-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/statusdrop/", "@type": "SoftwareApplication", "name": "StatusDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/og.jpg", "sameAs": "https://github.com/Ulzuhan/statusdrop"}</script>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StatusDrop · Estado de servicios · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/statusdrop/", "@type": "SoftwareApplication", "name": "StatusDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-statusdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/statusdrop"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=b885c1a7">
-<link rel="stylesheet" href="/assets/nav.css?v=1e1025a4">
+<link rel="stylesheet" href="/assets/nav.css?v=1e1025a4"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
+<script defer src="/assets/showcase/showcase-v1.js"></script>
+<link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -61,36 +66,47 @@
     <div class="kn-pop"><button type="button" data-kn-mode="system">Sistema</button><button type="button" data-kn-mode="light">Claro</button><button type="button" data-kn-mode="dark">Oscuro</button></div></details><div data-session><a class="sign-in" href="https://account.kaicorplabs.com/entrar?lang=es" aria-label="Entrar"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Entrar</span></a></div></div></div></header>
 
 <main class="wrap detail" id="main">
-<a class="back" href="/es/projects/">← Herramientas</a>
-<section class="gate statusdrop">
-  <div class="visual">
-    <div class="art statusdrop"><img alt="" src="/assets/studio/statusdrop-v1.webp"></div>
-    <div class="pitch">
-      <div class="product-name"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span> StatusDrop</div>
-      <h1>Tus servicios,<br><span>de un vistazo.</span></h1>
-      <p>Consulta la disponibilidad y sigue las incidencias en una página de estado pública.</p>
+<div class="product-story statusdrop">
+  <a class="back" href="/es/projects/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg> Todas las herramientas</a>
+  <section class="story-top">
+    <div class="story-copy">
+      <div class="identity"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span> StatusDrop <span class="tag">Público</span></div>
+      <h1>Tus servicios, <span>de un vistazo.</span></h1>
+      <p class="lede">Ofrece una página pública donde consultar la disponibilidad, identificar los servicios afectados y seguir cada incidencia sin iniciar sesión.</p>
+      <div class="actions"><a class="btn launch" href="https://status.kaicorplabs.com/?lang=es">Abrir StatusDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#server"/></svg></a></div>
     </div>
-  </div>
-  <div class="access">
-    <div class="access-body">
-      <div class="row"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span><span class="tag">Público</span></div>
-      <h2>StatusDrop</h2>
+    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/statusdrop-es-dark-v1.webp" aria-label="Ampliar captura · Datos de ejemplo">
+          <span class="chrome" aria-hidden="true"><i></i>Datos de ejemplo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/statusdrop-es-dark-v1.webp" alt="Incidencia simulada en el servicio ficticio FORMA API con 30 días de historial y un resumen de las últimas 24 horas.">
+        </a><a class="capture capture-light" href="/assets/showcase/statusdrop-es-light-v1.webp" aria-label="Ampliar captura · Datos de ejemplo">
+          <span class="chrome" aria-hidden="true"><i></i>Datos de ejemplo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/statusdrop-es-light-v1.webp" alt="Incidencia simulada en el servicio ficticio FORMA API con 30 días de historial y un resumen de las últimas 24 horas.">
+        </a></div></div>
+  </section>
+  <section class="benefits" aria-label="Cómo funciona">
+    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><h2>Identifica la incidencia</h2><p>En el ejemplo, FORMA API devuelve un error HTTP 503. La cronología indica cuándo empezó la incidencia y qué ha hecho el equipo.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Compara periodos</h2><p>Alterna entre 7, 30 y 90 días. Elige un día para comparar los fallos con los de las últimas 24 horas.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0M1 12a11 11 0 0 1 22 0M12 15a3 3 0 1 1 0-6 3 3 0 1 1 0 6M12 15v7"/></svg><h2>Elige qué publicar</h2><p>Mantén las comprobaciones internas en privado. Comparte los resultados públicos mediante el canal JSON o añade una insignia de estado a tu web.</p></article>
+  </section>
+  <section class="story-info">
+    <div><h2>Acceso y privacidad</h2>
       <p>Consulta el estado sin iniciar sesión.</p>
-      <a class="btn primary" href="https://status.kaicorplabs.com">Abrir StatusDrop →</a>
-
-      <a class="source" href="https://github.com/Ulzuhan/statusdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> Código en GitHub</a>
+      <details><summary>Privacidad <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
+        <p>La página, el canal JSON y las insignias muestran las comprobaciones públicas. Solo los administradores pueden ver las comprobaciones internas y su historial.</p><a href="/es/privacy/#statusdrop">Más información <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
+      </details>
     </div>
-
-  </div>
-</section>
-<div class="panels">
-  <article class="panel"><h2>Cómo funciona</h2><p>Abre la página de estado para ver datos actuales. El canal público y las insignias permiten mostrar el estado en otras webs.</p></article>
-  <article class="panel"><h2>Privacidad</h2><p>La página, el canal JSON y las insignias muestran las comprobaciones públicas. Solo los administradores pueden ver las comprobaciones internas y su historial.</p>
-    <a href="/es/privacy/#statusdrop">Más información →</a></article>
-</div>
-<div class="prose"><h2>Instala tu propia instancia</h2><p>Instala StatusDrop y elige qué comprobaciones publicar. El acceso administrativo usa OpenID Connect.</p>
-  <div class="actions"><a class="btn" href="https://github.com/Ulzuhan/statusdrop#readme">Guía de instalación <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
-    <a class="btn" href="/es/for-teams/">Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
+    <div id="install"><h2>Instala tu propia instancia</h2>
+      <p>Instala StatusDrop y elige qué comprobaciones publicar. El acceso administrativo usa OpenID Connect.</p>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/statusdrop#readme">Guía de instalación <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
+        <a href="https://github.com/Ulzuhan/statusdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> Código en GitHub</a></div>
+    </div>
+  </section>
+  <a class="team-link" href="/es/for-teams/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#server"/></svg> Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
+  <dialog class="magnify" aria-labelledby="preview-title">
+    <div class="zoom-bar"><span id="preview-title"></span>
+      <a href="/es/projects/" target="_blank" rel="noopener">Tamaño original <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
+      <button type="button" autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="image-scroll" tabindex="0"><img alt=""></div>
+  </dialog>
 </div>
 </main>
 <footer class="wrap">

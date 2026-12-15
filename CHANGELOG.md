@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.4 — 2026-12-15
+
+- Add localized screenshots, examples and social cards for SecretDrop,
+  LinkUp, Pixelforge, TabUp and StatusDrop. Keep the public status page
+  accessible without an account and label the incident as a demo.
+- Clarify that SecretDrop keeps encrypted content until the final allowed
+  view or expiry.
+
 ## 1.6.3 — 2026-12-15
 
 - Feature TripPanel, DocDrop and QR-Forge in the tools directory with

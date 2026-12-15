@@ -1,0 +1,34 @@
+/* These textures also frame each localized social preview. */
+:is(.secretdrop,.linkup,.pixelforge,.tabup,.statusdrop) .scenery::before {
+  background:var(--surface);
+}
+:is(.secretdrop,.linkup,.pixelforge,.tabup,.statusdrop) .scenery::after {
+  background:var(--motif);
+}
+.secretdrop {
+  --surface:radial-gradient(ellipse at 88% 4%,#dabfff,#8753ec 22%,transparent 62%),
+            radial-gradient(ellipse at 5% 110%,#9057fe,transparent 56%),#1b1036;
+  --motif:repeating-radial-gradient(ellipse at 58% 75%,transparent 0 13px,#e5cfff35 14px,transparent 15px 20px);
+}
+.linkup {
+  --surface:radial-gradient(ellipse at 95% 90%,#50f1ff,#0085ad 31%,transparent 62%),
+            radial-gradient(ellipse at 0 -8%,#29e1f2,#055072 42%,transparent 70%),#052036;
+  --motif:repeating-linear-gradient(-34deg,#81f7ff29 0 1px,transparent 1px 9px, #81f7ff1c 9px 12px,transparent 12px 38px);
+}
+.pixelforge {
+  --surface:radial-gradient(ellipse at 80% 0,#ffbe82,#dd5bc7 40%,transparent 65%),
+            radial-gradient(ellipse at 15% 110%,#bf6eff,transparent 68%),#421459;
+  --motif:repeating-conic-gradient(#fff2 0 25%,transparent 0 50%) 0 0 / 32px 32px;
+}
+.tabup {
+  --surface:radial-gradient(ellipse at 99% 0,#ccff9b,#39c48a 30%,transparent 69%),
+            radial-gradient(ellipse at 3% 105%,#17b298,transparent 62%),#073831;
+  --motif:repeating-radial-gradient(ellipse at 80% -55%,transparent 0 6px,#d2ffdb4a 7px,transparent 8px 12px);
+}
+.statusdrop {
+  --surface:radial-gradient(ellipse at 0 0,#57f8c5,#078978 30%,transparent 63%),
+            radial-gradient(ellipse at 90% 110%,#48cee8,transparent 64%),#07253a;
+  --motif:linear-gradient(#b6fff521 1px,transparent 1px) 0 0 / 21px 21px,
+          linear-gradient(90deg,#b6fff521 1px,transparent 1px) 0 0 / 21px 21px;
+}
+.statusdrop .chrome {font:650 .83rem/1.2 "Sofia Sans",sans-serif}
