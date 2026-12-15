@@ -1,4 +1,4 @@
-# Navegación de KaiCorp · 0.2.0
+# Navegación de KaiCorp · 0.2.1
 
 La cabecera se mantiene en `Header.tsx`. La lógica de tema, teclado y preferencias se mantiene en `nav.ts`. TripPanel recibe esa fuente TypeScript y los demás consumidores con scripts reciben su compilación como script clásico. Usa el catálogo de `../catalog.json` y las traducciones de `../content`. La marca activa y los destinos los resuelve cada aplicación. Las entradas del selector conservan el orden del catálogo. El identificador de Account se declara en `account_id`. Estado se enlaza al pie del selector.
 
@@ -35,3 +35,13 @@ Ejecutar `npm run build` para actualizar las copias elegidas. Un destino omitido
 ## Cambios
 
 Actualizar la versión del paquete y el atributo `data-kc-version` en cada entrega. Regenerar las copias y probar en inglés, español, francés y alemán. Mantener los enlaces a archivos, invitados y contenidos compartidos libres de parámetros de preferencias. En cada destino, comprobar que el menú funciona con teclado, que el foco vuelve al disparador y que los enlaces conservan el contexto local.
+
+## Preferencias entre herramientas
+
+Las herramientas alojadas, Labs y Account comparten dos valores de presentación en el dominio kaicorplabs.com. `kc_ui_lang` admite en, es, fr y de. `kc_ui_theme` admite light, dark y system. Son preferencias de 180 días con Secure y SameSite=Lax. No identifican a nadie ni participan en la autorización. Las cookies de sesión mantienen su ámbito original. En instalaciones independientes se conservan los ajustes locales. La revisión en 127.0.0.1, puertos 4360–4368, usa nombres separados y duración de sesión.
+
+Un idioma explícito tiene prioridad. La raíz de Labs recupera el último idioma y los enlaces localizados mantienen su idioma. El tema sigue al sistema hasta que la persona elige otro. Account y TripPanel leen el idioma al generar la página en Go.
+
+Para sincronizar solo esta actualización, configura KC_ACCOUNT, KC_DOCDROP y KC_TOOLS con los destinos elegidos y ejecuta `npm run build -- --runtime-only` y `npm run check -- --runtime-only`. Así se conservan los adaptadores de idioma y las plantillas de producto ya personalizadas. Comprueba los valores admitidos, el aislamiento de otros dominios y la preferencia del sistema con `node --test preferences.test.mjs`.
+
+La K se mantiene en `landing/assets/studio/k-ribbon-v1.svg` y su animación en `navigation/ribbon.css`. El generador sincroniza la misma ilustración y el movimiento con Account. Si se modifica la forma, cambia la versión del nombre del recurso y las referencias a la máscara.

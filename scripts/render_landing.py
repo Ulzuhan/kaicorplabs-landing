@@ -35,9 +35,8 @@ def art(slug):
 
 
 def mark():
-    return '<span class="mark">' + ''.join(
-        f'<img src="{ART}/k-{layer}-v1.webp" alt="" fetchpriority="high">'
-        for layer in ("back", "middle", "front")) + '</span>'
+    return (f'<span class="mark" aria-hidden="true"><span class="kc-ribbon">'
+            f'<img src="{ART}/k-ribbon-v1.svg" alt="" fetchpriority="high"></span></span>')
 
 
 def contact(text, subject=""):
@@ -138,8 +137,7 @@ class Site:
     </div>
   </div>
   <div class="stage">
-    <div class="crosses" aria-hidden="true"><b>+</b><b>+</b><b>+</b><b>+</b></div>
-    <button type="button" class="layers" aria-label="{t['layers']}" aria-pressed="false" disabled>{mark()}</button>
+    {mark()}
   </div>
 </section>
 <nav class="suite" id="services" aria-label="{t["tools"]}">

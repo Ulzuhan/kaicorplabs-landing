@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.2 — 2026-12-15
+
+- Use a single ribbon K on Labs and the Account page. Respect reduced motion
+  and remember the selected language and theme across the hosted tools and
+  Account.
+
 ## 1.6.1 — 2026-12-14
 
 - Keep the decorative K separate from the accessible name of the KaiCorp

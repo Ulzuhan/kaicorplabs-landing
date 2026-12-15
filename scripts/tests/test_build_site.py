@@ -191,8 +191,12 @@ class LanguageTests(unittest.TestCase):
                 link = f'href="/{prefix}{service["project_path"][1:]}"'
                 self.assertIn(link, home)
                 self.assertIn(link, tools)
-            for layer in ("front", "middle", "back"):
-                self.assertIn(f'/assets/studio/k-{layer}-v1.webp', home)
+            account = (ROOT / "landing" / prefix / "account/index.html").read_text()
+            for html in (home, account):
+                self.assertEqual(html.count('/assets/studio/k-ribbon-v1.svg'), 1)
+                self.assertNotIn('class="layers"', html)
+                self.assertNotIn('class="crosses"', html)
+                self.assertNotRegex(html, r'/assets/studio/k-(front|middle|back)-')
 
 
 class CheckAssetsCoverageTests(unittest.TestCase):
