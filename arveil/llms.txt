@@ -12,7 +12,10 @@
 
 - [Home](https://arveil.kaicorplabs.com/): what it is, how it works, downloads
 - [Install guide](https://arveil.kaicorplabs.com/install/): for people who were invited
-- [Spanish](https://arveil.kaicorplabs.com/es/)
+- [Privacy](https://arveil.kaicorplabs.com/privacy/)
+- [Español](https://arveil.kaicorplabs.com/es/) · [Instalación](https://arveil.kaicorplabs.com/es/instalar/) · [Privacidad](https://arveil.kaicorplabs.com/es/privacidad/)
+- [Français](https://arveil.kaicorplabs.com/fr/) · [Installation](https://arveil.kaicorplabs.com/fr/install/) · [Confidentialité](https://arveil.kaicorplabs.com/fr/privacy/)
+- [Deutsch](https://arveil.kaicorplabs.com/de/) · [Installation](https://arveil.kaicorplabs.com/de/install/) · [Datenschutz](https://arveil.kaicorplabs.com/de/privacy/)
 
 ## Source and documentation
 

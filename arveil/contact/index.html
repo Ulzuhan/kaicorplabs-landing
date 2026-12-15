@@ -3,88 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talk on Arveil</title>
-<meta name="description" content="Someone shared their Arveil contact with you.">
+<title>Add an Arveil contact</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1413" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Arveil">
 <meta property="og:title" content="Arveil">
-<meta property="og:description" content="End-to-end encrypted messaging on a server of your own.">
-<meta property="og:image" content="https://arveil.kaicorplabs.com/assets/img/og-v1.png">
+<meta property="og:image" content="https://arveil.kaicorplabs.com/assets/img/og-en-v2.png">
+<meta name="theme-color" content="#f7fbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1119" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-v1.png">
-<link rel="preload" href="/assets/fonts/newsreader-vf.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrumentsans-vf.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/arveil.css?v=72280f90">
+<link rel="stylesheet" href="/assets/arveil.css?v=b31bc5c6">
 <script src="/assets/abrir.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/arveil-icon-v1.svg" alt="" width="32" height="32"> Arveil</a>
-  </div>
-</header>
-
+<body class="handoff">
 <main id="main">
-  <section class="page-head" lang="es" data-lang>
-    <div class="wrap prose">
-      <p class="eyebrow">Contacto</p>
-      <h1>Alguien quiere hablar contigo en Arveil.</h1>
-      <p class="lede">Este enlace es la tarjeta de contacto de una persona. Ábrelo con la app para ver quién es y empezar a hablar.</p>
-      <div class="actions" data-when="code">
-        <a class="btn btn-primary" data-open href="/es/instalar/">Abrir en Arveil</a>
-        <button class="btn btn-ghost" type="button" data-copy data-copied="Enlace copiado">Copiar enlace</button>
-      </div>
-      <p class="notice" data-when="nocode">Este enlace está incompleto: le falta el código que va detrás del «#». Pide que te lo reenvíen entero.</p>
-      <ol class="steps">
-        <li>Pulsa <b>Abrir en Arveil</b>, o pega el enlace en <b>Contactos › Abrir un enlace de contacto</b>.</li>
-        <li>Los dos tenéis que usar el mismo servidor de Arveil.</li>
-        <li>Llegó por otra app, así que quedará sin verificar. Podéis comparar el número de seguridad cuando queráis, o escanear su código en persona.</li>
-      </ol>
-      <p><a href="/es/instalar/">Cómo instalar Arveil</a></p>
-      <p class="foot-note">El código de este enlace no sale de tu navegador: va detrás del «#», que nunca se envía a esta web.</p>
+  <div class="handoff-head">
+    <span class="brand"><img src="/assets/img/arveil-icon-v1.svg" width="32" height="32" alt="">Arveil</span>
+    <div class="choices"><button type="button" data-choice="en" lang="en" aria-label="English">EN</button><button type="button" data-choice="es" lang="es" aria-label="Español">ES</button><button type="button" data-choice="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-choice="de" lang="de" aria-label="Deutsch">DE</button></div>
+  </div>
+  <section lang="en" data-lang class="prose">
+    <h1>Add an Arveil contact</h1>
+    <p class="lede">Someone shared a contact card. Open it in the app to see who it is and start a conversation.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/install/">Open in Arveil</a>
+      <button class="btn outline" type="button" data-copy data-copied="Link copied" data-failed="Copy from the address bar" aria-live="polite">Copy link</button>
     </div>
-  </section>
-  <section class="page-head" lang="en" data-lang>
-    <div class="wrap prose">
-      <p class="eyebrow">Contact</p>
-      <h1>Someone wants to talk to you on Arveil.</h1>
-      <p class="lede">This link is a person’s contact card. Open it with the app to see who it is and start talking.</p>
-      <div class="actions" data-when="code">
-        <a class="btn btn-primary" data-open href="/install/">Open in Arveil</a>
-        <button class="btn btn-ghost" type="button" data-copy data-copied="Link copied">Copy link</button>
-      </div>
-      <p class="notice" data-when="nocode">This link is incomplete: the code after the “#” is missing. Ask for it to be sent again in full.</p>
-      <ol class="steps">
-        <li>Press <b>Open in Arveil</b>, or paste the link into <b>Contacts › Open a contact link</b>.</li>
+    <p class="warn" data-when="nocode">The code after # is missing or invalid. Ask for the complete link again.</p>
+    <ol><li>Open the link in Arveil or paste it under <b>Contacts → Open a contact link</b>.</li>
         <li>You both need to use the same Arveil server.</li>
-        <li>It came through another app, so they stay unverified. You can compare the safety number whenever you want, or scan their code in person.</li>
-      </ol>
-      <p><a href="/install/">How to install Arveil</a></p>
-      <p class="foot-note">The code in this link never leaves your browser: it sits after the “#”, which is never sent to this website.</p>
+        <li>A shared link does not verify a contact. Compare safety numbers or scan their code in person.</li></ol>
+    <a href="/install/">Install Arveil →</a>
+    <p class="foot-note">Your browser does not send the code after # to this website. Keep this link private.</p>
+  </section>
+  <section lang="es" data-lang class="prose">
+    <h1>Añade un contacto de Arveil</h1>
+    <p class="lede">Alguien te ha enviado su tarjeta de contacto. Ábrela en la app para ver quién es y empezar a hablar.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/es/instalar/">Abrir en Arveil</a>
+      <button class="btn outline" type="button" data-copy data-copied="Enlace copiado" data-failed="Copia la URL del navegador" aria-live="polite">Copiar enlace</button>
     </div>
+    <p class="warn" data-when="nocode">Falta el código tras el signo # o no es válido. Pide que te reenvíen el enlace completo.</p>
+    <ol><li>Abre el enlace en Arveil o pégalo en <b>Contactos → Abrir un enlace de contacto</b>.</li>
+        <li>Ambos debéis usar el mismo servidor de Arveil.</li>
+        <li>El enlace no verifica la identidad del contacto. Comparad los números de seguridad o escanea su código en persona.</li></ol>
+    <a href="/es/instalar/">Instalar Arveil →</a>
+    <p class="foot-note">Tu navegador no envía a esta web el código que va tras el signo #. Mantén este enlace en privado.</p>
+  </section>
+  <section lang="fr" data-lang class="prose">
+    <h1>Ajouter un contact Arveil</h1>
+    <p class="lede">Vous avez reçu une fiche de contact. Ouvrez-la dans l’application pour voir de qui il s’agit et démarrer une conversation.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/fr/install/">Ouvrir dans Arveil</a>
+      <button class="btn outline" type="button" data-copy data-copied="Lien copié" data-failed="Copiez l’URL dans la barre d’adresse" aria-live="polite">Copier le lien</button>
+    </div>
+    <p class="warn" data-when="nocode">Le code après le signe # est absent ou invalide. Demandez à recevoir le lien complet.</p>
+    <ol><li>Ouvrez le lien dans Arveil ou collez-le dans <b lang="en">Contacts → Open a contact link</b>.</li>
+        <li>Vous devez utiliser le même serveur Arveil.</li>
+        <li>Le lien ne vérifie pas l’identité du contact. Comparez vos numéros de sécurité ou scannez son code en personne.</li></ol>
+    <a href="/fr/install/">Installer Arveil →</a>
+    <p class="foot-note">Votre navigateur ne transmet pas à ce site le code qui suit le signe #. Gardez ce lien confidentiel.</p>
+  </section>
+  <section lang="de" data-lang class="prose">
+    <h1>Arveil-Kontakt hinzufügen</h1>
+    <p class="lede">Du hast eine Kontaktkarte erhalten. Öffne sie in der App, um zu sehen, von wem sie stammt, und einen Chat zu beginnen.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/de/install/">In Arveil öffnen</a>
+      <button class="btn outline" type="button" data-copy data-copied="Link kopiert" data-failed="URL aus der Adressleiste kopieren" aria-live="polite">Link kopieren</button>
+    </div>
+    <p class="warn" data-when="nocode">Der Code nach dem Zeichen # fehlt oder ist ungültig. Bitte um den vollständigen Link.</p>
+    <ol><li>Öffne den Link in Arveil oder füge ihn unter <b lang="en">Contacts → Open a contact link</b> ein.</li>
+        <li>Ihr müsst denselben Arveil-Server nutzen.</li>
+        <li>Ein Link bestätigt die Identität des Kontakts nicht. Vergleicht die Sicherheitsnummern oder scanne den Code persönlich.</li></ol>
+    <a href="/de/install/">Arveil installieren →</a>
+    <p class="foot-note">Dein Browser sendet den Code nach dem Zeichen # nicht an diese Website. Halte den Link geheim.</p>
   </section>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Arveil is open source under the Apache 2.0 license.</p>
-    <ul>
-      <li><a href="https://github.com/Ulzuhan/arveil">Source code</a></li>
-      <li><a href="/privacy/">Privacy</a></li>
-      <li><a href="/">Arveil home</a></li>
-    </ul>
-  </div>
-</footer>
-<footer class="kc-footer">
-  <div class="kc-in">
-    <a href="https://kaicorplabs.com/"><img src="/assets/img/kaicorp-mark-v3.png" alt="" width="18" height="18"><span>Made by <b>KaiCorp Labs</b></span></a>
-  </div>
-</footer>
 </body>
 </html>

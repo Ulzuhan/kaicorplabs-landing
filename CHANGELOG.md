@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.5 — 2026-12-15
+
+- Redesign the Arveil download site and publish the installation and privacy
+  pages in English, Spanish, French and German. Add translated app links
+  for invitations, device linking and contact cards.
+- Show file sizes and SHA-256 checksums from the existing release metadata.
+  Keep the client downloads and signed update announcement unchanged.
+- Add keyboard access to command examples, localized social cards and
+  alternate links for all twelve public pages.
+
 ## 1.6.4 — 2026-12-15
 
 - Add localized screenshots, examples and social cards for SecretDrop,

@@ -3,88 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Link a device to Arveil</title>
-<meta name="description" content="A code to link a device to an Arveil identity.">
+<title>Link another device</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1413" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Arveil">
 <meta property="og:title" content="Arveil">
-<meta property="og:description" content="End-to-end encrypted messaging on a server of your own.">
-<meta property="og:image" content="https://arveil.kaicorplabs.com/assets/img/og-v1.png">
+<meta property="og:image" content="https://arveil.kaicorplabs.com/assets/img/og-en-v2.png">
+<meta name="theme-color" content="#f7fbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1119" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-v1.png">
-<link rel="preload" href="/assets/fonts/newsreader-vf.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrumentsans-vf.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/arveil.css?v=72280f90">
+<link rel="stylesheet" href="/assets/arveil.css?v=b31bc5c6">
 <script src="/assets/abrir.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/arveil-icon-v1.svg" alt="" width="32" height="32"> Arveil</a>
-  </div>
-</header>
-
+<body class="handoff">
 <main id="main">
-  <section class="page-head" lang="es" data-lang>
-    <div class="wrap prose">
-      <p class="eyebrow">Vincular un dispositivo</p>
-      <h1>Abre este enlace en el dispositivo nuevo.</h1>
-      <p class="lede">Tu otro dispositivo muestra este código para vincular uno nuevo a tu identidad. Caduca en unos minutos.</p>
-      <div class="actions" data-when="code">
-        <a class="btn btn-primary" data-open href="/es/instalar/">Abrir en Arveil</a>
-        <button class="btn btn-ghost" type="button" data-copy data-copied="Enlace copiado">Copiar enlace</button>
-      </div>
-      <p class="notice" data-when="nocode">Este enlace está incompleto: le falta el código que va detrás del «#». Muestra un código nuevo en tu otro dispositivo.</p>
-      <ol class="steps">
-        <li>En el dispositivo nuevo, pulsa <b>Abrir en Arveil</b>, o pega el enlace en <b>Vincular con mi otro dispositivo</b>.</li>
-        <li>Los dos dispositivos mostrarán el mismo número. Compruébalo y confirma en el dispositivo que ya tiene tu identidad.</li>
-        <li>Nada se autoriza hasta que confirmas allí. Si no esperabas este enlace, no lo abras.</li>
-      </ol>
-      <p><a href="/es/instalar/">Cómo instalar Arveil</a></p>
-      <p class="foot-note">El código de este enlace no sale de tu navegador: va detrás del «#», que nunca se envía a esta web.</p>
+  <div class="handoff-head">
+    <span class="brand"><img src="/assets/img/arveil-icon-v1.svg" width="32" height="32" alt="">Arveil</span>
+    <div class="choices"><button type="button" data-choice="en" lang="en" aria-label="English">EN</button><button type="button" data-choice="es" lang="es" aria-label="Español">ES</button><button type="button" data-choice="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-choice="de" lang="de" aria-label="Deutsch">DE</button></div>
+  </div>
+  <section lang="en" data-lang class="prose">
+    <h1>Link another device</h1>
+    <p class="lede">Only continue if you started this on your own device. Linking gives another device access to your identity.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/install/">Open in Arveil</a>
+      <button class="btn outline" type="button" data-copy data-copied="Link copied" data-failed="Copy from the address bar" aria-live="polite">Copy link</button>
     </div>
+    <p class="warn" data-when="nocode">The code after # is missing or invalid. Generate a new code on your other device.</p>
+    <ol><li>On the new device, open the link in Arveil or paste it under <b>Link with my other device</b>.</li>
+        <li>Check that both screens show the same number.</li>
+        <li>Only confirm on your original device if the numbers match. Nothing is authorised until then.</li></ol>
+    <a href="/install/">Install Arveil →</a>
+    <p class="foot-note">Your browser does not send the code after # to this website. Keep this link private.</p>
   </section>
-  <section class="page-head" lang="en" data-lang>
-    <div class="wrap prose">
-      <p class="eyebrow">Link a device</p>
-      <h1>Open this link on the new device.</h1>
-      <p class="lede">Your other device shows this code to link a new one to your identity. It expires in a few minutes.</p>
-      <div class="actions" data-when="code">
-        <a class="btn btn-primary" data-open href="/install/">Open in Arveil</a>
-        <button class="btn btn-ghost" type="button" data-copy data-copied="Link copied">Copy link</button>
-      </div>
-      <p class="notice" data-when="nocode">This link is incomplete: the code after the “#” is missing. Show a new code on your other device.</p>
-      <ol class="steps">
-        <li>On the new device, press <b>Open in Arveil</b>, or paste the link into <b>Link with my other device</b>.</li>
-        <li>Both devices will show the same number. Check it and confirm on the device that already holds your identity.</li>
-        <li>Nothing is authorized until you confirm there. If you did not expect this link, do not open it.</li>
-      </ol>
-      <p><a href="/install/">How to install Arveil</a></p>
-      <p class="foot-note">The code in this link never leaves your browser: it sits after the “#”, which is never sent to this website.</p>
+  <section lang="es" data-lang class="prose">
+    <h1>Vincula otro dispositivo</h1>
+    <p class="lede">Continúa solo si iniciaste el proceso en tu dispositivo. Al vincular otro equipo, le das acceso a tu identidad.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/es/instalar/">Abrir en Arveil</a>
+      <button class="btn outline" type="button" data-copy data-copied="Enlace copiado" data-failed="Copia la URL del navegador" aria-live="polite">Copiar enlace</button>
     </div>
+    <p class="warn" data-when="nocode">Falta el código tras el signo # o no es válido. Genera uno nuevo en el otro dispositivo.</p>
+    <ol><li>En el dispositivo nuevo, abre el enlace en Arveil o pégalo en <b>Vincular con mi otro dispositivo</b>.</li>
+        <li>Comprueba que las dos pantallas muestran el mismo número.</li>
+        <li>Confirma en el dispositivo original solo si coinciden los números. Hasta entonces no se autoriza nada.</li></ol>
+    <a href="/es/instalar/">Instalar Arveil →</a>
+    <p class="foot-note">Tu navegador no envía a esta web el código que va tras el signo #. Mantén este enlace en privado.</p>
+  </section>
+  <section lang="fr" data-lang class="prose">
+    <h1>Associer un appareil</h1>
+    <p class="lede">Continuez uniquement si vous avez lancé cette opération sur votre appareil. L’autre appareil aura accès à votre identité.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/fr/install/">Ouvrir dans Arveil</a>
+      <button class="btn outline" type="button" data-copy data-copied="Lien copié" data-failed="Copiez l’URL dans la barre d’adresse" aria-live="polite">Copier le lien</button>
+    </div>
+    <p class="warn" data-when="nocode">Le code après le signe # est absent ou invalide. Générez un nouveau code sur l’autre appareil.</p>
+    <ol><li>Sur le nouvel appareil, ouvrez le lien dans Arveil ou collez-le dans <b lang="en">Link with my other device</b>.</li>
+        <li>Vérifiez que les deux écrans affichent le même numéro.</li>
+        <li>Confirmez sur l’appareil d’origine uniquement si les numéros correspondent. Rien n’est autorisé avant cette confirmation.</li></ol>
+    <a href="/fr/install/">Installer Arveil →</a>
+    <p class="foot-note">Votre navigateur ne transmet pas à ce site le code qui suit le signe #. Gardez ce lien confidentiel.</p>
+  </section>
+  <section lang="de" data-lang class="prose">
+    <h1>Gerät verknüpfen</h1>
+    <p class="lede">Fahre nur fort, wenn du den Vorgang selbst gestartet hast. Das andere Gerät erhält Zugriff auf deine Identität.</p>
+    <div class="actions" data-when="code">
+      <a class="btn primary" data-open href="/de/install/">In Arveil öffnen</a>
+      <button class="btn outline" type="button" data-copy data-copied="Link kopiert" data-failed="URL aus der Adressleiste kopieren" aria-live="polite">Link kopieren</button>
+    </div>
+    <p class="warn" data-when="nocode">Der Code nach dem Zeichen # fehlt oder ist ungültig. Erstelle auf deinem anderen Gerät einen neuen Code.</p>
+    <ol><li>Öffne auf dem neuen Gerät den Link in Arveil oder füge ihn unter <b lang="en">Link with my other device</b> ein.</li>
+        <li>Prüfe, ob beide Bildschirme dieselbe Nummer anzeigen.</li>
+        <li>Bestätige nur bei übereinstimmenden Nummern auf dem ursprünglichen Gerät. Erst dann wird der Zugriff freigegeben.</li></ol>
+    <a href="/de/install/">Arveil installieren →</a>
+    <p class="foot-note">Dein Browser sendet den Code nach dem Zeichen # nicht an diese Website. Halte den Link geheim.</p>
   </section>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Arveil is open source under the Apache 2.0 license.</p>
-    <ul>
-      <li><a href="https://github.com/Ulzuhan/arveil">Source code</a></li>
-      <li><a href="/privacy/">Privacy</a></li>
-      <li><a href="/">Arveil home</a></li>
-    </ul>
-  </div>
-</footer>
-<footer class="kc-footer">
-  <div class="kc-in">
-    <a href="https://kaicorplabs.com/"><img src="/assets/img/kaicorp-mark-v3.png" alt="" width="18" height="18"><span>Made by <b>KaiCorp Labs</b></span></a>
-  </div>
-</footer>
 </body>
 </html>

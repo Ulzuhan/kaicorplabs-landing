@@ -1,3 +1,4 @@
+import {arveilSite} from "./arveil/site.mjs";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {createElement as el} from "react";
@@ -140,32 +141,22 @@ function arveil(ctx) {
   const native=read("native.css")+read("arveil.css");
   assets(root+"/assets/kc",native);
   const version=createHash("sha256").update(read("nav.css")+native).digest("hex").slice(0,8);
-  for(const code of locales) for(const page of [0,1,2]) {
-    const backup=code==="fr" || code==="de";
-    const es=code==="es";
-    const base=prefix(code);
+  arveilSite(ctx,path,version,({code,page,base,docs:docURL,ids})=>{
     const t=catalog.labels[code];
     const [how,download,install,docs]=sections[code];
     const links=[
-      [base+(es?"#como":"#how"),how],
-      [base+(es?"#descargar":"#download"),download],
+      [base+"#"+ids.download,download],
+      [base+"#"+ids.how,how],
       [path(code,1),install],
-      ["https://ulzuhan.github.io/arveil/"+(es?"es/":""),docs],
+      [docURL,docs],
       ["https://github.com/Ulzuhan/arveil","GitHub"],
     ];
-    const html=render(ctx,"arveil",code,{
-      languageNote:backup?t.fallback:undefined, brandHref:base, route:c=>path(c,page), suffix:"/?lang="+code,
-      logo:el("img",{src:"/assets/img/arveil-icon-v1.svg",className:"kn-badge",alt:"",width:31,height:31,loading:"lazy"}),
+    return render(ctx,"arveil",code,{
+      brandHref:base, route:c=>path(c,page), suffix:"/?lang="+code,
+      logo:el("img",{src:"/assets/img/arveil-icon-v1.svg",className:"kn-badge",alt:"",width:31,height:31}),
       sections:el("nav",{"aria-label":t.navigation},links.map(([href,title])=>el("a",{href,key:href,
         "aria-current":href===path(code,page)?"page":undefined}, title))),
       themeOptions:modes.map(mode=>el("label",{key:mode},el("input",{type:"radio",name:"kn-mode",value:mode,defaultChecked:mode==="system"}),t[mode])),
     });
-    // Link handoff pages (/join, /link, /contact) are deliberately excluded.
-    let pageText=read(root+path(backup?"en":code,page)+"index.html")
-      .replace(/<header class="(?:top|kn)"[\s\S]*?<\/header>/,html)
-      .replace(/<link rel="stylesheet" href="\/assets\/kc\/nav.css\?v=\w+">\n/g,"")
-      .replace('</head>','<link rel="stylesheet" href="/assets/kc/nav.css?v='+version+'">\n</head>');
-    if(backup) pageText=pageText.replace("<title>",'<meta name="robots" content="noindex">\n<title>');
-    emit(root+path(code,page)+"index.html",pageText);
-  }
+  });
 }

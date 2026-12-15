@@ -1,0 +1,57 @@
+<section id="summary">
+  <h2>Überblick</h2>
+  <ul>
+    <li>Auf den Servern von KaiCorp Labs gibt es kein Benutzerkonto für dich. Deine Identität besteht aus Schlüsseln, die deine Geräte erzeugen und speichern.</li>
+    <li>Nachrichten, Namen und Dateien werden Ende zu Ende verschlüsselt. Der Server hält sie verschlüsselt bereit, bis deine Geräte sie abrufen. Er kann sie nicht lesen.</li>
+    <li>Die App enthält weder Werbung noch Analysewerkzeuge oder Tracker. Sie fragt nicht nach deiner Telefonnummer, deiner E-Mail-Adresse oder den Kontakten deines Telefons.</li>
+    <li>Arveil ist quelloffen. Alle Angaben lassen sich im <a href="https://github.com/Ulzuhan/arveil">Quellcode</a> nachprüfen.</li>
+  </ul>
+</section>
+<section id="device">
+  <h2>Auf deinem Gerät</h2>
+  <p>Ein verschlüsseltes Profil auf deinem Gerät enthält deine Identität (private Schlüssel), deine Kontakte und die von dir vergebenen Namen, deine Chats und Dateien. Der Profilschlüssel liegt im sicheren Speicher von Android oder macOS. Selbst vergebene Kontaktnamen verlassen dein Gerät nie.</p>
+  <p>Das exportierte Identitätskit ist eine verschlüsselte Datei. Du bestimmst den Speicherort. Arveil zeigt dir den Schlüssel einmal an und speichert ihn nicht.</p>
+</section>
+<section id="server">
+  <h2>Auf dem Relay-Server</h2>
+  <p>Arveil stellt Nachrichten über den Relay-Server der einladenden Person zu. Betreibt KaiCorp Labs diesen Server, speichern wir die folgenden Daten. Andernfalls speichert sie der jeweilige Betreiber.</p>
+  <ul>
+    <li>Die öffentlichen Schlüssel deiner Identität und deiner Geräte sowie die von der App erzeugten Geräte- und Postfachkennungen. Keine dieser Angaben ist dein Name, deine Telefonnummer oder eine Systemkennung.</li>
+    <li>Ausstehende verschlüsselte Nachrichten und Dateien mit Größe und Zeitpunkt. Sie werden nach dem Abruf oder bei Ablauf gelöscht.</li>
+    <li>Die Einladung, mit der du dem Server beigetreten bist.</li>
+  </ul>
+  <p>Der Server sieht deine IP-Adresse während der Verbindung, um Missbrauch einzuschränken, und speichert sie nicht dauerhaft. Er erkennt, wann du dich verbindest und wie häufig du Nachrichten erhältst. Nachrichten, Namen, Dateien und Gruppentitel kann er nicht lesen.</p>
+  <p>Bei Servern von KaiCorp Labs laufen Verbindungen über Cloudflare. Wie andere beteiligte Netze sieht Cloudflare deine IP-Adresse und die Verbindungszeiten. Durch die Ende-zu-Ende-Verschlüsselung kann auch Cloudflare die Inhalte nicht lesen.</p>
+  <p>Seit Beta 7 kommen Aktivitätshinweise direkt vom Relay. Sie sind standardmäßig ausgeschaltet. Bei Aktivierung sehen Relay und Netzbetreiber über die dauerhafte Verbindung des Telefons deine IP-Adresse und Verbindungszeiten. Der lokale Hinweis enthält weder Absender noch Inhalt. Die früheren Betas 5 und 6 konnten zusätzlich einen eingerichteten ntfy-Server über neue Post in einem leeren Postfach informieren, ohne Absender, Größe oder Inhalt zu übermitteln.</p>
+</section>
+<section id="updates">
+  <h2>Updates</h2>
+  <p>Bei der Version von dieser Website oder von GitHub kannst du unter <span lang="en">Settings → Updates</span> die standardmäßig deaktivierte Update-Suche einschalten. Dann ruft die App höchstens einmal am Tag eine signierte Mitteilung von <code>arveil.kaicorplabs.com</code> ab. Sie überträgt dabei weder deine Version noch deine Identität oder Cookies. Der Webserver sieht nur IP-Adresse und Zeitpunkt der Anfrage. Dein Nachrichtenserver wird dafür nie kontaktiert.</p>
+  <p>Die Google-Play-Version führt diese Prüfung nicht durch. Google Play übernimmt die Updates.</p>
+</section>
+<section id="google-play">
+  <h2>Google Play</h2>
+  <p>Wenn du Arveil über Google Play installierst, wickelt Google Download und Updates nach seiner <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung</a> ab. Google kann zusammengefasste Installationsstatistiken und mit deiner Zustimmung auf dem Gerät auch Absturzberichte an den Entwickler weitergeben. Arveil enthält keine Bibliotheken von Google oder anderen Anbietern für Analysen, Werbung oder Kopierschutz.</p>
+</section>
+<section id="website">
+  <h2>Diese Website</h2>
+  <p>Diese Website nutzt weder Cookies noch Analysedienste und lädt keine Inhalte von Dritten. Der Webserver protokolliert IP-Adresse, Zeit und aufgerufene Seite. Diese technischen Protokolle werden automatisch rotiert und nicht ausgewertet.</p>
+</section>
+<section id="delete">
+  <h2>Daten löschen</h2>
+  <p>Bei KaiCorp Labs gibt es kein Konto zu schließen. Deine Identität liegt auf deinen Geräten.</p>
+  <ol>
+    <li><b>Auf dem Gerät.</b> Deinstalliere Arveil oder lösche die App-Daten (unter Android über Einstellungen → Apps → Arveil → Speicher → Daten löschen). Dadurch entfernst du Identität, Schlüssel, Kontakte, Chats und Dateien von diesem Gerät. Wiederhole den Vorgang auf allen verknüpften Geräten.</li>
+    <li><b>Auf dem Server.</b> Falls KaiCorp Labs deinen Server betreibt, schreibe an
+      <!--email_off--><a href="mailto:contact@kaicorplabs.com?subject=Arveil%20-%20Datenl%C3%B6schung">contact@kaicorplabs.com</a><!--/email_off-->
+      und nenne die verwendete Einladung oder den Server. Du kannst jede E-Mail-Adresse verwenden. Innerhalb von 30 Tagen löschen wir deine Mitgliedschaft, öffentlichen Schlüssel, Postfächer und noch ausstehende verschlüsselte Nachrichten und Dateien und bestätigen die Löschung. Durch die Rotation der Backups verschwinden die gelöschten Daten innerhalb weniger Wochen auch dort. Bei anderen Betreibern wende dich direkt an sie.</li>
+  </ol>
+  <p>Bereits zugestellte Nachrichten liegen auf den Geräten der Empfänger und lassen sich von deinem Gerät aus nicht löschen.</p>
+</section>
+<section id="contact">
+  <h2>Kontakt</h2>
+  <p>Bei Fragen zum Datenschutz schreibe an
+    <!--email_off--><a href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com</a><!--/email_off-->.
+    Eine Person liest deine Nachricht. Beachte bei Sicherheitsproblemen die <a href="https://github.com/Ulzuhan/arveil/blob/main/SECURITY.md">Sicherheitsrichtlinie</a>.</p>
+  <p class="later">Zuletzt aktualisiert am 15. Dezember 2026.</p>
+</section>

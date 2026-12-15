@@ -178,6 +178,11 @@ arveil.kaicorplabs.com	/assets/abrir.js	200	+arveil-file	header:Content-Type=app
 arveil.kaicorplabs.com	/assets/arveil.css	200	+arveil-asset	header:Content-Type=text/css	body=@arveil/assets/arveil.css
 arveil.kaicorplabs.com	/assets/fonts/newsreader-vf.woff2	200	+arveil-asset	header:Content-Type=font/woff2	body=@arveil/assets/fonts/newsreader-vf.woff2
 arveil.kaicorplabs.com	/assets/img/og-v1.png	200	+arveil-asset	header:Content-Type=image/png	body=@arveil/assets/img/og-v1.png
+arveil.kaicorplabs.com	/assets/img/og-de-v2.png	200	+arveil-asset	header:Content-Type=image/png	body=@arveil/assets/img/og-de-v2.png
+arveil.kaicorplabs.com	/assets/img/og-fr-v2.png	200	+arveil-asset	header:Content-Type=image/png	body=@arveil/assets/img/og-fr-v2.png
+arveil.kaicorplabs.com	/assets/img/og-es-v2.png	200	+arveil-asset	header:Content-Type=image/png	body=@arveil/assets/img/og-es-v2.png
+arveil.kaicorplabs.com	/assets/img/og-en-v2.png	200	+arveil-asset	header:Content-Type=image/png	body=@arveil/assets/img/og-en-v2.png
+arveil.kaicorplabs.com	/assets/img/current-v1.svg	200	+arveil-asset	header:Content-Type=image/svg+xml	body=@arveil/assets/img/current-v1.svg
 arveil.kaicorplabs.com	/assets/img/phone-chats-dark-v1.webp	200	+arveil-asset	header:Content-Type=image/webp	body=@arveil/assets/img/phone-chats-dark-v1.webp
 arveil.kaicorplabs.com	/favicon.svg	200	+arveil-asset	header:Content-Type=image/svg+xml	body=@arveil/favicon.svg
 

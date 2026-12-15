@@ -1,0 +1,130 @@
+<section id="resumen">
+  <h2>En resumen</h2>
+  <ul>
+    <li>No hay cuentas en servidores de KaiCorp Labs. Tu identidad son unas claves que se crean y se quedan en tus dispositivos.</li>
+    <li>Los mensajes, los nombres y los archivos viajan cifrados de extremo a extremo. El servidor los guarda cifrados hasta que tus dispositivos los recogen, y no puede leerlos.</li>
+    <li>La app no lleva publicidad, analítica ni rastreadores, y no pide tu número de teléfono, tu correo ni tus contactos del teléfono.</li>
+    <li>Arveil es de código abierto: todo lo que dice esta página se puede comprobar en el <a href="https://github.com/Ulzuhan/arveil">código fuente</a>.</li>
+  </ul>
+</section>
+<section id="dispositivo">
+  <h2>En tu dispositivo</h2>
+  <p>
+    Tu identidad (sus claves privadas), tus contactos y los nombres que les
+    pones, las conversaciones y los archivos se guardan en un perfil
+    cifrado en tu dispositivo. La clave de ese perfil vive en el almacén
+    seguro del sistema (el llavero de Android o de macOS). Los nombres que
+    pones a tus contactos no salen nunca de tu dispositivo.
+  </p>
+  <p>
+    El kit de identidad que exportas es un archivo cifrado que guardas tú
+    donde quieras; su clave se muestra una vez y Arveil no la guarda.
+  </p>
+</section>
+<section id="servidor">
+  <h2>En el servidor de quien te invitó</h2>
+  <p>
+    Para entregar mensajes, Arveil usa un servidor (un «relay») que gestiona
+    la persona que te invitó. Si ese servidor lo gestiona KaiCorp Labs, lo
+    que sigue es lo que guardamos; si lo gestiona otra persona, es lo que
+    guarda ella.
+  </p>
+  <p>El servidor guarda:</p>
+  <ul>
+    <li>Las claves públicas de tu identidad y de tus dispositivos, y los identificadores de dispositivo y de buzón que genera la app. Ninguno es tu nombre, tu teléfono ni un identificador del sistema.</li>
+    <li>Los mensajes y archivos cifrados que esperan a que los recojan, con su tamaño y su hora. Se borran al recogerlos o cuando caducan.</li>
+    <li>Qué invitación usaste para unirte.</li>
+  </ul>
+  <p>
+    El servidor ve tu dirección IP mientras dura cada conexión, para
+    aplicar límites contra abusos, y no la guarda. Sí ve cuándo te conectas
+    y con qué frecuencia recibes mensajes. Lo que no puede ver es el
+    contenido: ni los mensajes, ni los nombres, ni los archivos, ni el
+    título de los grupos.
+  </p>
+  <p>
+    En los servidores de KaiCorp Labs, la conexión entra a través de
+    Cloudflare, que ve tu dirección IP y cuándo te conectas, como cualquier
+    red por la que pase. Lo que viaja por ella va cifrado de extremo a
+    extremo, así que Cloudflare tampoco puede leerlo.
+  </p>
+  <p>
+    Desde la beta 7, los avisos de actividad llegan directamente del servidor. Están desactivados por defecto. Si los activas, la conexión persistente del móvil permite que el servidor y el operador de red vean tu IP y cuándo estás conectado. La notificación local no muestra remitente ni contenido. Las betas 5 y 6 también podían avisar al servidor ntfy configurado cuando llegaba un mensaje a un buzón vacío, sin enviar remitente, tamaño ni contenido.
+  </p>
+</section>
+<section id="actualizaciones">
+  <h2>Actualizaciones</h2>
+  <p>
+    La versión que descargas de esta web o de GitHub puede buscar
+    actualizaciones si tú lo activas en Ajustes → Actualizaciones. Viene
+    desactivado. Cuando está activado, descarga como mucho una vez al día
+    un anuncio firmado de <code>arveil.kaicorplabs.com</code> sin enviar tu
+    versión, tu identidad ni cookies; el servidor web solo ve la dirección
+    IP y la hora de esa petición. Nunca contacta con tu servidor de
+    mensajes para esto.
+  </p>
+  <p>La versión de Google Play no hace esta comprobación: la actualiza Google Play.</p>
+</section>
+<section id="google-play">
+  <h2>Google Play</h2>
+  <p>
+    Si instalas Arveil desde Google Play, Google gestiona la descarga y las
+    actualizaciones según su propia
+    <a href="https://policies.google.com/privacy?hl=es">política de privacidad</a>,
+    y puede compartir con el desarrollador estadísticas agregadas de
+    instalaciones y, si lo permites en tu dispositivo, informes de fallos.
+    Arveil no incluye ninguna librería de Google ni de terceros para
+    analítica, publicidad o protección contra copias.
+  </p>
+</section>
+<section id="web">
+  <h2>Esta web</h2>
+  <p>
+    Esta web no usa cookies ni analítica y no carga nada de terceros. El
+    servidor que la sirve guarda registros técnicos de las peticiones
+    (dirección IP, hora y página) que se rotan automáticamente y no se
+    analizan.
+  </p>
+</section>
+<section id="borrar">
+  <h2>Borrar tus datos</h2>
+  <p>
+    No hay una cuenta que cerrar en ningún servidor de KaiCorp Labs: tu
+    identidad está en tus dispositivos.
+  </p>
+  <ol>
+    <li>
+      <strong>En tu dispositivo.</strong> Desinstala Arveil o borra sus
+      datos (en Android: Ajustes → Aplicaciones → Arveil → Almacenamiento →
+      Borrar datos). Se borran tu identidad, tus claves, tus contactos, tus
+      conversaciones y tus archivos de ese dispositivo. Repite en cada
+      dispositivo vinculado.
+    </li>
+    <li>
+      <strong>En el servidor.</strong> Si tu servidor lo gestiona KaiCorp
+      Labs, escribe a
+      <!--email_off--><a href="mailto:contact@kaicorplabs.com?subject=Borrar%20mis%20datos%20de%20Arveil">contact@kaicorplabs.com</a><!--/email_off-->
+      desde cualquier dirección, indicando la invitación o el servidor que
+      usaste. Borraremos tu pertenencia, tus claves públicas, tus buzones y
+      los mensajes y archivos cifrados que esperen en un plazo de 30 días,
+      y te lo confirmaremos. Las copias de seguridad del servidor se
+      renuevan y los datos borrados desaparecen de ellas en unas semanas.
+      Si tu servidor lo gestiona otra persona, pídeselo a ella.
+    </li>
+  </ol>
+  <p>
+    Los mensajes que ya recibieron otras personas están en sus
+    dispositivos, como en cualquier mensajería, y no se pueden borrar desde
+    el tuyo.
+  </p>
+</section>
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>
+    Para cualquier pregunta sobre privacidad, escribe a
+    <!--email_off--><a href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com</a><!--/email_off-->.
+    Lo lee una persona. Para fallos de seguridad, sigue la
+    <a href="https://github.com/Ulzuhan/arveil/blob/main/SECURITY.md">política de seguridad</a>.
+  </p>
+  <p class="later">Última actualización: 15 de diciembre de 2026.</p>
+</section>

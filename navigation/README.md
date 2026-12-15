@@ -30,7 +30,7 @@ Ejecutar `npm run build` para actualizar las copias elegidas. Un destino omitido
 - Las cinco aplicaciones React reciben `src/suite` o `web/src/suite`. TripPanel sirve los recursos desde `web/kc` con su lista de rutas permitidas. El contenedor HTML identifica la aplicación mediante `data-kc-host`.
 - LinkUp recibe una plantilla de Go con las acciones separadas en `suite-actions` y los textos conmutables en el navegador. El cambio de idioma mantiene el documento y los datos del formulario.
 - StatusDrop integra cuatro fragmentos HTML y sus recursos en el binario. Sus opciones de idioma y apariencia usan enlaces nativos. La vista pública funciona sin scripts.
-- Arveil mantiene las páginas en español e inglés. Las variantes francesa y alemana se regeneran con el cuerpo en inglés y `noindex`. La selección visual de tema es propia de cada página. Los enlaces para abrir la aplicación conservan su plantilla específica.
+- Arveil genera la portada, la instalación, la privacidad y el sitemap en los cuatro idiomas desde `arveil/`. Los datos de descarga proceden del anuncio de versión local y se contrastan con las rutas de nginx. El tema es nativo y se selecciona por página. Solo los tres enlaces de aplicación cargan el script local de apertura. Mantienen sus rutas sin redirecciones y quedan fuera del sitemap.
 
 ## Cambios
 
