@@ -19,15 +19,19 @@
 <meta property="og:url" content="https://kaicorplabs.com/de/projects/">
 <meta property="og:title" content="Tools · KaiCorp Labs">
 <meta property="og:description" content="Entdecke Open-Source-Tools für Reisen, Dateien, Bilder, Kurzlinks, QR-Codes und Monitoring.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/og.jpg">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-tools-de-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tools · KaiCorp Labs">
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=b885c1a7">
-<link rel="stylesheet" href="/assets/nav.css?v=1e1025a4">
+<link rel="stylesheet" href="/assets/nav.css?v=1e1025a4"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
+<script defer src="/assets/showcase/showcase-v1.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -60,8 +64,57 @@
     <div class="kn-pop"><button type="button" data-kn-mode="system">System</button><button type="button" data-kn-mode="light">Hell</button><button type="button" data-kn-mode="dark">Dunkel</button></div></details><div data-session><a class="sign-in" href="https://account.kaicorplabs.com/entrar?lang=de" aria-label="Anmelden"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Anmelden</span></a></div></div></div></header>
 
 <main class="wrap tools" id="main">
-<div class="intro"><p class="eyebrow">Tools</p><h1>Wähle ein Tool.</h1></div>
+<section class="spotlight" aria-label="Im Fokus">
+    <noscript><strong class="feature-fallback">TripPanel</strong></noscript>
+    <div class="switch-products" role="group" aria-label="Im Fokus" hidden><button type="button" aria-pressed="true" aria-controls="feature-trippanel" class="trippanel">
+          <span class="badge trippanel" aria-hidden="true">tp</span>TripPanel</button><button type="button" aria-pressed="false" aria-controls="feature-docdrop" class="docdrop">
+          <span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span>DocDrop</button><button type="button" aria-pressed="false" aria-controls="feature-qr-forge" class="qr-forge">
+          <span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span>QR-Forge</button></div>
+    <div aria-live="polite"><article class="scene trippanel" id="feature-trippanel">
+        <div class="message">
+          <h2>Eine Reise, <span>ein gemeinsamer Plan.</span></h2>
+          <p>Behalte Buchungen, Tickets und Zeiten im Blick. Bei einer Flugänderung siehst du, wer früher losmuss.</p>
+          <div class="actions"><a class="btn launch" href="https://trippanel.kaicorplabs.com/demo?lang=de">Demo starten <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="/de/projects/trippanel/">Details ansehen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
+        </div>
+        <div class="device"><a class="capture capture-dark" href="/assets/showcase/trippanel-de-dark-v1.webp" aria-label="Screenshot vergrößern · trippanel.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>trippanel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/trippanel-de-dark-v1.webp" alt="Philippinenreise mit 25 Minuten zwischen der Ankunft der Fähre und dem Ende der Gepäckabgabe.">
+        </a><a class="capture capture-light" href="/assets/showcase/trippanel-de-light-v1.webp" aria-label="Screenshot vergrößern · trippanel.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>trippanel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/trippanel-de-light-v1.webp" alt="Philippinenreise mit 25 Minuten zwischen der Ankunft der Fähre und dem Ende der Gepäckabgabe.">
+        </a></div>
+      </article><article class="scene docdrop" id="feature-docdrop" hidden>
+        <div class="message">
+          <h2>Große Dateien, <span>kurzlebige Links.</span></h2>
+          <p>Sende Videos in voller Auflösung. Setze unterbrochene Uploads fort und bestimme, wann der Link abläuft.</p>
+          <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=de">DocDrop öffnen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="/de/projects/docdrop/">Details ansehen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
+        </div>
+        <div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-de-dark-v1.webp" aria-label="Screenshot vergrößern · docdrop.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/docdrop-de-dark-v1.webp" alt="Upload mit Linkgültigkeit und zuletzt geteilten Dateien.">
+        </a><a class="capture capture-light" href="/assets/showcase/docdrop-de-light-v1.webp" aria-label="Screenshot vergrößern · docdrop.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/docdrop-de-light-v1.webp" alt="Upload mit Linkgültigkeit und zuletzt geteilten Dateien.">
+        </a></div>
+      </article><article class="scene qr-forge" id="feature-qr-forge" hidden>
+        <div class="message">
+          <h2>Einmal drucken. <span>Ziel ändern.</span></h2>
+          <p>Verlinke eine neue Speisekarte, ein Programm oder eine Buchungsseite, ohne den QR-Code neu zu drucken.</p>
+          <div class="actions"><a class="btn launch" href="https://qr.kaicorplabs.com/?lang=de">QR-Forge öffnen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="/de/projects/qr-forge/">Details ansehen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
+        </div>
+        <div class="device"><a class="capture capture-dark" href="/assets/showcase/qr-forge-de-dark-v1.webp" aria-label="Screenshot vergrößern · qr.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>qr.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/qr-forge-de-dark-v1.webp" alt="Dynamischer QR-Code für ein Festival mit aktueller Zieladresse und täglichen Scans.">
+        </a><a class="capture capture-light" href="/assets/showcase/qr-forge-de-light-v1.webp" aria-label="Screenshot vergrößern · qr.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>qr.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/qr-forge-de-light-v1.webp" alt="Dynamischer QR-Code für ein Festival mit aktueller Zieladresse und täglichen Scans.">
+        </a></div>
+      </article></div>
+  </section>
+<div class="catalog-head">
+<h1>Tools</h1>
 <div class="filters" role="group" aria-label="Nach Aufgabe filtern" hidden><button type="button" data-filter="All" aria-pressed="true">Alle</button><button type="button" data-filter="Share" aria-pressed="false">Teilen</button><button type="button" data-filter="Create" aria-pressed="false">Erstellen</button><button type="button" data-filter="Travel" aria-pressed="false">Reisen</button><button type="button" data-filter="Monitor" aria-pressed="false">Überwachen</button></div>
+</div>
 <div class="catalogue">
   <article class="tile" data-category="Travel" data-service="trippanel.kaicorplabs.com">
     <a href="/de/projects/trippanel/"><div class="art trippanel"><img alt="" src="/assets/studio/trippanel-v1.svg"></div><span class="pill">Vorschau</span>
@@ -104,6 +157,13 @@
     </a>
   </article>
 </div>
+<dialog class="magnify" aria-labelledby="preview-title">
+    <div class="zoom-bar"><span id="preview-title"></span>
+      <a href="/de/projects/" target="_blank" rel="noopener">Originalgröße <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
+      <button type="button" autofocus aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="image-scroll" tabindex="0"><img alt=""></div>
+  </dialog>
 <div class="under">
   <a href="https://ulzuhan.github.io/arveil/"><strong>Arveil</strong> Privater Messenger zum Selbsthosten <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
   <a href="/de/workflows/">Abläufe <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
