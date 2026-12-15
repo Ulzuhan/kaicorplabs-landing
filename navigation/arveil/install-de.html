@@ -1,0 +1,60 @@
+<section id="before">
+  <h2>Bevor du beginnst</h2>
+  <p>Lass dir einen persönlichen Einladungslink schicken oder scanne den QR-Code in Arveil. Darin stehen die Serverdaten und der Kontakt der einladenden Person. Wenn du die Einladung mit einer kompatiblen Version annimmst, legst du eine eigene Identität an und öffnest einen Chat mit dieser Person.</p>
+  <p>Halte den Link geheim. Nur wer ihn zuerst annimmt, kann ihn verwenden. Er läuft normalerweise nach sieben Tagen ab. Der angezeigte Name allein belegt keine Identität. Überprüfe deinen Kontakt über einen zweiten Weg.</p>
+  <p>Falls Arveil eine neuere Version verlangt, aktualisiere die App zuerst. Für ältere Einladungen gibt es eine eigene Eingabe für Serverdaten und Einladungscode. Dabei wird der Kontakt nicht automatisch hinzugefügt.</p>
+  <p>Dein Gerät muss das Relay erreichen können. Frage bei einem privaten Netzwerk die einladende Person nach dem Zugang.</p>
+  <p class="warn" role="note">Arveil ist experimentell und wurde noch nicht unabhängig geprüft. Verlass dich bei sensiblen Gesprächen nicht allein auf diese Beta.</p>
+</section>
+<section id="android">
+  <h2>Android</h2>
+  <p>Du brauchst ein Smartphone mit 64-Bit-ARM-Prozessor und mindestens Android 7.0.</p>
+  <p>Wenn dein Google-Konto für den Google-Play-Test zugelassen ist, installiere die App über den Testlink und beziehe Updates über Play. Die Einladung zu Arveil gewährt keinen Testzugang. Ansonsten kannst du die APK direkt installieren.</p>
+  <ol>
+    <li>Lade die <a href="/de/#download">APK für Android</a> auf dein Smartphone herunter.</li>
+    <li>Öffne die Datei. Wenn Android nachfragt, erlaube dem Browser oder Dateimanager, unbekannte Apps zu installieren. Diese Berechtigung kannst du anschließend wieder entziehen.</li>
+    <li>Android kann darauf hinweisen, dass die App nicht von Google Play stammt. Prüfe die Quelle und tippe auf <b>Installieren</b>.</li>
+    <li>Starte Arveil und wähle <b lang="en">Open profile</b>. Öffne den ursprünglichen Link erneut und wähle <b>In Arveil öffnen</b>. Du kannst den Link auch im Einladungsfenster einfügen oder dort den QR-Code scannen.</li>
+    <li>Prüfe Kontakt und Server, bevor du zustimmst. Das Öffnen des Links allein führt noch nicht zum Beitritt. Deine Identität ist unabhängig. Frühere Nachrichten werden nicht kopiert.</li>
+    <li>Sichere dein <a href="#kit">Identitätskit</a>, sobald die App es anbietet.</li>
+  </ol>
+</section>
+<section id="macos">
+  <h2>macOS</h2>
+  <p>Du brauchst mindestens macOS 12 und einen Apple-Chip ab M1. Intel-Macs werden nicht unterstützt.</p>
+  <ol>
+    <li>Lade die <a href="/de/#download">ZIP-Datei für Mac</a> herunter und öffne sie.</li>
+    <li>Ziehe <b>Arveil</b> in den Ordner <b>Programme</b>.</li>
+    <li>Apple hat diese Version nicht notarisiert. Wenn macOS den Start blockiert, prüfe die Herkunft der Datei. Beachte <a href="https://support.apple.com/de-de/guide/mac-help/mh40616/mac">Apples Hinweise</a> zur Option <b>Dennoch öffnen</b> unter Systemeinstellungen → Datenschutz &amp; Sicherheit.</li>
+    <li>Wähle <b lang="en">Open profile</b>. Arveil benötigt Zugriff auf den Schlüsselbund, um deinen Profilschlüssel dort zu speichern.</li>
+    <li>Öffne den Link erneut mit <b>In Arveil öffnen</b> oder füge ihn im Einladungsfenster ein. Prüfe und bestätige die Einladung, um dem Server beizutreten und den Chat zu öffnen.</li>
+    <li>Sichere dein Identitätskit, sobald die App es anbietet.</li>
+  </ol>
+  <p>Nutzt du Arveil bereits auf deinem Smartphone? Wähle statt einer Einladung <b lang="en">Link with my other device</b> und folge den Anweisungen auf beiden Geräten.</p>
+  <p>Mit <a href="https://brew.sh">Homebrew</a> kannst du dieselbe App installieren und aktualisieren.</p>
+  <pre tabindex="0"><code>brew tap kaicorplabs/tap
+brew trust kaicorplabs/tap
+brew install --cask arveil</code></pre>
+</section>
+<section id="kit">
+  <h2>Identität sichern</h2>
+  <p>Deine Identität liegt auf deinen Geräten. Wenn du dein einziges Gerät verlierst, kann der Server sie nicht wiederherstellen.</p>
+  <p>Sichere das <b>Identitätskit</b>, wenn Arveil es anbietet. Es besteht aus einer verschlüsselten Datei und einem Schlüssel. Bewahre beides getrennt auf, etwa den Schlüssel auf Papier oder in einem Passwortmanager. Ein zweites verknüpftes Gerät schützt dich ebenfalls.</p>
+</section>
+<section id="update">
+  <h2>Updates</h2>
+  <p class="warn" role="note">Deinstalliere Arveil für ein Update niemals und lösche keine App-Daten. Sonst gehen Profil und Schlüssel auf diesem Gerät verloren.</p>
+  <p><b>Android.</b> Seit Beta 1 kannst du bei direkter Installation unter <span lang="en">Settings → Updates</span> nach Updates suchen und sie prüfen lassen. Auf Wunsch sucht die App einmal täglich beim Start. Android bittet um Bestätigung. Alternativ öffnest du die neue APK und wählst <b>Aktualisieren</b>. Deine Daten bleiben dabei erhalten.</p>
+  <p><b>Mac.</b> Beende Arveil, ersetze die App im Ordner Programme und starte sie wieder. Mit Homebrew verwendest du <code>brew upgrade --cask arveil</code>.</p>
+  <p>Wechsle nach dem ersten Start einer neueren Version nicht zurück zu einer älteren.</p>
+</section>
+<section id="help">
+  <h2>Hilfe bei Problemen</h2>
+  <p>Wende dich an die Person, die dich eingeladen hat. Unter <span lang="en">Settings → Diagnostics → Save report</span> erstellst du einen Bericht ohne Geheimnisse oder persönliche Kennungen, den du weitergeben kannst.</p>
+  <details>
+    <summary>Download prüfen</summary>
+    <p>Vergleiche vor der Installation die SHA-256-Prüfsummen der GitHub-Veröffentlichung.</p>
+    <pre tabindex="0"><code>shasum -a 256 --check SHA256SUMS-clients.txt</code></pre>
+    <p>Die <a href="https://ulzuhan.github.io/arveil/INSTALLATION/">englische Anleitung</a> erklärt auch, wie du die App selbst kompilierst.</p>
+  </details>
+</section>

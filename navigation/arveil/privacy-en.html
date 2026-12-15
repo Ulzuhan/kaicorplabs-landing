@@ -1,0 +1,123 @@
+<section id="summary">
+  <h2>In short</h2>
+  <ul>
+    <li>There are no accounts on KaiCorp Labs servers. Your identity is a set of keys created on, and kept on, your devices.</li>
+    <li>Messages, names and files travel end-to-end encrypted. The server keeps them encrypted until your devices collect them, and cannot read them.</li>
+    <li>The app has no advertising, analytics or trackers, and does not ask for your phone number, your email or your phone's contacts.</li>
+    <li>Arveil is open source: everything this page says can be checked in the <a href="https://github.com/Ulzuhan/arveil">source code</a>.</li>
+  </ul>
+</section>
+<section id="device">
+  <h2>On your device</h2>
+  <p>
+    Your identity (its private keys), your contacts and the names you give
+    them, your conversations and your files are kept in an encrypted
+    profile on your device. That profile's key lives in the system's
+    secure storage (the Android or macOS keychain). The names you give your
+    contacts never leave your device.
+  </p>
+  <p>
+    The identity kit you export is an encrypted file that you store
+    wherever you like; its key is shown once and Arveil does not keep it.
+  </p>
+</section>
+<section id="server">
+  <h2>On the server of whoever invited you</h2>
+  <p>
+    To deliver messages, Arveil uses a server (a "relay") run by the person
+    who invited you. If KaiCorp Labs runs that server, what follows is what
+    we keep; if someone else runs it, it is what they keep.
+  </p>
+  <p>The server keeps:</p>
+  <ul>
+    <li>The public keys of your identity and devices, and the device and mailbox identifiers the app generates. None of them is your name, your phone number or a system identifier.</li>
+    <li>The encrypted messages and files waiting to be collected, with their size and time. They are deleted once collected or when they expire.</li>
+    <li>Which invitation you used to join.</li>
+  </ul>
+  <p>
+    The server sees your IP address for the duration of each connection, to
+    apply limits against abuse, and does not keep it. It does see when you
+    connect and how often you receive messages. What it cannot see is the
+    content: not the messages, the names, the files or group titles.
+  </p>
+  <p>
+    On KaiCorp Labs servers, connections come in through Cloudflare, which
+    sees your IP address and when you connect, like any network they cross.
+    What travels through it is end-to-end encrypted, so Cloudflare cannot
+    read it either.
+  </p>
+  <p>
+    From beta 7, activity notices come directly from the relay. They are off by default. If you enable them, the phone’s persistent connection reveals your IP and connection times to the relay and network operator. The local notification shows neither sender nor content. Earlier betas 5 and 6 could also alert a configured ntfy server when an empty mailbox received mail, without sending the sender, size or content.
+  </p>
+</section>
+<section id="updates">
+  <h2>Updates</h2>
+  <p>
+    The version you download from this website or from GitHub can check for
+    updates if you turn it on in Settings → Updates. It is off by default.
+    When it is on, it downloads a signed announcement from
+    <code>arveil.kaicorplabs.com</code> at most once a day, without sending
+    your version, your identity or cookies; the web server only sees the IP
+    address and time of that request. It never contacts your messaging
+    server for this.
+  </p>
+  <p>The Google Play version does not make this check: Google Play updates it.</p>
+</section>
+<section id="google-play">
+  <h2>Google Play</h2>
+  <p>
+    If you install Arveil from Google Play, Google handles the download and
+    updates under its own
+    <a href="https://policies.google.com/privacy">privacy policy</a>, and
+    may share aggregated install statistics with the developer and, if you
+    allow it on your device, crash reports. Arveil includes no Google or
+    third-party library for analytics, advertising or copy protection.
+  </p>
+</section>
+<section id="website">
+  <h2>This website</h2>
+  <p>
+    This website uses no cookies or analytics and loads nothing from third
+    parties. The server that hosts it keeps technical request logs (IP
+    address, time and page) that rotate automatically and are not analysed.
+  </p>
+</section>
+<section id="delete">
+  <h2>Deleting your data</h2>
+  <p>
+    There is no account to close on any KaiCorp Labs server: your identity
+    is on your devices.
+  </p>
+  <ol>
+    <li>
+      <strong>On your device.</strong> Uninstall Arveil or clear its data
+      (on Android: Settings → Apps → Arveil → Storage → Clear data). This
+      deletes your identity, keys, contacts, conversations and files from
+      that device. Repeat on each linked device.
+    </li>
+    <li>
+      <strong>On the server.</strong> If KaiCorp Labs runs your server,
+      write to
+      <!--email_off--><a href="mailto:contact@kaicorplabs.com?subject=Delete%20my%20Arveil%20data">contact@kaicorplabs.com</a><!--/email_off-->
+      from any address, saying which invitation or server you used. We will
+      delete your membership, public keys, mailboxes and any encrypted
+      messages and files still waiting within 30 days, and confirm it. The
+      server's backups rotate, and deleted data leaves them within a few
+      weeks. If someone else runs your server, ask them.
+    </li>
+  </ol>
+  <p>
+    Messages other people have already received are on their devices, as
+    with any messaging app, and cannot be deleted from yours.
+  </p>
+</section>
+<section id="contact">
+  <h2>Contact</h2>
+  <p>
+    For any privacy question, write to
+    <!--email_off--><a href="mailto:contact@kaicorplabs.com">contact@kaicorplabs.com</a><!--/email_off-->.
+    A person reads it. For security issues, follow the
+    <a href="https://github.com/Ulzuhan/arveil/blob/main/SECURITY.md">security policy</a>.
+  </p>
+  <p class="later">Last updated: 15 December 2026.</p>
+</section>

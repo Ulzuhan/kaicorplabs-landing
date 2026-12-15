@@ -6,7 +6,7 @@ as one container image: static files served by nginx.
 | Path | What it is |
 |---|---|
 | `landing/` | kaicorplabs.com: the pages, `llms.txt`, `robots.txt`, `sitemap.xml`, screenshots and fonts |
-| `arveil/` | arveil.kaicorplabs.com: the Arveil project page, in English and Spanish |
+| `arveil/` | arveil.kaicorplabs.com: the Arveil download site, in English, Spanish, French and German |
 | `nginx/` | The virtual hosts: the front page, Arveil and its `/download` links, the `www.` and `qrforge.` redirects, and the hosts that only answer an explained 404 |
 | `tests/rules.tsv` | What the image must answer, one request per row |
 | `scripts/` | The checks CI runs, and the resolver of the previous release |
@@ -31,7 +31,7 @@ and `scripts/render_landing.py` for shared markup. Keep the same keys across all
 languages. Run the generator and include the resulting static HTML in the same
 commit. The service index, project pages and language links work without JS.
 The server error document in `landing/50x.html` is maintained separately.
-The Arveil host has its own pages and styles.
+The Arveil host has its own pages and styles. Edit copy and templates under `navigation/arveil/`, then run `npm run build` in `navigation/`.
 
 ## Product showcases
 

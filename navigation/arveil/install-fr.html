@@ -1,0 +1,60 @@
+<section id="before">
+  <h2>Avant de commencer</h2>
+  <p>Demandez un lien d’invitation personnel ou scannez son QR code dans Arveil. Il contient les coordonnées du serveur et la fiche de la personne qui vous invite. En acceptant dans une version compatible, vous créez votre identité et ouvrez une conversation avec cette personne.</p>
+  <p>Le lien est privé. Seule la première personne qui l’accepte peut l’utiliser. Il expire généralement après sept jours. Un nom ne prouve pas une identité. Vérifiez celle de votre contact par un autre moyen.</p>
+  <p>Si l’application demande une version plus récente, mettez-la à jour. Pour une ancienne invitation, utilisez l’option de saisie du serveur et du code. Elle n’ajoute pas automatiquement le contact.</p>
+  <p>Votre appareil doit pouvoir joindre le relais. Pour un réseau privé, demandez à la personne qui vous invite comment y accéder.</p>
+  <p class="warn" role="note">Arveil est expérimental et n’a pas encore fait l’objet d’un audit indépendant. Pour les conversations sensibles, ne comptez pas uniquement sur cette bêta.</p>
+</section>
+<section id="android">
+  <h2>Android</h2>
+  <p>Il vous faut Android 7.0 ou une version ultérieure sur un téléphone ARM 64 bits.</p>
+  <p>Si votre compte Google participe au test Google Play, utilisez le lien de test puis faites les mises à jour via Play. Une invitation à Arveil ne donne pas accès au test. Sinon, installez l’APK directement.</p>
+  <ol>
+    <li>Sur votre téléphone, téléchargez le <a href="/fr/#download">fichier APK pour Android</a>.</li>
+    <li>Ouvrez le fichier. Si Android le demande, autorisez le navigateur ou le gestionnaire de fichiers à installer des applications inconnues. Vous pourrez retirer cette autorisation après l’installation.</li>
+    <li>Android peut signaler que l’application ne vient pas de Google Play. Vérifiez la source puis choisissez <b>Installer</b>.</li>
+    <li>Ouvrez Arveil et choisissez <b lang="en">Open profile</b>. Rouvrez le lien d’origine puis sélectionnez <b>Ouvrir dans Arveil</b>. Vous pouvez aussi coller le lien ou scanner le QR code sur l’écran d’invitation.</li>
+    <li>Vérifiez le contact et le serveur avant d’accepter. Ouvrir le lien ne suffit pas pour rejoindre le serveur. Votre identité est indépendante et aucun ancien message n’est copié.</li>
+    <li>Enregistrez votre <a href="#kit">kit d’identité</a> dès que l’application le propose.</li>
+  </ol>
+</section>
+<section id="macos">
+  <h2>macOS</h2>
+  <p>Il vous faut macOS 12 ou une version ultérieure et une puce Apple M1 ou plus récente. Les Mac Intel ne sont pas compatibles.</p>
+  <ol>
+    <li>Téléchargez et ouvrez le <a href="/fr/#download">fichier ZIP pour Mac</a>.</li>
+    <li>Glissez <b>Arveil</b> dans le dossier <b>Applications</b>.</li>
+    <li>Apple n’a pas notarié cette version. Si macOS bloque l’ouverture, vérifiez la provenance du fichier. Consultez les <a href="https://support.apple.com/fr-fr/guide/mac-help/mh40616/mac">instructions d’Apple</a> concernant l’option <b>Ouvrir quand même</b> dans Réglages Système → Confidentialité et sécurité.</li>
+    <li>Sélectionnez <b lang="en">Open profile</b>. Si macOS demande l’accès au trousseau, la clé de votre profil y est conservée.</li>
+    <li>Rouvrez le lien et choisissez <b>Ouvrir dans Arveil</b> ou collez-le dans l’écran d’invitation. Vérifiez les informations puis acceptez pour rejoindre le serveur et ouvrir la conversation.</li>
+    <li>Sauvegardez le kit d’identité dès que l’application le propose.</li>
+  </ol>
+  <p>Vous utilisez déjà Arveil sur votre téléphone ? Sélectionnez <b lang="en">Link with my other device</b> au lieu d’utiliser une invitation et suivez les indications des deux écrans.</p>
+  <p>Vous pouvez aussi installer et mettre à jour l’application avec <a href="https://brew.sh">Homebrew</a>.</p>
+  <pre tabindex="0"><code>brew tap kaicorplabs/tap
+brew trust kaicorplabs/tap
+brew install --cask arveil</code></pre>
+</section>
+<section id="kit">
+  <h2>Protéger son identité</h2>
+  <p>Votre identité reste sur vos appareils. Si vous perdez votre seul appareil, le serveur ne peut pas la restaurer.</p>
+  <p>Sauvegardez le <b>kit d’identité</b> quand Arveil vous le propose. Il comprend un fichier chiffré et une clé. Conservez-les séparément, par exemple en gardant la clé sur papier ou dans un gestionnaire de mots de passe. Associer un second appareil vous protège aussi.</p>
+</section>
+<section id="update">
+  <h2>Mises à jour</h2>
+  <p class="warn" role="note">Ne désinstallez jamais Arveil pour le mettre à jour et n’effacez pas ses données. Vous supprimeriez le profil et les clés de cet appareil.</p>
+  <p><b>Android.</b> Depuis la bêta 1, la version directe propose une recherche et une vérification des mises à jour dans <span lang="en">Settings → Updates</span>. Vous pouvez aussi activer la recherche quotidienne à l’ouverture. Android demande confirmation. Vous pouvez également ouvrir le nouvel APK et toucher <b>Mettre à jour</b> pour conserver vos données.</p>
+  <p><b>Mac.</b> Quittez Arveil, remplacez l’application dans Applications puis rouvrez-la. Avec Homebrew, exécutez <code>brew upgrade --cask arveil</code>.</p>
+  <p>Ne revenez pas à une ancienne version après avoir ouvert la nouvelle.</p>
+</section>
+<section id="help">
+  <h2>En cas de problème</h2>
+  <p>Contactez la personne qui vous a invité. Dans Arveil, <span lang="en">Settings → Diagnostics → Save report</span> crée un rapport sans secrets ni données d’identification que vous pouvez lui transmettre.</p>
+  <details>
+    <summary>Vérifier le téléchargement</summary>
+    <p>Comparez les empreintes SHA-256 de la version publiée sur GitHub avant l’installation.</p>
+    <pre tabindex="0"><code>shasum -a 256 --check SHA256SUMS-clients.txt</code></pre>
+    <p>Le <a href="https://ulzuhan.github.io/arveil/INSTALLATION/">guide technique en anglais</a> explique aussi comment compiler l’application.</p>
+  </details>
+</section>

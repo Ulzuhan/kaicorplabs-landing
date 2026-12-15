@@ -2,44 +2,98 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://arveil.kaicorplabs.com/</loc>
-    <lastmod>2026-09-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/"/>
-  </url>
-  <url>
-    <loc>https://arveil.kaicorplabs.com/es/</loc>
-    <lastmod>2026-09-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/"/>
   </url>
   <url>
     <loc>https://arveil.kaicorplabs.com/install/</loc>
-    <lastmod>2026-10-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/install/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/instalar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/install/"/>
-  </url>
-  <url>
-    <loc>https://arveil.kaicorplabs.com/es/instalar/</loc>
-    <lastmod>2026-10-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/install/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/instalar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/install/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/install/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/install/"/>
   </url>
   <url>
     <loc>https://arveil.kaicorplabs.com/privacy/</loc>
-    <lastmod>2026-09-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/privacy/"/>
   </url>
   <url>
+    <loc>https://arveil.kaicorplabs.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/"/>
+  </url>
+  <url>
+    <loc>https://arveil.kaicorplabs.com/es/instalar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/install/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/instalar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/install/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/install/"/>
+  </url>
+  <url>
     <loc>https://arveil.kaicorplabs.com/es/privacidad/</loc>
-    <lastmod>2026-09-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://arveil.kaicorplabs.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/"/>
+  </url>
+  <url>
+    <loc>https://arveil.kaicorplabs.com/fr/install/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/install/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/instalar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/install/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/install/"/>
+  </url>
+  <url>
+    <loc>https://arveil.kaicorplabs.com/fr/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://arveil.kaicorplabs.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/"/>
+  </url>
+  <url>
+    <loc>https://arveil.kaicorplabs.com/de/install/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/install/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/instalar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/install/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/install/"/>
+  </url>
+  <url>
+    <loc>https://arveil.kaicorplabs.com/de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arveil.kaicorplabs.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arveil.kaicorplabs.com/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arveil.kaicorplabs.com/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arveil.kaicorplabs.com/de/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arveil.kaicorplabs.com/privacy/"/>
   </url>
 </urlset>
