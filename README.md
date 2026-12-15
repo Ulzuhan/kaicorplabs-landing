@@ -36,9 +36,9 @@ The Arveil host has its own pages and styles. Edit copy and templates under `nav
 ## Product showcases
 
 All eight product pages use the same screenshot viewer and layout under
-`landing/assets/showcase/`. The `FEATURED` tuple in `scripts/render_landing.py`
-only controls the three highlighted products in the directory. For a new
-product, add its `STORY_ICONS` entry, artwork and localized copy.
+`landing/assets/showcase/`. The directory selector uses all eight tools
+from the catalog. For a new product, add its `STORY_ICONS` entry, artwork,
+localized copy, position in `ORDER` and at least one use case in `CASES`.
 Keep the regular links and the full directory usable without JavaScript.
 Choose a featured product directly with `/projects/?product=docdrop` or
 `/projects/?product=qr-forge`. The default is TripPanel.
@@ -56,6 +56,27 @@ Provide a 1440 × 966 WebP in both themes for each locale and a localized
 1200 × 630 JPEG for each social preview. Match the asset names in the
 renderer and tests. Bump the file version when replacing an asset that has
 already shipped, since nginx caches these files for a year.
+
+## Portfolio and deployment plans
+
+Edit `scripts/commercial.py` for the home page, product explorer, use cases
+and team planner. Translations live with the other site copy in `content/`.
+Version the artwork, CSS and scripts under `landing/assets/portfolio/`
+when updating a published asset. The social cards are 1200 × 630 JPEGs.
+
+The five examples can be linked directly under `/workflows/<case>/`. Keep
+the individual tool pages and their installation guides reachable without
+JavaScript. Each case describes actions performed by the visitor.
+
+The team planner uses a URL fragment for the selected identifiers, hosting
+choice and team size. Example: `/es/for-teams/#case=events&tools=linkup,qr-forge`.
+It only accepts choices present on the page. A locale change preserves the
+selection. The copy button writes a plain-text summary on request. The
+optional link to Hesperia Labs opens its existing Spanish or English contact
+page in another tab without a referrer, fragment or query string. No form,
+shared account, custom integration or delivery service is involved.
+
+Run `python3 -m unittest discover -s scripts/tests` after rebuilding.
 
 ## The image
 

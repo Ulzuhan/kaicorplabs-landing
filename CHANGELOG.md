@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.6 — 2026-12-15
+
+- Present KaiCorp Labs as a personal open-source portfolio, with a directory
+  that previews all eight tools and five illustrated use cases in four languages.
+- Prepare a team setup plan in the browser, link to each installation guide
+  and offer a separate link to the existing Hesperia Labs contact page.
+- Add localized social cards, canonical links and sitemap entries for the new routes.
+
 ## 1.6.5 — 2026-12-15
 
 - Redesign the Arveil download site and publish the installation and privacy
