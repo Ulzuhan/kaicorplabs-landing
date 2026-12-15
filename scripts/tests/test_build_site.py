@@ -200,7 +200,8 @@ class LanguageTests(unittest.TestCase):
 
 
     def test_showcase_images_and_entry_points_are_localized(self):
-        products = ("trippanel", "docdrop", "qr-forge")
+        featured = ("trippanel", "docdrop", "qr-forge")
+        products = (*featured, "secretdrop", "linkup", "pixelforge", "tabup", "statusdrop")
         for lang in ("en", "es", "fr", "de"):
             prefix = "" if lang == "en" else lang + "/"
             base = ROOT / "landing" / prefix / "projects"
@@ -217,12 +218,17 @@ class LanguageTests(unittest.TestCase):
                     self.assertNotIn('localhost', html)
                     if key == "tools":
                         continue
-                    self.assertIn(f'aria-controls="feature-{key}"', page)
-                    self.assertIn(f'id="feature-{key}"', page)
+                    self.assertIn(f'href="/{prefix}projects/{key}/"', page)
+                    self.assertEqual(f'aria-controls="feature-{key}"' in page, key in featured)
+                    self.assertEqual(f'id="feature-{key}"' in page, key in featured)
+                    self.assertIn(f'class="product-story {key}"', html)
+                    self.assertEqual(html.count('class="capture capture-'), 2)
+                    if key != "trippanel":
+                        self.assertIn('href="#install"', html)
                     for theme in ("light", "dark"):
                         src = f"assets/showcase/{key}-{lang}-{theme}-v1.webp"
                         self.assertTrue((ROOT / "landing" / src).is_file())
-                        for view in (page, html):
+                        for view in ((page, html) if key in featured else (html,)):
                             self.assertIn(f'src="/{src}"', view)
                             self.assertIn(f'href="/{src}"', view)
                     self.assertIn(f'href="/{prefix}privacy/#{key}"', html)
@@ -230,6 +236,19 @@ class LanguageTests(unittest.TestCase):
                     self.assertIn(f'href="https://github.com/Ulzuhan/{key}#readme"', html)
                     if key == "trippanel":
                         self.assertIn(f'/demo?lang={lang}"', html)
+
+    def test_public_status_story(self):
+        for lang in ("en", "es", "fr", "de"):
+            prefix = "" if lang == "en" else lang + "/"
+            text = json.loads((ROOT / f"content/{lang}.json").read_text())
+            html = (ROOT / "landing" / prefix / "projects/statusdrop/index.html").read_text()
+            main = html.split('<main ', 1)[1].split('</main>', 1)[0]
+            self.assertIn(text["public.info"], main)
+            label = text["show.zoom"] + " · " + text["show.statusdrop.sample"]
+            self.assertEqual(main.count(f'aria-label="{label}"'), 2)
+            self.assertNotIn(text["account.info"], main)
+            self.assertNotIn("docker pull", main)
+            self.assertIn('href="https://status.kaicorplabs.com', main)
 
 
 class CheckAssetsCoverageTests(unittest.TestCase):

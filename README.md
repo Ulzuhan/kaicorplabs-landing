@@ -35,16 +35,22 @@ The Arveil host has its own pages and styles.
 
 ## Product showcases
 
-The tools index and the three entries listed in `SHOWCASE` in
-`scripts/render_landing.py` use the assets under `landing/assets/showcase/`.
+All eight product pages use the same screenshot viewer and layout under
+`landing/assets/showcase/`. The `FEATURED` tuple in `scripts/render_landing.py`
+only controls the three highlighted products in the directory. For a new
+product, add its `STORY_ICONS` entry, artwork and localized copy.
 Keep the regular links and the full directory usable without JavaScript.
 Choose a featured product directly with `/projects/?product=docdrop` or
 `/projects/?product=qr-forge`. The default is TripPanel.
 
-The screenshots come from the 5.2 interfaces with disposable data. TripPanel
+Screenshots use local demos with disposable data. TripPanel
 uses the Philippines demo, including its existing Coron background. DocDrop
 uses sample uploads. QR-Forge uses a fictional festival at a reserved example
-domain. Keep these separate from customer accounts and production files.
+domain. SecretDrop shows a sample Wi-Fi password. LinkUp uses the reserved
+go.example domain. TabUp shows expenses in Lisbon. Pixelforge compares the
+sample headphones with their existing cutout. StatusDrop shows a simulated
+incident on FORMA API. Always label the example and preserve public access.
+Keep these examples separate from customer accounts and production files.
 
 Provide a 1440 × 966 WebP in both themes for each locale and a localized
 1200 × 630 JPEG for each social preview. Match the asset names in the
