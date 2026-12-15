@@ -1,8 +1,8 @@
 # KaiCorp Labs
 
-> Open-source tools. Run them your way.
+> Open source. In your hands.
 
-KaiCorp Labs builds open-source software for file sharing, links, images, group travel and service monitoring.
+KaiCorp Labs is an independent portfolio of open-source software for file sharing, links, images, group travel and service monitoring.
 Use our hosted tools with KaiCorp Account or deploy your own copy. We review the first request personally.
 The public site is available in [English](https://kaicorplabs.com/), [Spanish](https://kaicorplabs.com/es/),
 [French](https://kaicorplabs.com/fr/) and [German](https://kaicorplabs.com/de/).
@@ -33,4 +33,12 @@ The public site is available in [English](https://kaicorplabs.com/), [Spanish](h
 - [Workflows](https://kaicorplabs.com/workflows/) explains how to use the tools together. The user chooses what to copy or upload between apps.
 - [Privacy](https://kaicorplabs.com/privacy/) covers each service, account deletion, backup retention, email delivery, the CDN and optional third-party features. QR-Forge and LinkUp record limited usage metrics. Review the tool-specific policy before sharing data.
 - [Account](https://kaicorplabs.com/account/) gives access to the hosted tools. Once approved, request each additional tool separately for immediate access. Receiving a valid file or secret link does not require an account.
-- [For teams](https://kaicorplabs.com/for-teams/) describes deployment on your infrastructure by [Hesperia Labs](https://hesperialabs.com/). Maintenance, monitoring and response times are agreed separately. The hosted services have no uptime guarantee.
+- [For teams](https://kaicorplabs.com/for-teams/) builds a deployment plan in the browser and links to each installation guide. Visitors can choose to contact [Hesperia Labs](https://hesperialabs.com/company/contact/) separately. No plan is submitted automatically.
+
+## Use cases
+
+- [Agencies](https://kaicorplabs.com/workflows/agency/) prepare and deliver campaign assets with Pixelforge and DocDrop.
+- [Events](https://kaicorplabs.com/workflows/events/) switch a printed poster from tickets to the programme with LinkUp and QR-Forge.
+- [Companies](https://kaicorplabs.com/workflows/business/) share a report and its password separately with DocDrop and SecretDrop.
+- [IT teams](https://kaicorplabs.com/workflows/tech/) publish incident updates with StatusDrop.
+- [Organisations](https://kaicorplabs.com/workflows/group/) coordinate travel and split costs with TripPanel and TabUp.

@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=b885c1a7">
 <link rel="stylesheet" href="/assets/nav.css?v=1e1025a4"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
+<link rel="stylesheet" href="/assets/portfolio/portfolio-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -49,14 +50,14 @@
       </ul>
     <div class="kn-foot"><a href="/es/" aria-current="page"><svg aria-hidden="true" focusable="false" width="18" height="18" class="kn-icon"><use href="/assets/studio/icons-v1.svg#server"></use></svg>KaiCorp Labs</a><a href="https://account.kaicorplabs.com/entrar?lang=es"><svg aria-hidden="true" focusable="false" width="18" height="18" class="kn-icon"><use href="/assets/studio/icons-v1.svg#user"></use></svg>Mi cuenta</a><a href="https://status.kaicorplabs.com"><svg aria-hidden="true" focusable="false" width="18" height="18" class="kn-icon"><use href="/assets/studio/icons-v1.svg#statusdrop"></use></svg>Estado</a></div></nav></details><a href="/es/" class="kn-brand" aria-label="KaiCorp Labs"><span class="kn-badge" data-product="labs" aria-hidden="true"></span><span>KaiCorp <em>Labs</em></span></a>
     <div class="kn-mid"><nav class="primary-nav" aria-label="Navegación"><a href="/es/projects/" aria-current="page">Herramientas</a>
-      <a href="/es/workflows/">Flujos de trabajo</a>
+      <a href="/es/workflows/">Casos de uso</a>
       <a href="/es/for-teams/">Para equipos</a>
-      <a href="/es/about/">Quiénes somos</a></nav>
+      <a href="/es/about/">Sobre mí</a></nav>
     <details class="kn-local"><summary aria-label="Navegación"><svg class="kn-icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></summary>
     <div class="kn-pop"><nav class="primary-nav" aria-label="Navegación"><a href="/es/projects/" aria-current="page">Herramientas</a>
-      <a href="/es/workflows/">Flujos de trabajo</a>
+      <a href="/es/workflows/">Casos de uso</a>
       <a href="/es/for-teams/">Para equipos</a>
-      <a href="/es/about/">Quiénes somos</a></nav></div></details></div>
+      <a href="/es/about/">Sobre mí</a></nav></div></details></div>
     <div class="kn-controls">
     <details class="kn-languages"><summary aria-label="Idioma · ES">ES<svg aria-hidden="true" focusable="false" width="18" height="18" class="kn-icon"><use href="/assets/studio/icons-v1.svg#next"></use></svg></summary>
     <div class="kn-pop"><a lang="en" hreflang="en" href="/projects/">English</a><a lang="es" hreflang="es" href="/es/projects/" aria-current="page">Español</a><a lang="fr" hreflang="fr" href="/fr/projects/">Français</a><a lang="de" hreflang="de" href="/de/projects/">Deutsch</a></div></details>
@@ -64,55 +65,151 @@
     <div class="kn-pop"><button type="button" data-kn-mode="system">Sistema</button><button type="button" data-kn-mode="light">Claro</button><button type="button" data-kn-mode="dark">Oscuro</button></div></details><div data-session><a class="sign-in" href="https://account.kaicorplabs.com/entrar?lang=es" aria-label="Entrar"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#user"/></svg><span>Entrar</span></a></div></div></div></header>
 
 <main class="wrap tools" id="main">
-<section class="spotlight" aria-label="Herramientas destacadas">
-    <noscript><strong class="feature-fallback">TripPanel</strong></noscript>
-    <div class="switch-products" role="group" aria-label="Herramientas destacadas" hidden><button type="button" aria-pressed="true" aria-controls="feature-trippanel" class="trippanel">
-          <span class="badge trippanel" aria-hidden="true">tp</span>TripPanel</button><button type="button" aria-pressed="false" aria-controls="feature-docdrop" class="docdrop">
-          <span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span>DocDrop</button><button type="button" aria-pressed="false" aria-controls="feature-qr-forge" class="qr-forge">
-          <span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span>QR-Forge</button></div>
-    <div aria-live="polite"><article class="scene trippanel" id="feature-trippanel">
-        <div class="message">
-          <h2>Un viaje, <span>un solo plan.</span></h2>
-          <p>Reúne reservas, billetes y cambios de horario. Descubre quién tiene que salir antes cuando cambia un vuelo.</p>
-          <div class="actions"><a class="btn launch" href="https://trippanel.kaicorplabs.com/demo?lang=es">Probar la demo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="/es/projects/trippanel/">Ver detalles <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
-        </div>
-        <div class="device"><a class="capture capture-dark" href="/assets/showcase/trippanel-es-dark-v1.webp" aria-label="Ampliar captura · trippanel.kaicorplabs.com">
+<section class="commercial explorer">
+  <p class="kicker">Herramientas</p><h1>Elige tu herramienta.</h1>
+  <div class="catalogGrid">
+    <div class="items switch-products" role="group" aria-label="Herramientas" hidden><button type="button" aria-pressed="true" aria-controls="feature-trippanel"><span class="product" data-id="trippanel"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#trippanel"/></svg></span>TripPanel</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button><button type="button" aria-pressed="false" aria-controls="feature-tabup"><span class="product" data-id="tabup"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#tabup"/></svg></span>TabUp</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button><button type="button" aria-pressed="false" aria-controls="feature-docdrop"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#docdrop"/></svg></span>DocDrop</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button><button type="button" aria-pressed="false" aria-controls="feature-secretdrop"><span class="product" data-id="secretdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span>SecretDrop</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button><button type="button" aria-pressed="false" aria-controls="feature-linkup"><span class="product" data-id="linkup"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#linkup"/></svg></span>LinkUp</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button><button type="button" aria-pressed="false" aria-controls="feature-qr-forge"><span class="product" data-id="qr-forge"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#qr-forge"/></svg></span>QR-Forge</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button><button type="button" aria-pressed="false" aria-controls="feature-pixelforge"><span class="product" data-id="pixelforge"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#pixelforge"/></svg></span>Pixelforge</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button><button type="button" aria-pressed="false" aria-controls="feature-statusdrop"><span class="product" data-id="statusdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg></span>StatusDrop</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button></div>
+    <div class="feature" aria-live="polite"><article id="feature-trippanel">
+  <div class="featureCopy"><div><h2><a href="/es/projects/trippanel/">TripPanel</a></h2>
+    <p>Reúne reservas, rutas y planes diarios para todo el grupo.</p></div>
+    <a href="/es/for-teams/#tools=trippanel" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/trippanel-es-dark-v1.webp" aria-label="Ampliar captura · trippanel.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>trippanel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
           <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/trippanel-es-dark-v1.webp" alt="Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
         </a><a class="capture capture-light" href="/assets/showcase/trippanel-es-light-v1.webp" aria-label="Ampliar captura · trippanel.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>trippanel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
           <img width="1440" height="966" loading="lazy" src="/assets/showcase/trippanel-es-light-v1.webp" alt="Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
         </a></div>
-      </article><article class="scene docdrop" id="feature-docdrop" hidden>
-        <div class="message">
-          <h2>Archivos grandes, <span>enlaces temporales.</span></h2>
-          <p>Envía el vídeo original a máxima resolución. Reanuda una subida interrumpida y elige cuándo caduca el enlace.</p>
-          <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=es">Abrir DocDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="/es/projects/docdrop/">Ver detalles <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
-        </div>
-        <div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-es-dark-v1.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
+  <div class="exampleLink"><a href="/es/workflows/group/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/trippanel/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://trippanel.kaicorplabs.com/demo?lang=es">Probar la demo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article><article id="feature-tabup" hidden>
+  <div class="featureCopy"><div><h2><a href="/es/projects/tabup/">TabUp</a></h2>
+    <p>Reparte gastos comunes y consulta quién debe pagar a quién.</p></div>
+    <a href="/es/for-teams/#tools=tabup" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/tabup-es-dark-v1.webp" aria-label="Ampliar captura · tabup.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>tabup.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/tabup-es-dark-v1.webp" alt="Tres amigos en Lisboa gastaron 246,80 €. Dos pagos sugeridos devolverían a Alex 77,72 €.">
+        </a><a class="capture capture-light" href="/assets/showcase/tabup-es-light-v1.webp" aria-label="Ampliar captura · tabup.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>tabup.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/tabup-es-light-v1.webp" alt="Tres amigos en Lisboa gastaron 246,80 €. Dos pagos sugeridos devolverían a Alex 77,72 €.">
+        </a></div>
+  <div class="exampleLink"><a href="/es/workflows/group/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/tabup/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://tabup.kaicorplabs.com/?lang=es">Abrir TabUp <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article><article id="feature-docdrop" hidden>
+  <div class="featureCopy"><div><h2><a href="/es/projects/docdrop/">DocDrop</a></h2>
+    <p>Entrega archivos grandes con enlaces temporales y límites de descarga.</p></div>
+    <a href="/es/for-teams/#tools=docdrop" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-es-dark-v1.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
           <img width="1440" height="966" loading="lazy" src="/assets/showcase/docdrop-es-dark-v1.webp" alt="Panel de subida con la caducidad del enlace y los archivos recientes.">
         </a><a class="capture capture-light" href="/assets/showcase/docdrop-es-light-v1.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
           <img width="1440" height="966" loading="lazy" src="/assets/showcase/docdrop-es-light-v1.webp" alt="Panel de subida con la caducidad del enlace y los archivos recientes.">
         </a></div>
-      </article><article class="scene qr-forge" id="feature-qr-forge" hidden>
-        <div class="message">
-          <h2>Imprime una vez. <span>Cambia el destino.</span></h2>
-          <p>Dirige a los visitantes a un menú, programa o página de reservas nuevos sin reimprimir el QR.</p>
-          <div class="actions"><a class="btn launch" href="https://qr.kaicorplabs.com/?lang=es">Abrir QR-Forge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="/es/projects/qr-forge/">Ver detalles <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a></div>
-        </div>
-        <div class="device"><a class="capture capture-dark" href="/assets/showcase/qr-forge-es-dark-v1.webp" aria-label="Ampliar captura · qr.kaicorplabs.com">
+  <div class="exampleLink"><a href="/es/workflows/agency/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/docdrop/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://docdrop.kaicorplabs.com/?lang=es">Abrir DocDrop <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article><article id="feature-secretdrop" hidden>
+  <div class="featureCopy"><div><h2><a href="/es/projects/secretdrop/">SecretDrop</a></h2>
+    <p>Envía una clave o una nota que desaparece tras la última lectura permitida.</p></div>
+    <a href="/es/for-teams/#tools=secretdrop" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/secretdrop-es-dark-v1.webp" aria-label="Ampliar captura · secret.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>secret.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/secretdrop-es-dark-v1.webp" alt="SecretDrop con una contraseña de wifi ficticia, una lectura y 24 horas de validez.">
+        </a><a class="capture capture-light" href="/assets/showcase/secretdrop-es-light-v1.webp" aria-label="Ampliar captura · secret.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>secret.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/secretdrop-es-light-v1.webp" alt="SecretDrop con una contraseña de wifi ficticia, una lectura y 24 horas de validez.">
+        </a></div>
+  <div class="exampleLink"><a href="/es/workflows/business/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/secretdrop/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://secret.kaicorplabs.com/?lang=es">Abrir SecretDrop <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article><article id="feature-linkup" hidden>
+  <div class="featureCopy"><div><h2><a href="/es/projects/linkup/">LinkUp</a></h2>
+    <p>Crea enlaces cortos y cambia su destino a medida que avanza la campaña.</p></div>
+    <a href="/es/for-teams/#tools=linkup" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/linkup-es-dark-v1.webp" aria-label="Ampliar captura · link.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>link.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/linkup-es-dark-v1.webp" alt="LinkUp conserva day=2, elimina utm_source y muestra la dirección corta go.example/agenda.">
+        </a><a class="capture capture-light" href="/assets/showcase/linkup-es-light-v1.webp" aria-label="Ampliar captura · link.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>link.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/linkup-es-light-v1.webp" alt="LinkUp conserva day=2, elimina utm_source y muestra la dirección corta go.example/agenda.">
+        </a></div>
+  <div class="exampleLink"><a href="/es/workflows/events/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/linkup/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://link.kaicorplabs.com/?lang=es">Abrir LinkUp <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article><article id="feature-qr-forge" hidden>
+  <div class="featureCopy"><div><h2><a href="/es/projects/qr-forge/">QR-Forge</a></h2>
+    <p>Actualiza el destino de un QR ya impreso y consulta los escaneos.</p></div>
+    <a href="/es/for-teams/#tools=qr-forge" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/qr-forge-es-dark-v1.webp" aria-label="Ampliar captura · qr.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>qr.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
           <img width="1440" height="966" loading="lazy" src="/assets/showcase/qr-forge-es-dark-v1.webp" alt="QR dinámico de un festival con su destino actual y los escaneos por día.">
         </a><a class="capture capture-light" href="/assets/showcase/qr-forge-es-light-v1.webp" aria-label="Ampliar captura · qr.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>qr.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
           <img width="1440" height="966" loading="lazy" src="/assets/showcase/qr-forge-es-light-v1.webp" alt="QR dinámico de un festival con su destino actual y los escaneos por día.">
         </a></div>
-      </article></div>
-  </section>
+  <div class="exampleLink"><a href="/es/workflows/events/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/qr-forge/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://qr.kaicorplabs.com/?lang=es">Abrir QR-Forge <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article><article id="feature-pixelforge" hidden>
+  <div class="featureCopy"><div><h2><a href="/es/projects/pixelforge/">Pixelforge</a></h2>
+    <p>Elimina fondos y exporta imágenes de producto transparentes.</p></div>
+    <a href="/es/for-teams/#tools=pixelforge" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/pixelforge-es-dark-v1.webp" aria-label="Ampliar captura · pixel.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>pixel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/pixelforge-es-dark-v1.webp" alt="El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
+        </a><a class="capture capture-light" href="/assets/showcase/pixelforge-es-light-v1.webp" aria-label="Ampliar captura · pixel.kaicorplabs.com">
+          <span class="chrome" aria-hidden="true"><i></i>pixel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/pixelforge-es-light-v1.webp" alt="El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
+        </a></div>
+  <div class="exampleLink"><a href="/es/workflows/agency/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/pixelforge/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://pixel.kaicorplabs.com/?lang=es">Abrir Pixelforge <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article><article id="feature-statusdrop" hidden>
+  <div class="featureCopy"><div><h2><a href="/es/projects/statusdrop/">StatusDrop</a></h2>
+    <p>Publica la disponibilidad y la evolución de cada incidencia en una página de estado.</p></div>
+    <a href="/es/for-teams/#tools=statusdrop" class="button primary">Planificar instalación<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+  </div>
+  <div class="device"><a class="capture capture-dark" href="/assets/showcase/statusdrop-es-dark-v1.webp" aria-label="Ampliar captura · Datos de ejemplo">
+          <span class="chrome" aria-hidden="true"><i></i>Datos de ejemplo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/statusdrop-es-dark-v1.webp" alt="Incidencia simulada en el servicio ficticio FORMA API con 30 días de historial y un resumen de las últimas 24 horas.">
+        </a><a class="capture capture-light" href="/assets/showcase/statusdrop-es-light-v1.webp" aria-label="Ampliar captura · Datos de ejemplo">
+          <span class="chrome" aria-hidden="true"><i></i>Datos de ejemplo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
+          <img width="1440" height="966" loading="lazy" src="/assets/showcase/statusdrop-es-light-v1.webp" alt="Incidencia simulada en el servicio ficticio FORMA API con 30 días de historial y un resumen de las últimas 24 horas.">
+        </a></div>
+  <div class="exampleLink"><a href="/es/workflows/tech/" class="textLink">Ver un ejemplo <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+    <div class="explore-actions">
+      <a class="textLink" href="/es/projects/statusdrop/">Ver detalles <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
+      <a class="textLink" href="https://status.kaicorplabs.com/?lang=es">Abrir StatusDrop <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#external"/></svg></a>
+    </div></div>
+</article></div>
+  </div>
+</section>
 <div class="catalog-head">
-<h1>Herramientas</h1>
+<h2>Herramientas</h2>
 <div class="filters" role="group" aria-label="Filtrar por tarea" hidden><button type="button" data-filter="All" aria-pressed="true">Todas</button><button type="button" data-filter="Share" aria-pressed="false">Compartir</button><button type="button" data-filter="Create" aria-pressed="false">Crear</button><button type="button" data-filter="Travel" aria-pressed="false">Viajes</button><button type="button" data-filter="Monitor" aria-pressed="false">Supervisar</button></div>
 </div>
 <div class="catalogue">
@@ -166,7 +263,7 @@
   </dialog>
 <div class="under">
   <a href="https://ulzuhan.github.io/arveil/"><strong>Arveil</strong> Mensajería privada autoalojada <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
-  <a href="/es/workflows/">Flujos de trabajo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
+  <a href="/es/workflows/">Casos de uso <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
 </div>
 </main>
 <footer class="wrap">
@@ -187,7 +284,7 @@
         </ul>
       </div></div>
   </details>
-  <a href="/es/about/">Quiénes somos</a>
+  <a href="/es/about/">Sobre mí</a>
   <a href="/es/privacy/">Privacidad</a>
   <a href="https://status.kaicorplabs.com"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#statusdrop"/></svg> Estado del sistema</a>
   <a href="https://github.com/Ulzuhan"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> GitHub</a>

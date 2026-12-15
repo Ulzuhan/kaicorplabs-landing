@@ -2,13 +2,14 @@
 import json
 import re
 from pathlib import Path
-from html import escape
+from html import escape, unescape
 from urllib.parse import quote
+
+from commercial import CASES, CASE_PATHS, PORTFOLIO, GITHUB, Portfolio
 
 HEADER = Path(__file__).with_name("header.html").read_text(encoding="utf8")
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "de": "Deutsch"}
 ACCOUNT = "https://account.kaicorplabs.com"
-GITHUB = "https://github.com/Ulzuhan"
 DEMO = "https://trippanel.kaicorplabs.com/demo"
 ART = "/assets/studio"
 PAGES = {"home": "/", "tools": "/projects/", "workflows": "/workflows/",
@@ -17,8 +18,6 @@ PAGES = {"home": "/", "tools": "/projects/", "workflows": "/workflows/",
 
 
 SHOW_ASSETS = "/assets/showcase"
-# The directory only spotlights three products. Every product has its own story.
-FEATURED = ('trippanel', 'docdrop', 'qr-forge')
 STORY_ICONS = {
     'trippanel': ('ticket', 'clock', 'download'),
     'docdrop': ('upload', 'clock', 'inbox'),
@@ -101,26 +100,23 @@ def read_copy(root, lang):
     return {k: escape(v) for k, v in raw.items()}
 
 
-class Site:
+class Site(Portfolio):
     def __init__(self, catalog, lang, text):
         self.lang = lang
         self.t = text
         self.apps = {s["slug"]: s for s in catalog["services"]}
         self.base = catalog["base_url"]
-        self.paths = {**PAGES, **{k: s["project_path"] for k, s in self.apps.items()}}
+        self.paths = {**PAGES, **CASE_PATHS, **{k: s["project_path"] for k, s in self.apps.items()}}
 
     def url(self, key):
         return local(self.lang, self.paths[key])
-
-    def app_link(self, slug):
-        return f'<a class="app-link" href="{self.url(slug)}">{badge(slug)}{escape(self.apps[slug]["name"])}</a>'
 
     def header(self, page):
         t = self.t
         links = []
         for key in ("tools", "workflows", "teams", "about"):
             current = ' aria-current="page"' if page == key else (
-                ' aria-current="true"' if key == "tools" and page in self.apps else '')
+                ' aria-current="true"' if (key == "tools" and page in self.apps) or (key == "workflows" and page in CASES) else '')
             links.append(f'<a href="{self.url(key)}"{current}>{t[key]}</a>')
         nav = '\n      '.join(links)
         path = self.paths.get(page, "/")
@@ -164,31 +160,6 @@ class Site:
   <a href="{GITHUB}">{icon("github")} GitHub</a>
 </footer>'''
 
-    def home(self):
-        t = self.t
-        links = '\n    '.join(self.app_link(k) for k in self.apps)
-        return f'''<section class="hero">
-  <div class="copy">
-    <p class="eyebrow">{t["independent"]}</p>
-    <h1>{t["home.first"]}<br><span>{t["home.last"]}</span></h1>
-    <p class="lede">{t["home.info"]}</p>
-    <div class="actions">
-      <a class="btn primary" href="{self.url("tools")}">{t["explore"]} {icon("right")}</a>
-      <a class="btn" href="{self.url("teams")}">{t["deploy"]}</a>
-    </div>
-  </div>
-  <div class="stage">
-    {mark()}
-  </div>
-</section>
-<nav class="suite" id="services" aria-label="{t["tools"]}">
-    {links}
-</nav>
-<div class="under">
-  <a id="how" href="{self.url('workflows')}">{icon("flow")}<strong>{t["flow.links"]}</strong><span>LinkUp → QR-Forge</span>{icon("right")}</a>
-  <a id="ways" href="{self.url('account')}">{t["account.first"]} {t["account.last"]} {icon("right")}</a>
-</div>'''
-
     def showcase_frame(self, key, priority=True):
         t = self.t
         app = self.apps[key]
@@ -213,43 +184,25 @@ class Site:
     <div class="image-scroll" tabindex="0"><img alt=""></div>
   </dialog>'''
 
-    def product_actions(self, key, catalog=False):
+    def product_actions(self, key):
         t, app = self.t, self.apps[key]
         label = t["open"].replace("{name}", escape(app["name"]))
         url = app['url'] + (f'/?lang={self.lang}' if self.lang != 'en' else '')
         primary = (f'<a class="btn launch" href="{DEMO}?lang={self.lang}">{t["show.demo"]} {icon("arrow")}</a>'
                    if key == "trippanel" else f'<a class="btn launch" href="{url}">{label} {icon("arrow")}</a>')
-        if catalog:
-            secondary = f'<a class="btn discover" href="{self.url(key)}">{t["show.details"]} {icon("right")}</a>'
-        elif key == "trippanel":
+        if key == "trippanel":
             secondary = f'<a class="btn discover" href="{url}">{label} {icon("arrow")}</a>'
         else:
             secondary = f'<a class="btn discover" href="#install">{t["show.deploy"]} {icon("server")}</a>'
         return f'<div class="actions">{primary}{secondary}</div>'
 
-    def spotlight(self):
-        t = self.t
-        options, scenes = [], []
-        for index, key in enumerate(FEATURED):
-            options.append(f'''<button type="button" aria-pressed="{str(index == 0).lower()}" aria-controls="feature-{key}" class="{key}">
-          {badge(key)}{self.apps[key]["name"]}</button>''')
-            scenes.append(f'''<article class="scene {key}" id="feature-{key}"{"" if index == 0 else " hidden"}>
-        <div class="message">
-          <h2>{t[key+".first"]} <span>{t[key+".last"]}</span></h2>
-          <p>{t[key+".info"]}</p>
-          {self.product_actions(key, catalog=True)}
-        </div>
-        {self.showcase_frame(key, priority=index == 0)}
-      </article>''')
-        return f'''<section class="spotlight" aria-label="{t["show.featured"]}">
-    <noscript><strong class="feature-fallback">{self.apps["trippanel"]["name"]}</strong></noscript>
-    <div class="switch-products" role="group" aria-label="{t["show.featured"]}" hidden>{"".join(options)}</div>
-    <div aria-live="polite">{"".join(scenes)}</div>
-  </section>'''
-
     def product(self, key):
         t, app = self.t, self.apps[key]
         repo = f'{GITHUB}/{key}'
+        related = ''.join(
+            f'<a class="back" href="{self.url(case)}">{icon("flow")} {self.copy[case+"H"]}</a>'
+            for case, tools in CASES.items() if key in tools
+        )
         public = app.get('access') == 'public'
         status = t['public'] if public else t['hosted']
         if app['status'] == 'preview':
@@ -289,7 +242,8 @@ class Site:
         <a href="{repo}">{icon("github")} {t["source"]}</a></div>
     </div>
   </section>
-  <a class="team-link" href="{self.url("teams")}">{icon("server")} {t["deploy"]} {icon("right")}</a>
+  <a class="team-link" href="{self.url("teams")}#tools={key}">{icon("server")} {t["deploy"]} {icon("right")}</a>
+  <nav class="setup-links" aria-label="{t["workflows"]}">{related}</nav>
   {self.lightbox()}
 </div>'''
 
@@ -309,9 +263,9 @@ class Site:
     </a>
   </article>''')
         tiles = '\n'.join(items)
-        return f'''{self.spotlight()}
+        return f'''{self.explorer()}
 <div class="catalog-head">
-<h1>{t["tools"]}</h1>
+<h2>{t["tools"]}</h2>
 <div class="filters" role="group" aria-label="{t["filter"]}" hidden>{filters}</div>
 </div>
 <div class="catalogue">
@@ -322,19 +276,6 @@ class Site:
   <a href="https://ulzuhan.github.io/arveil/"><strong>Arveil</strong> {t["arveil"]} {icon("arrow")}</a>
   <a href="{self.url("workflows")}">{t["workflows"]} {icon("right")}</a>
 </div>'''
-
-    def workflows(self):
-        t = self.t
-        routes = [('links','linkup','qr-forge'), ('trip','trippanel','tabup'),
-                  ('image','pixelforge','docdrop'), ('pdf','trippanel','docdrop')]
-        cards = []
-        for label, first, last in routes:
-            cards.append(f'''<article class="panel flow">
-  <div class="chain">{self.app_link(first)}{icon("right")}{self.app_link(last)}</div>
-  <h2>{t["flow."+label]}</h2><p>{t["flow."+label+".body"]}</p>
-  <a href="{self.url(first)}">{t["start"].replace("{name}",self.apps[first]["name"])} →</a>
-</article>''')
-        return intro(t['workflows'],t['workflows.title'],t['workflows.info']) + '<div class="panels">' + '\n'.join(cards) + '</div>'
 
     def account(self):
         t = self.t
@@ -363,30 +304,6 @@ class Site:
     <a href="{ACCOUNT}/?lang={self.lang}">{t['mytools']} →</a></article>
   <article class="panel" id="second-factor"><h2>{t['security']}</h2><p>{t['security.info']}</p>
     <a href="{ACCOUNT}/cuenta?lang={self.lang}">{t['settings']} →</a></article>
-</div>'''
-
-    def teams(self):
-        t = self.t
-        return f'''<section class="business">
-  <div>{intro(t['teams'], t["teams.first"]+"<br>"+t["teams.last"], t["teams.info"])}
-    <div class="actions">{contact(t["contact"],t["teams"])}
-      <a class="btn" href="{self.url('tools')}">{t["explore"]}</a>
-    </div>
-  </div>
-  <div class="diagram">
-    <div>{badge("docdrop")}{badge("linkup")}{badge("qr-forge")}</div>
-    <div>{icon("server")}{t["infra"]}</div><div>{icon("key")}{t["sso"]}</div>
-  </div>
-</section>
-<div class="panels">
-  {block(t["delivery"],t["delivery.info"])}
-  {block(t["support"],t["support.info"])}
-</div>
-<div class="prose">
-  <h2>{t["scope"]}</h2><p>{t["scope.info"]}</p>
-  <a href="https://hesperialabs.com/">Hesperia Labs ↗</a>
-  <h2>{t["options"]}</h2><p>{t["options.info"]}</p>
-  <a href="{self.url('account')}">{t['account']} →</a>
 </div>'''
 
     def about(self):
@@ -420,6 +337,9 @@ class Site:
         if key in self.apps:
             title = f'{escape(self.apps[key]["name"])} · {t[key+".desc"]} · KaiCorp Labs'
             content = self.product(key)
+        elif key in CASES:
+            title = f'{self.copy[key+"H"]} · {self.copy[key]} · KaiCorp Labs'
+            content = self.case_section(key)
         elif key == "404":
             title = t['missing'] + " · KaiCorp Labs"
             content = (intro("404",t["missing"],t["missing.info"])
@@ -428,6 +348,10 @@ class Site:
         else:
             title = (t['home.first']+' '+t['home.last'] if key == 'home' else t[key]) + ' · KaiCorp Labs'
             content = getattr(self, key)()
+        if key == 'teams':
+            title = self.copy['planTitle'] + ' · KaiCorp Labs'
+        if key == 'workflows':
+            title = t['workflows'] + ' · ' + t['workflows.title'] + ' · KaiCorp Labs'
         path = self.paths.get(key, '/')
         canon = self.base + local(self.lang, path)
         desc = t.get(key+'.info',t['home.info'])
@@ -441,6 +365,13 @@ class Site:
             if key in ("secretdrop", "linkup", "tabup", "pixelforge", "statusdrop"):
                 extra += '\n<link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">'
             image = f"{self.base}{SHOW_ASSETS}/social-{key}-{self.lang}-v1.jpg"
+        if key in PORTFOLIO or key == "tools":
+            extra += '\n<link rel="stylesheet" href="/assets/portfolio/portfolio-v1.css">'
+        if key in PORTFOLIO:
+            extra += '\n<script defer src="/assets/portfolio/portfolio-v1.js"></script>'
+            image = f"{self.base}/assets/portfolio/social-{key}-{self.lang}-v1.jpg"
+            if key in CASES:
+                desc = self.copy[key + "D"]
         if key != "404":
             alternates = '\n'.join(f'<link rel="alternate" hreflang="{lang}" href="{self.base}{local(lang,path)}">'
                                    for lang in LANGUAGES)
@@ -453,7 +384,7 @@ class Site:
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">'''
-            if showcase:
+            if showcase or key in PORTFOLIO:
                 seo += ('\n<meta property="og:image:width" content="1200">'
                         '\n<meta property="og:image:height" content="630">'
                         f'\n<meta property="og:image:alt" content="{title}">')
@@ -461,6 +392,9 @@ class Site:
             if key == "home":
                 schema.update({"@type":"Organization","name":"KaiCorp Labs","sameAs":[GITHUB],
                                "logo":self.base+"/assets/kaicorp-k-editorial.png","email":"contact@kaicorplabs.com"})
+            elif key in CASES:
+                schema.update({"@type": "Article", "headline": unescape(self.copy[key+"H"]), "image": image,
+                               "inLanguage": self.lang, "about": [self.apps[k]["name"] for k in CASES[key]]})
             elif key in self.apps:
                 schema.update({"@type":"SoftwareApplication","name":self.apps[key]["name"],
                                "operatingSystem":"Web","applicationCategory":"WebApplication","image":image,
@@ -468,6 +402,7 @@ class Site:
             if "@type" in schema:
                 payload = json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
                 seo += f'\n<script type="application/ld+json">{payload}</script>'
+        main_class = 'commercial' if key in PORTFOLIO else 'wrap ' + (key if key in PAGES else 'detail')
         labels = ' '.join(f'data-{k}="{t[k]}"' for k in ('account','mytools','security','admin','logout','pending'))
         return f'''<!DOCTYPE html>
 <html lang="{self.lang}">
@@ -491,7 +426,7 @@ class Site:
 </head>
 <body>
 {self.header(key)}
-<main class="wrap {key if key in PAGES else "detail"}" id="main">
+<main class="{main_class}" id="main">
 {content}
 </main>
 {self.footer()}

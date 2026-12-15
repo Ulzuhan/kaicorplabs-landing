@@ -80,7 +80,7 @@ def site_copy(tmp):
     shutil.copytree(ROOT / "arveil", troot / "arveil")
     shutil.copytree(ROOT / "tests", troot / "tests")
     (troot / "scripts").mkdir()
-    for script in (BUILD_SITE, CHECK_ASSETS, ROOT / "scripts/render_landing.py", ROOT / "scripts/header.html"):
+    for script in (BUILD_SITE, CHECK_ASSETS, ROOT / "scripts/render_landing.py", ROOT / "scripts/header.html", ROOT / "scripts/commercial.py"):
         (troot / "scripts" / script.name).write_text(script.read_text(encoding="utf-8"), encoding="utf-8")
     return troot
 
@@ -166,6 +166,7 @@ class LanguageTests(unittest.TestCase):
     def test_translation_pages_have_reciprocal_links_and_local_navigation(self):
         catalog = load_build_site().load_catalog()
         paths = ["/", "/projects/", "/account/", "/workflows/", "/privacy/", "/about/", "/for-teams/"]
+        paths.extend(f"/workflows/{case}/" for case in ("agency", "events", "business", "tech", "group"))
         paths.extend(s["project_path"] for s in catalog["services"])
         prefixes = {"en": "", "es": "/es", "fr": "/fr", "de": "/de"}
         for path in paths:
@@ -200,8 +201,7 @@ class LanguageTests(unittest.TestCase):
 
 
     def test_showcase_images_and_entry_points_are_localized(self):
-        featured = ("trippanel", "docdrop", "qr-forge")
-        products = (*featured, "secretdrop", "linkup", "pixelforge", "tabup", "statusdrop")
+        products = ("trippanel", "docdrop", "qr-forge", "secretdrop", "linkup", "pixelforge", "tabup", "statusdrop")
         for lang in ("en", "es", "fr", "de"):
             prefix = "" if lang == "en" else lang + "/"
             base = ROOT / "landing" / prefix / "projects"
@@ -219,8 +219,8 @@ class LanguageTests(unittest.TestCase):
                     if key == "tools":
                         continue
                     self.assertIn(f'href="/{prefix}projects/{key}/"', page)
-                    self.assertEqual(f'aria-controls="feature-{key}"' in page, key in featured)
-                    self.assertEqual(f'id="feature-{key}"' in page, key in featured)
+                    self.assertIn(f'aria-controls="feature-{key}"', page)
+                    self.assertIn(f'id="feature-{key}"', page)
                     self.assertIn(f'class="product-story {key}"', html)
                     self.assertEqual(html.count('class="capture capture-'), 2)
                     if key != "trippanel":
@@ -228,9 +228,10 @@ class LanguageTests(unittest.TestCase):
                     for theme in ("light", "dark"):
                         src = f"assets/showcase/{key}-{lang}-{theme}-v1.webp"
                         self.assertTrue((ROOT / "landing" / src).is_file())
-                        for view in ((page, html) if key in featured else (html,)):
+                        for view in ((page, html)):
                             self.assertIn(f'src="/{src}"', view)
                             self.assertIn(f'href="/{src}"', view)
+                    self.assertIn(f'href="/{prefix}for-teams/#tools={key}"', html)
                     self.assertIn(f'href="/{prefix}privacy/#{key}"', html)
                     self.assertIn(f'href="/{prefix}for-teams/"', html)
                     self.assertIn(f'href="https://github.com/Ulzuhan/{key}#readme"', html)
