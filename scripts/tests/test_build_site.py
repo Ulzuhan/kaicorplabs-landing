@@ -199,6 +199,39 @@ class LanguageTests(unittest.TestCase):
                 self.assertNotRegex(html, r'/assets/studio/k-(front|middle|back)-')
 
 
+    def test_showcase_images_and_entry_points_are_localized(self):
+        products = ("trippanel", "docdrop", "qr-forge")
+        for lang in ("en", "es", "fr", "de"):
+            prefix = "" if lang == "en" else lang + "/"
+            base = ROOT / "landing" / prefix / "projects"
+            page = (base / "index.html").read_text()
+            self.assertEqual(page.count('data-category="'), 8)
+            for key in ("tools", *products):
+                html = page if key == "tools" else (base / key / "index.html").read_text()
+                card = f"assets/showcase/social-{key}-{lang}-v1.jpg"
+                with self.subTest(language=lang, page=key):
+                    self.assertTrue((ROOT / "landing" / card).is_file())
+                    self.assertIn(f'property="og:image" content="https://kaicorplabs.com/{card}"', html)
+                    self.assertIn('class="magnify"', html)
+                    self.assertNotIn('/assets/shots/', html)
+                    self.assertNotIn('localhost', html)
+                    if key == "tools":
+                        continue
+                    self.assertIn(f'aria-controls="feature-{key}"', page)
+                    self.assertIn(f'id="feature-{key}"', page)
+                    for theme in ("light", "dark"):
+                        src = f"assets/showcase/{key}-{lang}-{theme}-v1.webp"
+                        self.assertTrue((ROOT / "landing" / src).is_file())
+                        for view in (page, html):
+                            self.assertIn(f'src="/{src}"', view)
+                            self.assertIn(f'href="/{src}"', view)
+                    self.assertIn(f'href="/{prefix}privacy/#{key}"', html)
+                    self.assertIn(f'href="/{prefix}for-teams/"', html)
+                    self.assertIn(f'href="https://github.com/Ulzuhan/{key}#readme"', html)
+                    if key == "trippanel":
+                        self.assertIn(f'/demo?lang={lang}"', html)
+
+
 class CheckAssetsCoverageTests(unittest.TestCase):
     """check-assets.py cubre arveil/, los bloques <style> y las comillas simples."""
 

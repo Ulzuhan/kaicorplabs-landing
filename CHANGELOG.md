@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.3 — 2026-12-15
+
+- Feature TripPanel, DocDrop and QR-Forge in the tools directory with
+  screenshots in light and dark mode across four languages.
+- Add keyboard-accessible previews, usage examples, installation links and
+  localized social cards for the directory and these three products.
+
 ## 1.6.2 — 2026-12-15
 
 - Use a single ribbon K on Labs and the Account page. Respect reduced motion

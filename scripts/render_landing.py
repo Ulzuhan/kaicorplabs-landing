@@ -16,6 +16,32 @@ PAGES = {"home": "/", "tools": "/projects/", "workflows": "/workflows/",
          "privacy": "/privacy/"}
 
 
+SHOW_ASSETS = "/assets/showcase"
+SHOWCASE = {
+    'trippanel': ('ticket', 'clock', 'download'),
+    'docdrop': ('upload', 'clock', 'inbox'),
+    'qr-forge': ('qr', 'link', 'chart'),
+}
+
+
+def glyph(symbol):
+    paths = {
+        'expand': 'M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4',
+        'close': 'M6 6l12 12M6 18 18 6',
+        'ticket': 'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2',
+        'clock': 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+        'download': 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+        'upload': 'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+        'inbox': 'M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5',
+        'qr': 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3m5-3v2m-7 5h1m5-2v2h-1',
+        'link': 'M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2',
+        'chart': 'M3 3v18h18M8 16v-4m5 4V6m5 10V9',
+    }
+    return (f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="{paths[symbol]}"/></svg>')
+
+
 def local(lang, path):
     return path if lang == "en" else f"/{lang}{path}"
 
@@ -148,6 +174,105 @@ class Site:
   <a id="ways" href="{self.url('account')}">{t["account.first"]} {t["account.last"]} {icon("right")}</a>
 </div>'''
 
+    def showcase_frame(self, key, priority=True):
+        t = self.t
+        app = self.apps[key]
+        caption = t[f'show.{key}.alt']
+        images = []
+        for mode in ('dark', 'light'):
+            src = f"{SHOW_ASSETS}/{key}-{self.lang}-{mode}-v1.webp"
+            eager = 'fetchpriority="high"' if priority and mode == 'dark' else 'loading="lazy"'
+            images.append(f'''<a class="capture capture-{mode}" href="{src}" aria-label="{t["show.zoom"]} · {app['host']}">
+          <span class="chrome" aria-hidden="true"><i></i>{app["host"]}{glyph("expand")}</span>
+          <img width="1440" height="966" {eager} src="{src}" alt="{caption}">
+        </a>''')
+        return '<div class="device">' + ''.join(images) + '</div>'''
+
+    def lightbox(self):
+        return f'''<dialog class="magnify" aria-labelledby="preview-title">
+    <div class="zoom-bar"><span id="preview-title"></span>
+      <a href="{self.url("tools")}" target="_blank" rel="noopener">{self.t["show.full"]} {icon("arrow")}</a>
+      <button type="button" autofocus aria-label="{self.t["close"]}">{glyph("close")}</button>
+    </div>
+    <div class="image-scroll" tabindex="0"><img alt=""></div>
+  </dialog>'''
+
+    def product_actions(self, key, catalog=False):
+        t, app = self.t, self.apps[key]
+        label = t["open"].replace("{name}", escape(app["name"]))
+        url = app['url'] + (f'/?lang={self.lang}' if self.lang != 'en' else '')
+        primary = (f'<a class="btn launch" href="{DEMO}?lang={self.lang}">{t["show.demo"]} {icon("arrow")}</a>'
+                   if key == "trippanel" else f'<a class="btn launch" href="{url}">{label} {icon("arrow")}</a>')
+        if catalog:
+            secondary = f'<a class="btn discover" href="{self.url(key)}">{t["show.details"]} {icon("right")}</a>'
+        elif key == "trippanel":
+            secondary = f'<a class="btn discover" href="{url}">{label} {icon("arrow")}</a>'
+        else:
+            secondary = f'<a class="btn discover" href="#install">{t["show.deploy"]} {icon("server")}</a>'
+        return f'<div class="actions">{primary}{secondary}</div>'
+
+    def spotlight(self):
+        t = self.t
+        options, scenes = [], []
+        for index, key in enumerate(SHOWCASE):
+            options.append(f'''<button type="button" aria-pressed="{str(index == 0).lower()}" aria-controls="feature-{key}" class="{key}">
+          {badge(key)}{self.apps[key]["name"]}</button>''')
+            scenes.append(f'''<article class="scene {key}" id="feature-{key}"{"" if index == 0 else " hidden"}>
+        <div class="message">
+          <h2>{t[key+".first"]} <span>{t[key+".last"]}</span></h2>
+          <p>{t[key+".info"]}</p>
+          {self.product_actions(key, catalog=True)}
+        </div>
+        {self.showcase_frame(key, priority=index == 0)}
+      </article>''')
+        return f'''<section class="spotlight" aria-label="{t["show.featured"]}">
+    <noscript><strong class="feature-fallback">{self.apps["trippanel"]["name"]}</strong></noscript>
+    <div class="switch-products" role="group" aria-label="{t["show.featured"]}" hidden>{"".join(options)}</div>
+    <div aria-live="polite">{"".join(scenes)}</div>
+  </section>'''
+
+    def feature_page(self, key):
+        t, app = self.t, self.apps[key]
+        repo = f'{GITHUB}/{key}'
+        status = t['preview'] if app['status'] == 'preview' else t['hosted']
+        name = escape(app['name'])
+        points = []
+        for i, symbol in enumerate(SHOWCASE[key], 1):
+            ref = f'show.{key}.{i}'
+            points.append(f'<article>{glyph(symbol)}<h2>{t[ref]}</h2><p>{t[ref + ".info"]}</p></article>')
+        command = '' if key == 'trippanel' else f'<pre>docker pull ghcr.io/ulzuhan/{key}:latest</pre>'
+        return f'''<div class="product-story {key}">
+  <a class="back" href="{self.url('tools')}">{icon("right")} {t["show.catalog"]}</a>
+  <section class="story-top">
+    <div class="story-copy">
+      <div class="identity">{badge(key)} {name} <span class="tag">{status}</span></div>
+      <h1>{t[key+".first"]} <span>{t[key+".last"]}</span></h1>
+      <p class="lede">{t[key+".info"]}</p>
+      {self.product_actions(key)}
+    </div>
+    <div class="scenery">{self.showcase_frame(key)}</div>
+  </section>
+  <section class="benefits" aria-label="{t["details"]}">
+    {"".join(points)}
+  </section>
+  <section class="story-info">
+    <div><h2>{t["show.access"]}</h2>
+      <p><a href="{self.url("account")}">{t["account.info"]}</a></p>
+      <details><summary>{t["privacy"]} {icon("next")}</summary>
+        <p>{t[key+".data"]}</p><a href="{self.url("privacy")}#{key}">{t["more"]} {icon("right")}</a>
+      </details>
+    </div>
+    <div id="install"><h2>{t["self"]}</h2>
+      <p>{t[key+".self"]}</p>{command}
+      <div class="setup-links"><a href="{repo}#readme">{t["guide"]} {icon("arrow")}</a>
+        <a href="{repo}">{icon("github")} {t["source"]}</a></div>
+    </div>
+  </section>
+  <a class="team-link" href="{self.url("teams")}">{icon("server")} {t["deploy"]} {icon("right")}</a>
+  {self.lightbox()}
+</div>'''
+
+
     def tools(self):
         t = self.t
         groups = ['All', 'Share', 'Create', 'Travel', 'Monitor']
@@ -163,17 +288,23 @@ class Site:
     </a>
   </article>''')
         tiles = '\n'.join(items)
-        return f'''{intro(t["tools"], t["tools.title"])}
+        return f'''{self.spotlight()}
+<div class="catalog-head">
+<h1>{t["tools"]}</h1>
 <div class="filters" role="group" aria-label="{t["filter"]}" hidden>{filters}</div>
+</div>
 <div class="catalogue">
 {tiles}
 </div>
+{self.lightbox()}
 <div class="under">
   <a href="https://ulzuhan.github.io/arveil/"><strong>Arveil</strong> {t["arveil"]} {icon("arrow")}</a>
   <a href="{self.url("workflows")}">{t["workflows"]} {icon("right")}</a>
 </div>'''
 
     def product(self, key):
+        if key in SHOWCASE:
+            return self.feature_page(key)
         t, app = self.t, self.apps[key]
         name = escape(app['name'])
         repo = f'{GITHUB}/{key}'
@@ -332,7 +463,13 @@ class Site:
         desc = t.get(key+'.info',t['home.info'])
         seo = '<meta name="robots" content="noindex">'
         image = self.base + '/assets/og.jpg'
-        if key in self.apps and self.apps[key]['shot_version']:
+        showcase = key in SHOWCASE or key == "tools"
+        extra = ""
+        if showcase:
+            extra = ('<link rel="stylesheet" href="/assets/showcase/showcase-v1.css">\n'
+                     '<script defer src="/assets/showcase/showcase-v1.js"></script>')
+            image = f"{self.base}{SHOW_ASSETS}/social-{key}-{self.lang}-v1.jpg"
+        elif key in self.apps and self.apps[key]['shot_version']:
             image = self.base + '/assets/shots/' + key.replace('-', '') + '-' + self.apps[key]['shot_version'] + '.jpg'
         if key != "404":
             alternates = '\n'.join(f'<link rel="alternate" hreflang="{lang}" href="{self.base}{local(lang,path)}">'
@@ -346,6 +483,10 @@ class Site:
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">'''
+            if showcase:
+                seo += ('\n<meta property="og:image:width" content="1200">'
+                        '\n<meta property="og:image:height" content="630">'
+                        f'\n<meta property="og:image:alt" content="{title}">')
             schema = {"@context":"https://schema.org","url":canon}
             if key == "home":
                 schema.update({"@type":"Organization","name":"KaiCorp Labs","sameAs":[GITHUB],
@@ -376,7 +517,7 @@ class Site:
 <link rel="preload" href="/assets/fonts/spacegrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=00000000">
-<link rel="stylesheet" href="/assets/nav.css?v=00000000">
+<link rel="stylesheet" href="/assets/nav.css?v=00000000">{extra}
 </head>
 <body>
 {self.header(key)}

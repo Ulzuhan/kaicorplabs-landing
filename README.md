@@ -33,6 +33,24 @@ commit. The service index, project pages and language links work without JS.
 The server error document in `landing/50x.html` is maintained separately.
 The Arveil host has its own pages and styles.
 
+## Product showcases
+
+The tools index and the three entries listed in `SHOWCASE` in
+`scripts/render_landing.py` use the assets under `landing/assets/showcase/`.
+Keep the regular links and the full directory usable without JavaScript.
+Choose a featured product directly with `/projects/?product=docdrop` or
+`/projects/?product=qr-forge`. The default is TripPanel.
+
+The screenshots come from the 5.2 interfaces with disposable data. TripPanel
+uses the Philippines demo, including its existing Coron background. DocDrop
+uses sample uploads. QR-Forge uses a fictional festival at a reserved example
+domain. Keep these separate from customer accounts and production files.
+
+Provide a 1440 × 966 WebP in both themes for each locale and a localized
+1200 × 630 JPEG for each social preview. Match the asset names in the
+renderer and tests. Bump the file version when replacing an asset that has
+already shipped, since nginx caches these files for a year.
+
 ## The image
 
 `ghcr.io/ulzuhan/kaicorplabs-landing`, for `linux/amd64` and `linux/arm64`: the nginx Alpine
