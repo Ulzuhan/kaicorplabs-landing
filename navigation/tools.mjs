@@ -77,13 +77,15 @@ function render({catalog,Header}, current, language, options) {
     language,native,brandHref:"/",text:key=>t[key],
     sprite:(current==="arveil"?"/assets":"/static")+"/kc/icons-v1.svg",
     entries:catalog.services.filter(s=>s.in_switcher).map(s=>({
-      ...s,description:t[s.slug+".desc"],href:current===s.slug?"/":s.url+options.suffix,
+      ...s,description:t[s.slug+".desc"],
+      href:s.app_path ? (current===s.slug ? "@@dashboard@@" : s.url+s.app_path+"?lang="+language)
+        : current===s.slug ? "/" : s.url+options.suffix,
     })),
     languages:locales.map(code=>({code,name:catalog.langs[code],href:options.route(code)})),
     links:{
       labs:"https://kaicorplabs.com"+prefix(language),
       account:"https://account.kaicorplabs.com/"+(language==="en"?"":"?lang="+language),
-      status:current==="statusdrop"?"/":status.url+"/?lang="+language,
+      status:current==="statusdrop"?"@@public-status@@":status.url+"/?lang="+language,
     },
     ...options,
   };
@@ -116,7 +118,7 @@ function statusdrop(ctx,root) {
     const t=catalog.labels[lang];
     captions[lang]={admin:t.admin,account:t.myAccount,tools:t.toolsLabel,logout:t.logoutLabel};
     const html=render(ctx,"statusdrop",lang,{
-      languageNote:lang==="en" ? undefined : t.fallback, suffix:"@@destination@@",route:code=>"@@locale-"+code+"@@",actions:"@@actions@@",
+      suffix:"@@destination@@",route:code=>"@@locale-"+code+"@@",actions:"@@actions@@",
       themeOptions:modes.map(mode=>el("a",{key:mode,href:"@@mode-"+mode+"@@"},t[mode])),
     }).replace(/href="@@mode-(\w+)@@"/g,'href="@@mode-$1@@"@@current-$1@@')
       .replace('<div class="kn-switch">','@@begin@@<div class="kn-switch">')

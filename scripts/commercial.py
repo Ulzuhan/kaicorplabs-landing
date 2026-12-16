@@ -197,7 +197,7 @@ class Portfolio:
                 launch = f'https://trippanel.kaicorplabs.com/demo?lang={self.lang}'
                 label = t['show.demo']
             else:
-                launch = self.apps[key]['url'] + f'/?lang={self.lang}'
+                launch = self.apps[key]['url'] + self.apps[key].get('app_path', '/') + f'?lang={self.lang}'
                 label = t['open'].replace('{name}', escape(self.apps[key]['name']))
             panels.append(f"""<article id="feature-{key}"{'' if index == 0 else ' hidden'}>
   <div class="featureCopy"><div><h2><a href="{self.url(key)}">{escape(self.apps[key]["name"])}</a></h2>

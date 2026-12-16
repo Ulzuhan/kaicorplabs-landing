@@ -25,7 +25,7 @@ for (const lang of Object.keys(langs)) {
     return [k,t[k]];
   }));
 }
-const data = {langs,labels,services:catalog.map(({slug,name,url,project_path,account_id,in_switcher})=>({slug,name,url,project_path,account_id,in_switcher}))};
+const data = {langs,labels,services:catalog.map(({slug,name,url,app_path,project_path,account_id,in_switcher})=>({slug,name,url,app_path,project_path,account_id,in_switcher}))};
 const check = process.argv.includes('--check');
 function emit(path,content) {
   if (check) {
