@@ -111,6 +111,14 @@ class Site(Portfolio):
     def url(self, key):
         return local(self.lang, self.paths[key])
 
+    def service_link(self, service):
+        if "app_path" in service:
+            return service["url"] + service["app_path"] + "?lang=" + self.lang
+        return service["url"]
+
+    def public_status(self):
+        return self.apps["statusdrop"]["url"] + "/?lang=" + self.lang
+
     def header(self, page):
         t = self.t
         links = []
@@ -123,7 +131,7 @@ class Site(Portfolio):
         account = f"{ACCOUNT}/entrar?lang={self.lang}"
         slots = {
             "lang": self.lang.upper(), "locale": self.lang, "labs": self.url("home"), "brand": self.url("home"),
-            "account": account, "status": self.apps["statusdrop"]["url"],
+            "account": account, "status": self.public_status(),
             "sections": f'<nav class="primary-nav" aria-label="{t["navigation"]}">{nav}</nav>',
             "actions": f'<div data-session><a class="sign-in" href="{account}" aria-label="{t["loginLabel"]}">{icon("user")}<span>{t["loginLabel"]}</span></a></div>',
         }
@@ -132,7 +140,7 @@ class Site(Portfolio):
             slots["selected:" + lang] = ' aria-current="page"' if lang == self.lang else ""
         for slug, service in self.apps.items():
             if service["in_switcher"]:
-                slots["app:" + slug] = escape(service["url"])
+                slots["app:" + slug] = escape(self.service_link(service))
         def fill(match):
             key = match[1]
             return t[key[6:]] if key.startswith("label:") else slots[key]
@@ -141,7 +149,7 @@ class Site(Portfolio):
     def footer(self):
         t = self.t
         services = '\n'.join(
-            f'          <li><a class="link" href="{escape(s["url"])}">{escape(s["name"])}</a></li>'
+            f'          <li><a class="link" href="{escape(self.service_link(s))}">{escape(s["name"])}</a></li>'
             for s in self.apps.values() if s["in_footer"])
         return f'''<footer class="wrap">
   <a href="{self.url("home")}">© 2026 KaiCorp Labs</a>
@@ -156,7 +164,7 @@ class Site(Portfolio):
   </details>
   <a href="{self.url("about")}">{t["about"]}</a>
   <a href="{self.url("privacy")}">{t["privacy"]}</a>
-  <a href="{self.apps['statusdrop']['url']}">{icon("statusdrop")} {t["status"]}</a>
+  <a href="{self.public_status()}">{icon("statusdrop")} {t["status"]}</a>
   <a href="{GITHUB}">{icon("github")} GitHub</a>
 </footer>'''
 
@@ -187,7 +195,7 @@ class Site(Portfolio):
     def product_actions(self, key):
         t, app = self.t, self.apps[key]
         label = t["open"].replace("{name}", escape(app["name"]))
-        url = app['url'] + (f'/?lang={self.lang}' if self.lang != 'en' else '')
+        url = self.service_link(app) if 'app_path' in app else app['url'] + (f'/?lang={self.lang}' if self.lang != 'en' else '')
         primary = (f'<a class="btn launch" href="{DEMO}?lang={self.lang}">{t["show.demo"]} {icon("arrow")}</a>'
                    if key == "trippanel" else f'<a class="btn launch" href="{url}">{label} {icon("arrow")}</a>')
         if key == "trippanel":

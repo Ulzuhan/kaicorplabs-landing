@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.7 — 2026-12-16
+
+- Open the StatusDrop dashboard from the app switcher. Keep System status on
+  the public board for visitors and signed-in users in all four languages.
+
 ## 1.6.6 — 2026-12-15
 
 - Present KaiCorp Labs as a personal open-source portfolio, with a directory

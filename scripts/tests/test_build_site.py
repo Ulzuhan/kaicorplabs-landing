@@ -135,8 +135,19 @@ class BuildSiteFitTests(unittest.TestCase):
         catalog = mod.load_catalog(ROOT)
         index = (ROOT / "landing" / "index.html").read_text(encoding="utf-8")
         for service in catalog["services"]:
-            self.assertEqual(f'<li><a href="{service["url"]}" class="kc-switcher-link">' in index, service["in_switcher"])
-            self.assertIn(f'<li><a class="link" href="{service["url"]}">{service["name"]}</a></li>', index)
+            link = "https://status.kaicorplabs.com/app?lang=en" if service["slug"] == "statusdrop" else service["url"]
+            self.assertEqual(f'<li><a href="{link}" class="kc-switcher-link">' in index, service["in_switcher"])
+            self.assertIn(f'<li><a class="link" href="{link}">{service["name"]}</a></li>', index)
+
+
+    def test_status_is_public_even_when_the_dashboard_is_listed(self):
+        for lang in ("en", "es", "fr", "de"):
+            root = ROOT / "landing" / ("" if lang == "en" else lang)
+            page = (root / "index.html").read_text()
+            self.assertIn(f'href="https://status.kaicorplabs.com/app?lang={lang}" class="kc-switcher-link"', page)
+            projects = (root / "projects/index.html").read_text()
+            self.assertIn(f'class="textLink" href="https://status.kaicorplabs.com/app?lang={lang}"', projects)
+            self.assertGreaterEqual(page.count(f'href="https://status.kaicorplabs.com/?lang={lang}"'), 2)
 
 
 class LanguageTests(unittest.TestCase):

@@ -59,6 +59,8 @@
             var u = new URL(a.href);
             if (u.pathname !== "/" && u.pathname !== "") return;
             var host = u.host.toLowerCase();
+            // StatusDrop has an explicit /app entry. Its root is always the public board.
+            if (host === "status.kaicorplabs.com") return;
             if (host.endsWith(".kaicorplabs.com") && granted.has(host)) {
               u.searchParams.set("sso", "1");
               a.href = u.toString();
