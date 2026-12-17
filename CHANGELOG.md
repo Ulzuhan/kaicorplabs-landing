@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.8 — 2026-12-17
+
+- Explain when a read counts, when access ends, what remains after a final
+  read and how the hosted service handles older backups in four languages.
+- Link to the SecretDrop section directly and correct the DocDrop backup
+  description in the catalogue, privacy notice and text summary.
+
 ## 1.6.7 — 2026-12-16
 
 - Open the StatusDrop dashboard from the app switcher. Keep System status on

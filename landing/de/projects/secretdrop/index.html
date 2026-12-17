@@ -72,7 +72,7 @@
   <section class="story-top">
     <div class="story-copy">
       <div class="identity"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span> SecretDrop <span class="tag">Gehostet</span></div>
-      <h1>Einmal lesen. <span>Dann gelöscht.</span></h1>
+      <h1>Einmal lesen. <span>Der Link verfällt.</span></h1>
       <p class="lede">Teile das WLAN-Passwort des Studios mit einem Gast. Der Link verfällt nach dem ersten Abruf oder spätestens nach 24 Stunden.</p>
       <div class="actions"><a class="btn launch" href="https://secret.kaicorplabs.com/?lang=de">SecretDrop öffnen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="#install">Selbst hosten <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#server"/></svg></a></div>
     </div>
@@ -91,11 +91,11 @@
     <div><h2>Zugang und Datenschutz</h2>
       <p><a href="/de/account/">Mit KaiCorp Account hast du Zugang zu den von uns gehosteten Tools. Wir prüfen deine erste Anfrage persönlich.</a></p>
       <details><summary>Datenschutz <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
-        <p>Dein Browser nutzt AES-256-GCM. Der Schlüssel bleibt im URL-Fragment. Der Server speichert die verschlüsselte Nachricht und den Initialisierungsvektor bis zum letzten erlaubten Abruf oder bis zum Ablauf. Es gibt kein Backup.</p><a href="/de/privacy/#secretdrop">Mehr erfahren <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
+        <p>Dein Browser verschlüsselt die Nachricht mit AES-256-GCM. Der Schlüssel steht hinter dem # im Link und wird bei der Anfrage ausgelassen. Der Server erhält die verschlüsselte Nachricht, den Initialisierungsvektor und die Nutzungsdaten. Neue Sicherungen schließen Nachrichten aus.</p><a href="/de/privacy/#secretdrop">Mehr erfahren <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Selbst betreiben</h2>
-      <p>Standardmäßig gelten insgesamt 100 MiB und 1.000 aktive Geheimnisse.</p><pre>docker pull ghcr.io/ulzuhan/secretdrop:latest</pre>
+      <p>Standardmäßig gelten insgesamt 100 MiB und 1.000 Einträge einschließlich der Daten zu aufgebrauchten Links.</p><pre>docker pull ghcr.io/ulzuhan/secretdrop:latest</pre>
       <div class="setup-links"><a href="https://github.com/Ulzuhan/secretdrop#readme">Installationsanleitung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/secretdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> Quellcode auf GitHub</a></div>
     </div>

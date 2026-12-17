@@ -72,7 +72,7 @@
   <section class="story-top">
     <div class="story-copy">
       <div class="identity"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#secretdrop"/></svg></span> SecretDrop <span class="tag">En línea</span></div>
-      <h1>Una lectura. <span>Y desaparece.</span></h1>
+      <h1>Una lectura. <span>El enlace caduca.</span></h1>
       <p class="lede">Comparte la contraseña del wifi del estudio con una visita. Elige una lectura y 24 horas de validez. El enlace caduca en cuanto se alcanza uno de los límites.</p>
       <div class="actions"><a class="btn launch" href="https://secret.kaicorplabs.com/?lang=es">Abrir SecretDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#server"/></svg></a></div>
     </div>
@@ -91,11 +91,11 @@
     <div><h2>Acceso y privacidad</h2>
       <p><a href="/es/account/">Accede a las herramientas que alojamos con KaiCorp Account. Revisamos personalmente la primera solicitud.</a></p>
       <details><summary>Privacidad <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#next"/></svg></summary>
-        <p>Tu navegador usa AES-256-GCM. La clave se queda en el fragmento de la URL. El servidor conserva el mensaje cifrado y el vector de inicialización hasta la última lectura permitida o la caducidad. No hay copias de seguridad.</p><a href="/es/privacy/#secretdrop">Más información <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
+        <p>El navegador cifra tu mensaje con AES-256-GCM. La clave va después de # en el enlace y el navegador la excluye de la petición. El servidor recibe el mensaje cifrado, el vector de inicialización y los datos de uso. Las nuevas copias excluyen los mensajes.</p><a href="/es/privacy/#secretdrop">Más información <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Instala tu propia instancia</h2>
-      <p>Los límites compartidos predeterminados son 100 MiB y 1000 secretos activos.</p><pre>docker pull ghcr.io/ulzuhan/secretdrop:latest</pre>
+      <p>Los límites compartidos por defecto son 100 MiB y 1000 registros, incluidos los de enlaces agotados.</p><pre>docker pull ghcr.io/ulzuhan/secretdrop:latest</pre>
       <div class="setup-links"><a href="https://github.com/Ulzuhan/secretdrop#readme">Guía de instalación <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/secretdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg#github"/></svg> Código en GitHub</a></div>
     </div>
