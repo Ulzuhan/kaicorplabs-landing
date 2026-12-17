@@ -6,6 +6,8 @@
   read and how the hosted service handles older backups in four languages.
 - Link to the SecretDrop section directly and correct the DocDrop backup
   description in the catalogue, privacy notice and text summary.
+- Build the site with Alpine 3.25 and its nginx package so both target
+  architectures receive the BusyBox security fix.
 
 ## 1.6.7 — 2026-12-16
 
