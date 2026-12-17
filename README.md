@@ -80,11 +80,12 @@ Run `python3 -m unittest discover -s scripts/tests` after rebuilding.
 
 ## The image
 
-`ghcr.io/ulzuhan/kaicorplabs-landing`, for `linux/amd64` and `linux/arm64`: the nginx Alpine
-base pinned by digest, Alpine's security fixes applied at build time, and this repository's
-configuration and content. Nothing else is copied in. nginx runs unprivileged, as uid 101, and
-serves plain HTTP on port 8080. The image runs the way it is deployed: every capability dropped, no
-new privileges, a read-only root filesystem and one tmpfs at `/tmp`:
+Both `linux/amd64` and `linux/arm64` images use the same pinned Alpine base.
+Each build upgrades the base packages and installs nginx from the signed
+Alpine repository. Only the nginx configuration and public files are copied
+from this repository. The process runs as uid 101 on port 8080. Test the
+deployed profile with a read-only filesystem, dropped capabilities, no new
+privileges and a single tmpfs at `/tmp`.
 
 ```sh
 docker build -t kaicorplabs-landing .

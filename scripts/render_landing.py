@@ -330,8 +330,9 @@ class Site(Portfolio):
         groups = []
         for key, app in self.apps.items():
             extra = ''
-            if key == 'trippanel':
-                extra = ''.join(f'<p>{val}</p>' for k, val in t.items() if k.startswith('trip.policy.'))
+            policy = {'trippanel': 'trip.policy.', 'secretdrop': 'secretdrop.policy.'}.get(key)
+            if policy:
+                extra = ''.join(f'<p>{val}</p>' for k, val in t.items() if k.startswith(policy))
             groups.append(f'''<details id="{key}" class="policy">
   <summary>{badge(key)} {escape(app["name"])} {icon("next")}</summary>
   <div><p>{t[key+'.data']}</p>{extra}<a href="{self.url(key)}">{t["more"]} →</a></div>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.8 — 2026-12-17
+
+- Explain when a read counts, when access ends, what remains after a final
+  read and how the hosted service handles older backups in four languages.
+- Link to the SecretDrop section directly and correct the DocDrop backup
+  description in the catalogue, privacy notice and text summary.
+- Build the site with Alpine 3.25 and its nginx package so both target
+  architectures receive the BusyBox security fix.
+
 ## 1.6.7 — 2026-12-16
 
 - Open the StatusDrop dashboard from the app switcher. Keep System status on

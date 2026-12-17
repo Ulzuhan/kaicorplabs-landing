@@ -21,6 +21,25 @@ def page(lang, path=''):
 
 
 class PortfolioTests(unittest.TestCase):
+    def test_secret_retention_is_explained_on_all_privacy_pages(self):
+        for lang in LOCALES:
+            with self.subTest(lang=lang):
+                copy = json.loads((ROOT / 'content' / f'{lang}.json').read_text(encoding='utf8'))
+                policy = page(lang, 'privacy')
+                secret = policy.split('<details id="secretdrop"', 1)[1].split('</details>', 1)[0]
+                for key in ('data', 'policy.read', 'policy.expiry', 'policy.copies', 'policy.legacy'):
+                    self.assertIn(copy['secretdrop.' + key], secret)
+                self.assertIn('14', copy['secretdrop.policy.legacy'])
+                self.assertIn('14', copy['backup.body'])
+                self.assertIn(copy['backup.body'], policy)
+                self.assertIn(copy['docdrop.data'], policy)
+                self.assertIn(copy['secretdrop.data'], page(lang, 'projects/secretdrop'))
+                self.assertIn(copy['secretdrop.self'], page(lang, 'projects/secretdrop'))
+        summary = (SITE / 'llms.txt').read_text(encoding='utf8')
+        self.assertNotIn('The file store has no backup', summary)
+        self.assertNotIn('the server holds only ciphertext', summary)
+        self.assertIn('pre-deployment backups exclude messages', summary)
+
     def test_static_routes_and_fallbacks(self):
         for lang in LOCALES:
             prefix = '/' if lang == 'en' else f'/{lang}/'
