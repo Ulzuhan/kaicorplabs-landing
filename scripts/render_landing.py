@@ -1,4 +1,5 @@
 """Static pages for the public KaiCorp site. All visitor-facing copy lives in content/."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -72,7 +73,7 @@ def badge(slug):
 
 def art(slug):
     ext = "svg" if slug in ("trippanel", "oneleft") else "webp"
-    return f'<div class="art {slug}"><img alt="" src="{ART}/{slug}-v1.{ext}"></div>'
+    return f'<div class="art {slug}"><img alt="" loading="lazy" decoding="async" fetchpriority="low" src="{ART}/{slug}-v1.{ext}"></div>'
 
 
 def mark():
@@ -449,6 +450,13 @@ class Site(Portfolio):
 
 
 def pages(root, catalog):
+    # The shared SVG is cached for a year. Version all references, including
+    # those in the prerendered header, before the fragment identifying the icon.
+    sprite = ART + '/icons-v1.svg'
+    version = hashlib.sha256((root / 'landing' / sprite[1:]).read_bytes()).hexdigest()[:8]
+    def render(key):
+        return site.render(key).replace(sprite + '#', f'{sprite}?v={version}#')
+
     expected = read_copy(root, 'en').keys()
     for lang in LANGUAGES:
         t = read_copy(root, lang)
@@ -456,7 +464,7 @@ def pages(root, catalog):
             raise ValueError(f'{lang}: translation mismatch {sorted(expected ^ t.keys())}')
         site = Site(catalog, lang, t)
         for key in site.paths:
-            text = site.render(key)
+            text = render(key)
             yield "landing" + site.url(key) + "index.html", "\n".join(line.rstrip() for line in text.split("\n"))
         if lang == "en":
-            yield "landing/404.html", site.render("404")
+            yield "landing/404.html", render("404")

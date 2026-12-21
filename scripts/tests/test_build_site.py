@@ -1,4 +1,5 @@
 """Pruebas de build-site.py, check-assets.py y guardas en session.js."""
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -129,6 +130,18 @@ class BuildSiteFitTests(unittest.TestCase):
             with self.assertRaises(mod.PaginaNoEncaja) as ctx:
                 mod.sync(troot, write=False)
             self.assertIn("landing/50x.html: está en SIN_CROMO", str(ctx.exception))
+
+    def test_oneleft_icon_has_a_fresh_cache_key_on_both_sites(self):
+        for site, folder in (("landing", "studio"), ("arveil", "kc")):
+            sprite = f"/assets/{folder}/icons-v1.svg"
+            data = (ROOT / site / sprite[1:]).read_bytes()
+            self.assertIn(b'id="oneleft"', data)
+            version = hashlib.sha256(data).hexdigest()[:8]
+            for page in (ROOT / site).rglob("*.html"):
+                html = page.read_text()
+                if 'data-product="oneleft"' in html:
+                    self.assertIn(f'{sprite}?v={version}#oneleft', html, page)
+                    self.assertNotIn(sprite + '#oneleft', html, page)
 
     def test_every_catalog_service_reaches_switcher_and_footer(self):
         mod = load_build_site()

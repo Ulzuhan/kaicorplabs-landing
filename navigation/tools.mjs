@@ -5,6 +5,7 @@ import {createElement as el} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {createHash} from "node:crypto";
 
+const iconVersion = createHash("sha256").update(readFileSync("../landing/assets/studio/icons-v1.svg")).digest("hex").slice(0,8);
 const messages = {
   en:["Settings","Signing out…","New QR","Administration","Administrator","Links","Content in English"],
   es:["Ajustes","Saliendo…","Nuevo QR","Administración","Administrador","Enlaces","Contenido en inglés"],
@@ -75,7 +76,7 @@ function render({catalog,Header}, current, language, options) {
   const props = {
     current, name:catalog.services.find(s=>s.slug===current)?.name || "Arveil",
     language,native,brandHref:"/",text:key=>t[key],
-    sprite:(current==="arveil"?"/assets":"/static")+"/kc/icons-v1.svg",
+    sprite:current==="arveil" ? "/assets/kc/icons-v1.svg?v="+iconVersion : "/static/kc/icons-v1.svg",
     entries:catalog.services.filter(s=>s.in_switcher).map(s=>({
       ...s,description:t[s.slug+".desc"],
       href:s.app_path ? (current===s.slug ? "@@dashboard@@" : s.url+s.app_path+"?lang="+language)
