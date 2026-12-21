@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0 — 2026-12-21
+
+- Introduce KaiCorp Games on the home page and in the shared navigation for Labs and Arveil in four languages.
+
 ## 1.7.2 — 2026-12-21
 
 - Keep the selected light, dark or system appearance when opening OneLeft
