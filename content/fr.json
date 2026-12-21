@@ -332,5 +332,22 @@
   "portfolio.scope": "Questions fréquentes",
   "portfolio.planTitle": "Auto-hébergement en équipe",
   "portfolio.myCode": "Mon code sur GitHub",
-  "portfolio.startPlan": "Choisissez un outil pour voir son guide ou consultez tout le catalogue."
+  "portfolio.startPlan": "Choisissez un outil pour voir son guide ou consultez tout le catalogue.",
+  "Games": "Jeux",
+  "oneleft.desc": "Bibliothèque de jeux",
+  "oneleft.first": "Tous tes jeux.",
+  "oneleft.last": "Et celui qui te manque.",
+  "oneleft.info": "Classe tes cartouches, disques et jeux numériques par console. Partage ta liste de souhaits pour aider tes proches à choisir un cadeau.",
+  "oneleft.use": "Importe ta bibliothèque Steam ou ajoute un exemplaire physique. Filtre par console pour voir les jeux que tu as et ceux qui te manquent.",
+  "oneleft.data": "Ta bibliothèque est privée par défaut. Tu choisis ce que tu publies. Les profils publics peuvent afficher les jaquettes vérifiées par IGDB. Tes photos restent privées. La recherche de jaquettes transmet les termes saisis à IGDB. Chaque assistant dispose de ses propres autorisations.",
+  "oneleft.self": "Installe OneLeft avec SQLite et OpenID Connect. Configure Steam et IGDB séparément pour les imports en ligne et la recherche de jaquettes.",
+  "show.oneleft.alt": "Bibliothèque fictive de 1 500 jeux avec un jeu en cours et des filtres par console.",
+  "show.oneleft.1": "Retrouve chaque édition",
+  "show.oneleft.1.info": "Note la plateforme, la région et le format de chaque exemplaire. Avant un achat, vérifie si tu possèdes déjà cette édition.",
+  "show.oneleft.2": "Donne des idées de cadeaux",
+  "show.oneleft.2.info": "Choisis les souhaits et les liens d’achat à publier. Tes proches peuvent faire une recherche sur ton profil sans créer de compte.",
+  "show.oneleft.3": "Connecte un assistant",
+  "show.oneleft.3.info": "Utilise MCP pour consulter ta bibliothèque ou proposer des modifications. Valide chaque changement ou autorise l’écriture directe pour une connexion de confiance.",
+  "portfolio.d_oneleft": "Classe tes jeux physiques et numériques et partage ta liste de souhaits.",
+  "oneleft.directory": "Voir les bibliothèques publiques"
 }

@@ -332,5 +332,22 @@
   "portfolio.scope": "Preguntas frecuentes",
   "portfolio.planTitle": "Alojamiento propio para equipos",
   "portfolio.myCode": "Mi código en GitHub",
-  "portfolio.startPlan": "Elige alguna herramienta para ver su guía o consulta el catálogo completo."
+  "portfolio.startPlan": "Elige alguna herramienta para ver su guía o consulta el catálogo completo.",
+  "Games": "Juegos",
+  "oneleft.desc": "Biblioteca de videojuegos",
+  "oneleft.first": "Todos tus juegos.",
+  "oneleft.last": "Y ese que te falta.",
+  "oneleft.info": "Organiza tus cartuchos, discos y juegos digitales por consola. Comparte tu lista de deseos para que tus amigos acierten con el próximo regalo.",
+  "oneleft.use": "Importa tu biblioteca de Steam o añade una copia física. Filtra por consola para saber qué tienes y qué te falta.",
+  "oneleft.data": "Tu biblioteca es privada por defecto. Tú eliges qué publicar. Los perfiles públicos pueden mostrar carátulas verificadas de IGDB. Las fotos personales siguen siendo privadas. Al buscar carátulas se envía el término de búsqueda a IGDB. Cada asistente tiene sus propios permisos.",
+  "oneleft.self": "Instala OneLeft con SQLite y OpenID Connect. Configura Steam e IGDB por separado para importar juegos en línea y buscar carátulas.",
+  "show.oneleft.alt": "Biblioteca de ejemplo con 1.500 videojuegos, una partida en curso y filtros por consola.",
+  "show.oneleft.1": "Identifica cada edición",
+  "show.oneleft.1.info": "Anota la plataforma, la región y el formato de cada copia. Antes de comprar, comprueba si ya tienes esa edición.",
+  "show.oneleft.2": "Da ideas para regalos",
+  "show.oneleft.2.info": "Publica los deseos y enlaces de compra que elijas. Tus amigos pueden buscar en tu perfil sin abrir una cuenta.",
+  "show.oneleft.3": "Conecta un asistente",
+  "show.oneleft.3.info": "Usa MCP para consultar tu biblioteca o proponer cambios. Revisa cada cambio o permite la escritura directa en una conexión de confianza.",
+  "portfolio.d_oneleft": "Organiza juegos físicos y digitales y comparte tu lista de deseos.",
+  "oneleft.directory": "Explorar bibliotecas públicas"
 }

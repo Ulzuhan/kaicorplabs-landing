@@ -332,5 +332,22 @@
   "portfolio.scope": "Common questions",
   "portfolio.planTitle": "Self-hosting for teams",
   "portfolio.myCode": "My code on GitHub",
-  "portfolio.startPlan": "Choose at least one tool to see its guide, or browse the full directory."
+  "portfolio.startPlan": "Choose at least one tool to see its guide, or browse the full directory.",
+  "Games": "Games",
+  "oneleft.desc": "Game library",
+  "oneleft.first": "All your games.",
+  "oneleft.last": "And the one you’re missing.",
+  "oneleft.info": "Keep track of cartridges, discs and digital games across consoles. Share a wish list so friends can pick a gift you’ll play.",
+  "oneleft.use": "Import your Steam library or add a physical copy. Filter by console to see which games you own and what you still want.",
+  "oneleft.data": "Your library is private by default. You choose what to publish. Public profiles can show verified IGDB covers. Personal photos stay private. Cover searches send the search term to IGDB. Connected assistants have separate permissions.",
+  "oneleft.self": "Run OneLeft with SQLite and OpenID Connect. Configure Steam and IGDB separately for online imports and cover searches.",
+  "show.oneleft.alt": "A sample OneLeft library with 1,500 games, a game in progress and filters by console.",
+  "show.oneleft.1": "Know which edition you own",
+  "show.oneleft.1.info": "Record the platform, region and format for each copy. Check your collection before buying the same edition twice.",
+  "show.oneleft.2": "Share a gift list",
+  "show.oneleft.2.info": "Publish selected wishes and shopping links. Friends can search your page without an account.",
+  "show.oneleft.3": "Connect an assistant",
+  "show.oneleft.3.info": "Use MCP to check your library or propose changes. Review each change or allow direct writes for a trusted connection.",
+  "portfolio.d_oneleft": "Organise physical and digital games and share a wish list.",
+  "oneleft.directory": "Browse public libraries"
 }

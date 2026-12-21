@@ -12,7 +12,7 @@ CASES = {
 }
 CASE_PATHS = {key: f'/workflows/{key}/' for key in CASES}
 PORTFOLIO = {'home', 'teams', 'workflows', *CASES}
-ORDER = ('docdrop', 'secretdrop', 'linkup', 'qr-forge', 'pixelforge', 'statusdrop', 'trippanel', 'tabup')
+ORDER = ('docdrop', 'secretdrop', 'linkup', 'qr-forge', 'pixelforge', 'statusdrop', 'trippanel', 'tabup', 'oneleft')
 GITHUB = "https://github.com/Ulzuhan"
 ART = "/assets/portfolio"
 STUDIO = "/assets/studio"
@@ -199,13 +199,19 @@ class Portfolio:
             else:
                 launch = self.apps[key]['url'] + self.apps[key].get('app_path', '/') + f'?lang={self.lang}'
                 label = t['open'].replace('{name}', escape(self.apps[key]['name']))
+            if key == 'oneleft':
+                example = self.apps[key]['url'] + '/?page=directory&amp;lang=' + self.lang
+                example_label = t['oneleft.directory']
+            else:
+                example = self.url(product_case(key))
+                example_label = p["look"]
             panels.append(f"""<article id="feature-{key}"{'' if index == 0 else ' hidden'}>
   <div class="featureCopy"><div><h2><a href="{self.url(key)}">{escape(self.apps[key]["name"])}</a></h2>
     <p>{p["d_"+key]}</p></div>
     <a href="{self.url('teams')}#tools={key}" class="button primary">{p["onePlan"]}{svg("right")}</a>
   </div>
   {self.showcase_frame(key, priority=index == 0)}
-  <div class="exampleLink"><a href="{self.url(product_case(key))}" class="textLink">{p["look"]} {svg("right")}</a>
+  <div class="exampleLink"><a href="{example}" class="textLink">{example_label} {svg("right")}</a>
     <div class="explore-actions">
       <a class="textLink" href="{self.url(key)}">{t["show.details"]} {svg("right")}</a>
       <a class="textLink" href="{launch}">{label} {svg("external")}</a>

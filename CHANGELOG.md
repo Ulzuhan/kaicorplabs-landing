@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 — 2026-12-21
+
+- Add OneLeft to the portfolio, app menu and deployment planner. Show a
+  fictional game library in both themes, with links to the public directory,
+  source and privacy information in all four languages.
+
 ## 1.6.8 — 2026-12-17
 
 - Explain when a read counts, when access ends, what remains after a final

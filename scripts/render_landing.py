@@ -27,6 +27,7 @@ STORY_ICONS = {
     'pixelforge': ('photo', 'split', 'download'),
     'tabup': ('receipt', 'chart', 'payment'),
     'statusdrop': ('pulse', 'clock', 'signal'),
+    'oneleft': ('inbox', 'link', 'filter'),
 }
 
 
@@ -70,7 +71,7 @@ def badge(slug):
 
 
 def art(slug):
-    ext = "svg" if slug == "trippanel" else "webp"
+    ext = "svg" if slug in ("trippanel", "oneleft") else "webp"
     return f'<div class="art {slug}"><img alt="" src="{ART}/{slug}-v1.{ext}"></div>'
 
 
@@ -211,6 +212,8 @@ class Site(Portfolio):
             f'<a class="back" href="{self.url(case)}">{icon("flow")} {self.copy[case+"H"]}</a>'
             for case, tools in CASES.items() if key in tools
         )
+        if key == 'oneleft':
+            related = f'<a class="back" href="{app["url"]}/?page=directory&amp;lang={self.lang}">{t["oneleft.directory"]} {icon("arrow")}</a>'
         public = app.get('access') == 'public'
         status = t['public'] if public else t['hosted']
         if app['status'] == 'preview':
@@ -258,7 +261,7 @@ class Site(Portfolio):
 
     def tools(self):
         t = self.t
-        groups = ['All', 'Share', 'Create', 'Travel', 'Monitor']
+        groups = ['All', 'Share', 'Create', 'Travel', 'Monitor', 'Games']
         filters = ''.join(f'<button type="button" data-filter="{g}" aria-pressed="{str(g=="All").lower()}">{t[g]}</button>'
                           for g in groups)
         items = []

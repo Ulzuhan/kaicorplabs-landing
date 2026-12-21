@@ -135,7 +135,7 @@ class BuildSiteFitTests(unittest.TestCase):
         catalog = mod.load_catalog(ROOT)
         index = (ROOT / "landing" / "index.html").read_text(encoding="utf-8")
         for service in catalog["services"]:
-            link = "https://status.kaicorplabs.com/app?lang=en" if service["slug"] == "statusdrop" else service["url"]
+            link = service["url"] + (service["app_path"] + "?lang=en" if "app_path" in service else "")
             self.assertEqual(f'<li><a href="{link}" class="kc-switcher-link">' in index, service["in_switcher"])
             self.assertIn(f'<li><a class="link" href="{link}">{service["name"]}</a></li>', index)
 
@@ -212,12 +212,12 @@ class LanguageTests(unittest.TestCase):
 
 
     def test_showcase_images_and_entry_points_are_localized(self):
-        products = ("trippanel", "docdrop", "qr-forge", "secretdrop", "linkup", "pixelforge", "tabup", "statusdrop")
+        products = ("trippanel", "docdrop", "qr-forge", "secretdrop", "linkup", "pixelforge", "tabup", "statusdrop", "oneleft")
         for lang in ("en", "es", "fr", "de"):
             prefix = "" if lang == "en" else lang + "/"
             base = ROOT / "landing" / prefix / "projects"
             page = (base / "index.html").read_text()
-            self.assertEqual(page.count('data-category="'), 8)
+            self.assertEqual(page.count('data-category="'), len(products))
             for key in ("tools", *products):
                 html = page if key == "tools" else (base / key / "index.html").read_text()
                 card = f"assets/showcase/social-{key}-{lang}-v1.jpg"
@@ -246,6 +246,10 @@ class LanguageTests(unittest.TestCase):
                     self.assertIn(f'href="/{prefix}privacy/#{key}"', html)
                     self.assertIn(f'href="/{prefix}for-teams/"', html)
                     self.assertIn(f'href="https://github.com/Ulzuhan/{key}#readme"', html)
+                    if key == "oneleft":
+                        self.assertIn(f'href="https://oneleft.kaicorplabs.com/?lang={lang}"', html)
+                        self.assertIn(f'/?page=directory&amp;lang={lang}"', html)
+                        self.assertIn('data-category="Games"', page)
                     if key == "trippanel":
                         self.assertIn(f'/demo?lang={lang}"', html)
 
