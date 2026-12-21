@@ -332,5 +332,22 @@
   "portfolio.scope": "Häufige Fragen",
   "portfolio.planTitle": "Selfhosting für Teams",
   "portfolio.myCode": "Mein Code auf GitHub",
-  "portfolio.startPlan": "Wähle ein Tool für die Anleitung oder stöbere im gesamten Katalog."
+  "portfolio.startPlan": "Wähle ein Tool für die Anleitung oder stöbere im gesamten Katalog.",
+  "Games": "Spiele",
+  "oneleft.desc": "Spielesammlung",
+  "oneleft.first": "Alle deine Spiele.",
+  "oneleft.last": "Und das eine, das dir fehlt.",
+  "oneleft.info": "Sortiere Module, Discs und digitale Spiele nach Konsole. Teile deinen Wunschzettel, damit deine Freunde das passende Geschenk finden.",
+  "oneleft.use": "Importiere deine Steam-Bibliothek oder füge ein physisches Exemplar hinzu. Filtere nach Konsole und sieh nach, welche Spiele dir noch fehlen.",
+  "oneleft.data": "Deine Sammlung ist standardmäßig privat. Du entscheidest, was du veröffentlichst. Öffentliche Profile können verifizierte IGDB-Cover zeigen. Persönliche Fotos bleiben privat. Bei der Coversuche erhält IGDB den Suchbegriff. Jeder Assistent hat eigene Berechtigungen.",
+  "oneleft.self": "Betreibe OneLeft mit SQLite und OpenID Connect. Richte Steam und IGDB für den Online-Import und die Coversuche separat ein.",
+  "show.oneleft.alt": "Beispielbibliothek mit 1.500 Spielen, einem laufenden Spiel und Konsolenfiltern.",
+  "show.oneleft.1": "Behalte jede Ausgabe im Blick",
+  "show.oneleft.1.info": "Erfasse Plattform, Region und Format für jedes Exemplar. Prüfe vor dem Kauf, ob du diese Ausgabe schon hast.",
+  "show.oneleft.2": "Teile Geschenkideen",
+  "show.oneleft.2.info": "Veröffentliche ausgewählte Wünsche und Kauflinks. Freunde können dein Profil ohne Konto durchsuchen.",
+  "show.oneleft.3": "Verbinde einen Assistenten",
+  "show.oneleft.3.info": "Mit MCP kannst du deine Sammlung abfragen oder Änderungen vorschlagen lassen. Prüfe jede Änderung oder erlaube einer vertrauenswürdigen Verbindung direkten Schreibzugriff.",
+  "portfolio.d_oneleft": "Organisiere physische und digitale Spiele und teile deinen Wunschzettel.",
+  "oneleft.directory": "Öffentliche Sammlungen ansehen"
 }

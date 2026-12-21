@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190">
+  <defs>
+    <linearGradient id="shine" x2=".3" y2="1">
+      <stop stop-color="#fff4bb"/><stop offset=".42" stop-color="#ffab57"/><stop offset="1" stop-color="#f25d25"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(58 18) rotate(-9 82 80) scale(4)">
+    <g transform="translate(0 1.6)" color="#b34520">
+  <g fill="currentColor">
+    <rect x="3" y="3" width="15" height="15" rx="4"/>
+    <rect x="3" y="22" width="15" height="15" rx="4" opacity=".56"/>
+    <rect x="22" y="22" width="15" height="15" rx="4" opacity=".8"/>
+  </g>
+  <path fill="currentColor" d="M29.5 2 32 8 38 10.5 32 13 29.5 19 27 13 21 10.5 27 8Z"/>
+    </g>
+    <g fill="url(#shine)">
+  <g >
+    <rect x="3" y="3" width="15" height="15" rx="4"/>
+    <rect x="3" y="22" width="15" height="15" rx="4" opacity=".56"/>
+    <rect x="22" y="22" width="15" height="15" rx="4" opacity=".8"/>
+  </g>
+  <path  d="M29.5 2 32 8 38 10.5 32 13 29.5 19 27 13 21 10.5 27 8Z"/>
+    </g>
+  </g>
+</svg>

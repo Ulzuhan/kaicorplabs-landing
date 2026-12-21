@@ -115,6 +115,21 @@
       "category": "Monitor",
       "access": "public",
       "account_id": "statusdrop"
+    },
+    {
+      "slug": "oneleft",
+      "name": "OneLeft",
+      "host": "oneleft.kaicorplabs.com",
+      "url": "https://oneleft.kaicorplabs.com",
+      "app_path": "/",
+      "desc": "Game library",
+      "status": "live",
+      "in_switcher": true,
+      "in_footer": true,
+      "project_path": "/projects/oneleft/",
+      "shot_version": "v1",
+      "category": "Games",
+      "account_id": "oneleft"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 > Open source. In your hands.
 
-KaiCorp Labs is an independent portfolio of open-source software for file sharing, links, images, group travel and service monitoring.
+KaiCorp Labs is an independent portfolio of open-source software for file sharing, links, images, group travel, game collections and service monitoring.
 Use our hosted tools with KaiCorp Account or deploy your own copy. We review the first request personally.
 The public site is available in [English](https://kaicorplabs.com/), [Spanish](https://kaicorplabs.com/es/),
 [French](https://kaicorplabs.com/fr/) and [German](https://kaicorplabs.com/de/).
@@ -17,6 +17,8 @@ The public site is available in [English](https://kaicorplabs.com/), [Spanish](h
 - [LinkUp](https://kaicorplabs.com/projects/linkup/): Short links that strip tracking parameters from the destination —`utm_*`, `fbclid`, `gclid`— while keeping the ones the page needs to work. No visitor IP address is ever read, no cookie is set for visitors, and counters are aggregate: total clicks and when the last one was. The User-Agent is inspected in flight when a link has per-device destinations and is never stored. One static Go binary over SQLite. Source: https://github.com/Ulzuhan/linkup — image: ghcr.io/ulzuhan/linkup
 
 - [StatusDrop](https://kaicorplabs.com/projects/statusdrop/) publishes service status and incident updates. The [public status page](https://status.kaicorplabs.com/) needs no account. Source code is available at https://github.com/Ulzuhan/statusdrop.
+
+- [OneLeft](https://kaicorplabs.com/projects/oneleft/): Organise physical and digital games, import a Steam library, track console exclusives and share selected wishes. Libraries are private by default. Browse [public profiles](https://oneleft.kaicorplabs.com/?page=directory) without an account. Connect assistants via MCP using OAuth or a personal token. [Source](https://github.com/Ulzuhan/oneleft) · [MCP guide](https://github.com/Ulzuhan/oneleft/blob/main/docs/MCP.md).
 
 ## In preview
 
