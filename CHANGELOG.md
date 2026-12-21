@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 — 2026-12-21
+
+- Version the icon sprite by content so cached pages can show the OneLeft
+  mark. Give the active preview priority over the catalogue tiles.
+
 ## 1.7.0 — 2026-12-21
 
 - Add OneLeft to the portfolio, app menu and deployment planner. Show a
