@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2 — 2026-12-21
+
+- Keep the selected light, dark or system appearance when opening OneLeft
+  from Arveil. Generate the matching theme slot for StatusDrop.
+
 ## 1.7.1 — 2026-12-21
 
 - Version the icon sprite by content so cached pages can show the OneLeft

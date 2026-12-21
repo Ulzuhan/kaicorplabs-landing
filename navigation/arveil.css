@@ -1,5 +1,10 @@
 html:has(input[name="kn-mode"][value="dark"]:checked) {color-scheme:dark}
 html:has(input[name="kn-mode"][value="light"]:checked) {color-scheme:light}
+/* Keep one native, copyable link in the tab order. System is the fallback. */
+.kn .kn-pop a[data-kn-for-theme]:not([data-kn-for-theme="system"]),
+html:has(input[name="kn-mode"]:not([value="system"]):checked) .kn .kn-pop a[data-kn-for-theme="system"] {display:none}
+html:has(input[name="kn-mode"][value="light"]:checked) .kn .kn-pop a[data-kn-for-theme="light"],
+html:has(input[name="kn-mode"][value="dark"]:checked) .kn .kn-pop a[data-kn-for-theme="dark"] {display:flex}
 .kn .kn-brand img {border-radius:8px}
 .kn .kn-mid nav a {text-decoration:none}
 .kn .kn-local nav {font-size:14px}

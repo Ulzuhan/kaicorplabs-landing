@@ -76,12 +76,19 @@ function render({catalog,Header}, current, language, options) {
   const props = {
     current, name:catalog.services.find(s=>s.slug===current)?.name || "Arveil",
     language,native,brandHref:"/",text:key=>t[key],
-    sprite:current==="arveil" ? "/assets/kc/icons-v1.svg?v="+iconVersion : "/static/kc/icons-v1.svg",
-    entries:catalog.services.filter(s=>s.in_switcher).map(s=>({
-      ...s,description:t[s.slug+".desc"],
-      href:s.app_path ? (current===s.slug ? "@@dashboard@@" : s.url+s.app_path+"?lang="+language)
-        : current===s.slug ? "/" : s.url+options.suffix,
-    })),
+    sprite:current==="arveil" ? "/assets/kc/icons-v1.svg?v="+iconVersion :
+      "/static/kc/icons-v1.svg"+(current==="statusdrop" ? "?v="+iconVersion : ""),
+    entries:catalog.services.filter(s=>s.in_switcher).map(s=>{
+      const href=s.app_path ? (current===s.slug ? "@@dashboard@@" : s.url+s.app_path+"?lang="+language)
+        : current===s.slug ? "/" : s.url+options.suffix;
+      const entry={...s,description:t[s.slug+".desc"],href};
+      // OneLeft accepts presentation hints, never the generic SSO suffix.
+      if(s.slug==="oneleft" && current==="statusdrop")entry.href+="&kc_theme=@@oneleft-theme@@";
+      if(s.slug==="oneleft" && current==="arveil"){
+        entry.themeLinks=modes.map(mode=>({mode,href:href+"&kc_theme="+mode}));
+      }
+      return entry;
+    }),
     languages:locales.map(code=>({code,name:catalog.langs[code],href:options.route(code)})),
     links:{
       labs:"https://kaicorplabs.com"+prefix(language),
