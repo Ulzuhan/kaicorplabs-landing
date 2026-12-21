@@ -107,6 +107,7 @@ class Site(Portfolio):
         self.lang = lang
         self.t = text
         self.apps = {s["slug"]: s for s in catalog["services"]}
+        self.public_links = catalog["public_links"]
         self.base = catalog["base_url"]
         self.paths = {**PAGES, **CASE_PATHS, **{k: s["project_path"] for k, s in self.apps.items()}}
 
@@ -128,6 +129,7 @@ class Site(Portfolio):
             current = ' aria-current="page"' if page == key else (
                 ' aria-current="true"' if (key == "tools" and page in self.apps) or (key == "workflows" and page in CASES) else '')
             links.append(f'<a href="{self.url(key)}"{current}>{t[key]}</a>')
+        links.insert(1, f'<a href="https://games.kaicorplabs.com/?lang={self.lang}">Games</a>')
         nav = '\n      '.join(links)
         path = self.paths.get(page, "/")
         account = f"{ACCOUNT}/entrar?lang={self.lang}"
@@ -143,6 +145,8 @@ class Site(Portfolio):
         for slug, service in self.apps.items():
             if service["in_switcher"]:
                 slots["app:" + slug] = escape(self.service_link(service))
+        for service in self.public_links:
+            slots["app:" + service["slug"]] = escape(self.service_link(service))
         def fill(match):
             key = match[1]
             return t[key[6:]] if key.startswith("label:") else slots[key]

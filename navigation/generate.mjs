@@ -7,7 +7,8 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Header} from './build/Header.js';
 
 const read = path => readFileSync(path,'utf8');
-const catalog = JSON.parse(read('../catalog.json')).services;
+const {services,public_links} = JSON.parse(read('../catalog.json'));
+const catalog = [...services,...public_links];
 const items = catalog.filter(s=>s.in_switcher);
 const langs = {en:'English',es:'Español',fr:'Français',de:'Deutsch'};
 const keys = ['apps','navigation','language','applications','close','myAccount','statusShort','appearance',

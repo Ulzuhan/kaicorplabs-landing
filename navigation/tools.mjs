@@ -83,8 +83,8 @@ function render({catalog,Header}, current, language, options) {
         : current===s.slug ? "/" : s.url+options.suffix;
       const entry={...s,description:t[s.slug+".desc"],href};
       // OneLeft accepts presentation hints, never the generic SSO suffix.
-      if(s.slug==="oneleft" && current==="statusdrop")entry.href+="&kc_theme=@@oneleft-theme@@";
-      if(s.slug==="oneleft" && current==="arveil"){
+      if(["oneleft","games"].includes(s.slug) && current==="statusdrop")entry.href+="&kc_theme=@@oneleft-theme@@";
+      if(["oneleft","games"].includes(s.slug) && current==="arveil"){
         entry.themeLinks=modes.map(mode=>({mode,href:href+"&kc_theme="+mode}));
       }
       return entry;

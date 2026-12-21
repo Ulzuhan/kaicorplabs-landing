@@ -76,6 +76,14 @@ class Portfolio:
         return (f'<span class="product" data-id="{key}"><span class="p-icon">{svg(key)}</span>'
                 f'{name}</span>')
 
+    def game_covers(self):
+        titles = (("ashes", "Ashes of Ardenia"), ("sakura", "Sakura Avenue"), ("abismo", "Abismo 64"))
+        return "".join(
+            f'<a href="https://games.kaicorplabs.com/g/{key}/?lang={self.lang}">'
+            f'<img loading="lazy" alt="" src="/assets/games/{key}.webp"><span>{title}</span></a>'
+            for key, title in titles
+        )
+
     def home(self):
         t, p = self.t, self.copy
         links = ''.join(f'<a href="{self.url(k)}">{self.product_label(k)}</a>' for k in ORDER)
@@ -98,6 +106,13 @@ class Portfolio:
 </section>
 <nav class="rack" id="services" aria-label="{t["tools"]}"><div class="container">{links}</div></nav>
 {self.case_section()}
+<section class="arcade" aria-labelledby="games-title"><div class="container">
+  <div><p class="kicker">KaiCorp Games</p><h2 id="games-title">{t["games.head"]}</h2>
+    <p class="lead">{t["games.copy"]}</p>
+    <a class="button primary" href="https://games.kaicorplabs.com/?lang={self.lang}">{t["games.cta"]} {svg("right")}</a>
+  </div>
+  <div class="shelves">{self.game_covers()}</div>
+</div></section>
 <section class="bridge" id="ways"><div class="container">
   <div><p class="kicker">{t["teams"]}</p><h2>{p["bridgeH"]}</h2><p class="lead">{p["bridgeD"]}</p>
     <div class="choices"><a href="{self.url('teams')}" class="button primary">{t["deploy"]} {svg("right")}</a>

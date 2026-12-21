@@ -131,5 +131,15 @@
       "category": "Games",
       "account_id": "oneleft"
     }
+  ],
+  "public_links": [
+    {
+      "slug": "games",
+      "name": "Games",
+      "url": "https://games.kaicorplabs.com",
+      "app_path": "/",
+      "account_id": "games",
+      "in_switcher": true
+    }
   ]
 }
