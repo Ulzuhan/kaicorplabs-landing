@@ -164,6 +164,18 @@ class BuildSiteFitTests(unittest.TestCase):
 
 
 class LanguageTests(unittest.TestCase):
+    def test_arveil_oneleft_native_appearance(self):
+        for lang in ("en", "es", "fr", "de"):
+            root = ROOT / "arveil" / ("" if lang == "en" else lang)
+            for path in ("", "instalar", "privacidad") if lang == "es" else ("", "install", "privacy"):
+                page = (root / path / "index.html").read_text(encoding="utf-8")
+                menu = page.split('id="kc-app-switcher"', 1)[1].split("</nav>", 1)[0]
+                self.assertEqual(menu.count("<li>"), 9)
+                for mode in ("system", "light", "dark"):
+                    expected = (f'href="https://oneleft.kaicorplabs.com/?lang={lang}&amp;kc_theme={mode}" '
+                                f'class="kc-switcher-link" data-kn-for-theme="{mode}"')
+                    self.assertEqual(menu.count(expected), 1, (lang, path, mode))
+
     def test_account_links_preserve_language_and_return_destination(self):
         account = "https://account.kaicorplabs.com"
         for lang in ("en", "es", "fr", "de"):
