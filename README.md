@@ -134,3 +134,17 @@ run. `release/deploy.json` tells the deployment whether a release can roll out b
 
 When a new Arveil client release is announced, `nginx/arveil/descargas.conf`,
 `arveil/updates/clients-beta.json` and the `/download` rows of `tests/rules.tsv` change together.
+
+The Arveil client release maintainer renews the signed announcement using the
+[client release process](https://github.com/Ulzuhan/arveil/blob/main/docs/CLIENT_UPDATES.md).
+Keep the original signed bytes. In `navigation/`, run `npm ci` and
+`npm run check:feed` before generating the pages with `npm run build`. CI checks
+the previous signed sequence on changes and requires more than seven days
+before expiration. An unchanged announcement near or past its expiry gives a
+warning on unrelated changes. Manual CI runs check freshness unconditionally.
+
+The public verification key comes from the pinned build documented in
+`navigation/arveil/feed.mjs`. Coordinate key changes with installed clients.
+After publication compare the served bytes to the approved announcement and
+check for updates from a beta installation. Keep the renewal issue open until
+both checks pass.

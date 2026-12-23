@@ -1,4 +1,5 @@
 // Static Arveil pages. Only the three app links load the local handoff script.
+import {announcement} from "./feed.mjs";
 import {createHash} from "node:crypto";
 
 const origin = "https://arveil.kaicorplabs.com";
@@ -22,13 +23,12 @@ function icon(name) {
 
 // Use the checked-in release metadata, never a request from the visitor's browser.
 function downloads(read) {
-  const envelope = JSON.parse(read("../arveil/updates/clients-beta.json"));
-  const {platforms} = JSON.parse(Buffer.from(envelope.payload,"base64url"));
+  const {platforms,expires} = announcement(read("../arveil/updates/clients-beta.json"));
   const routes = read("../nginx/arveil/descargas.conf");
   const notes = platforms["android-arm64"].notes_url;
   const tag = notes.match(/\/clients-v([\d.]+)-beta\.(\d+)$/);
   if (!tag || !routes.includes("/download/notes { return 302 "+notes+";")) throw Error("Unexpected Arveil release");
-  const result = {version:`v${tag[1]} · Beta ${tag[2]}`};
+  const result = {expires,version:`v${tag[1]} · Beta ${tag[2]}`};
   for (const name of ["android","macos"]) {
     const item = platforms[name+"-arm64"];
     if (!routes.includes(`/download/${name} { return 302 ${item.url};`) || item.notes_url !== notes ||
@@ -98,6 +98,7 @@ function home({code,t,ids,guide,privacy,docs,release}) {
       ${card("android","Android","apk","play")}
       ${card("macos","macOS","zip","apple")}
     </div>
+    <p class="support">${t.betaWindow.replace("{date}",'<time datetime="'+release.expires+'">'+release.expires.slice(0,16).replace("T"," ")+' UTC</time>')}</p>
     <p class="support" id="${ids.not}">${t.languages}</p>
   </div>
 </section>

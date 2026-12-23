@@ -12,6 +12,7 @@
   "limits": "Einschränkungen",
   "screens": "Arveil auf Mac und Android, hier auf Spanisch.",
   "download": "Wähle deine Plattform",
+  "betaWindow": "Die App kann diese Beta-Aktualisierung bis zum {date} prüfen. Lies danach vor dem Download die Versionshinweise.",
   "notes": "Versionshinweise",
   "android": "Ab Android 7.0 · ARM64",
   "macos": "Ab macOS 12 · Apple Silicon",

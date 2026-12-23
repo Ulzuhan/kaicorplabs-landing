@@ -12,6 +12,7 @@
   "limits": "Voir les limites",
   "screens": "Arveil sur Mac et Android, en espagnol.",
   "download": "Choisissez votre plateforme",
+  "betaWindow": "L’application peut consulter cette annonce de mise à jour bêta jusqu’au {date}. Après cette date, consultez les notes de version avant le téléchargement.",
   "notes": "Notes de version",
   "android": "Android 7.0 ou version ultérieure · ARM64",
   "macos": "macOS 12 ou version ultérieure · Apple silicon",

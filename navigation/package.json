@@ -1,11 +1,13 @@
 {
   "name": "@kaicorp/navigation",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc nav.ts --module esnext --moduleDetection legacy --target es2022 --outDir build --strict --skipLibCheck && tsc Header.tsx --jsx react-jsx --target es2022 --module nodenext --outDir build --strict --skipLibCheck && node generate.mjs",
-    "check": "npm run build -- --check"
+    "check": "npm run build -- --check",
+    "check:feed": "node arveil/feed.mjs",
+    "test": "npm run check -- --runtime-only && node --test *.test.mjs"
   },
   "dependencies": {"react": "19.3.1", "react-dom": "19.3.1"},
   "devDependencies": {"@types/react": "^19", "typescript": "^6.0.3"}

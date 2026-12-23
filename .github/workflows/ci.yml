@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       # The rollback pair resolver, with synthetic tags, runs and attestations: the normal case,
       # the first release (bootstrap) and everything that must not pass as either.
@@ -40,6 +41,28 @@ jobs:
       # to the configuration without its rules fails here, before any image is built.
       - name: The rules table covers the configuration
         run: bash scripts/check-rules.sh --coverage tests/rules.tsv nginx
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Shared navigation and product controls
+        working-directory: navigation
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
+      - name: Check Arveil beta sequence and expiry against the previous announcement
+        working-directory: navigation
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE" && "$BASE" != "0000000000000000000000000000000000000000" ]]; then
+            git show "$BASE:arveil/updates/clients-beta.json" > "$RUNNER_TEMP/previous-beta.json"
+            npm run check:feed -- "$RUNNER_TEMP/previous-beta.json"
+          else
+            npm run check:feed
+          fi
 
       - name: Versioned assets and inline-style policy
         run: |

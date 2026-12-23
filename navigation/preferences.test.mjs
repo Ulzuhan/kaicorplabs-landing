@@ -1,11 +1,12 @@
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
+import {linkupBootstrap} from "./tools.mjs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 
 // Exercise the actual generated bootstrap without contacting a hosted domain.
 const source = readFileSync(new URL("../landing/assets/nav.js", import.meta.url), "utf8");
-function open(href, cookies, {language="en", host, dark=false, stored=null}={}) {
+function open(href, cookies, {language="en", host, dark=false, stored=null, script=source}={}) {
   const location = new URL(href);
   const root = {lang:language, dataset:{kcHost:host}, classList:{toggle(){}}, style:{}};
   const local = new Map([["color-scheme", stored]]);
@@ -23,7 +24,7 @@ function open(href, cookies, {language="en", host, dark=false, stored=null}={}) 
   };
   const history={replaceState(_,__,url){location.href=url}};
   location.replace=path=>{location.href=new URL(path,location).href};
-  runInNewContext(source,{
+  runInNewContext(script,{
     location,URL,document,history,window:{addEventListener(){}}, CustomEvent,
     matchMedia:()=>media,localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v)}
   });
@@ -74,4 +75,21 @@ test("self-hosted sites, lookalike hosts and private links",()=>{
   const privatePage=open(href,jar,{host:"secretdrop"});
   assert.equal(privatePage.location.href,href);
   assert.deepEqual(privatePage.writes,[]);
+});
+
+test("LinkUp settings keep their explicit language without affecting private links",()=>{
+  const linkup=linkupBootstrap(source);
+  for (const lang of ["en","es","de","fr"]) {
+    const jar=new Map();
+    const settings="https://link.kaicorplabs.com/settings?lang="+lang;
+    const page=open(settings,jar,{host:"linkup",script:linkup});
+    assert.equal(jar.get("kc_ui_lang"),lang);
+    assert.equal(page.location.href,settings);
+    for (const path of ["/settings?lang=zh","/other?lang=es","/settings/other?lang=es"]) {
+      const other=open("https://link.kaicorplabs.com"+path,jar,{host:"linkup",script:linkup});
+      assert.deepEqual(other.writes,[]);
+    }
+    assert.deepEqual(open("https://docdrop.kaicorplabs.com/settings?lang=fr",jar,{host:"docdrop"}).writes,[]);
+  }
+  assert.throws(()=>linkupBootstrap(""),/language route/);
 });
