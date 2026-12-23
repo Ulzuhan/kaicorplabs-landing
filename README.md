@@ -35,8 +35,8 @@ The Arveil host has its own pages and styles. Edit copy and templates under `nav
 
 ## Product showcases
 
-All eight product pages use the same screenshot viewer and layout under
-`landing/assets/showcase/`. The directory selector uses all eight tools
+All nine product pages use the same screenshot viewer and layout under
+`landing/assets/showcase/`. The directory selector uses all nine tools
 from the catalog. For a new product, add its `STORY_ICONS` entry, artwork,
 localized copy, position in `ORDER` and at least one use case in `CASES`.
 Keep the regular links and the full directory usable without JavaScript.

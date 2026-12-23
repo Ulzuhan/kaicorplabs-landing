@@ -237,6 +237,21 @@ class LanguageTests(unittest.TestCase):
                 self.assertNotRegex(html, r'/assets/studio/k-(front|middle|back)-')
 
 
+    def test_directory_and_trip_preview_load_the_visible_theme(self):
+        for prefix in ("", "es/", "fr/", "de/"):
+            for suffix in ("", "trippanel/"):
+                path = ROOT / "landing" / prefix / "projects" / suffix / "index.html"
+                with self.subTest(page=path.relative_to(ROOT)):
+                    html = path.read_text()
+                    self.assertIn('href="/assets/showcase/preview-v1.css"', html)
+                    previews = [img.partition(">")[0] for img in html.split("<img ")[1:]
+                                if 'src="/assets/showcase/trippanel-' in img.partition(">")[0]]
+                    self.assertEqual(len(previews), 2)
+                    for img in previews:
+                        self.assertIn('loading="lazy"', img)
+                        self.assertIn('fetchpriority="high"', img)
+                        self.assertIn('width="1440" height="966"', img)
+
     def test_showcase_images_and_entry_points_are_localized(self):
         products = ("trippanel", "docdrop", "qr-forge", "secretdrop", "linkup", "pixelforge", "tabup", "statusdrop", "oneleft")
         for lang in ("en", "es", "fr", "de"):
