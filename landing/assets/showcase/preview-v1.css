@@ -1,0 +1,23 @@
+/* Reserve the actual grid while the product buttons are being wired up. */
+@media (scripting: enabled) {
+  .commercial .items.switch-products[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+}
+
+/* Without scripting the full directory remains available below the preview. */
+@media (scripting: none) {
+  .commercial .catalogGrid > .feature {
+    grid-column: 1 / -1;
+    width: min(100%, 880px);
+    justify-self: center;
+  }
+}
+
+/* On narrow screens the frame is only a thin border around the screenshot. */
+@media (max-width: 775px) {
+  .trippanel .scenery::before {
+    background: linear-gradient(135deg, #1f5366, #137c8b 38%, #58abaa 66%, #173659);
+  }
+}

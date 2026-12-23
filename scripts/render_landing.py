@@ -182,7 +182,12 @@ class Site(Portfolio):
         images = []
         for mode in ('dark', 'light'):
             src = f"{SHOW_ASSETS}/{key}-{self.lang}-{mode}-v1.webp"
-            eager = 'fetchpriority="high"' if priority and mode == 'dark' else 'loading="lazy"'
+            # On the directory and TripPanel pages, let layout choose the
+            # visible theme before giving that screenshot high priority.
+            if priority and key == "trippanel":
+                eager = 'loading="lazy" fetchpriority="high"'
+            else:
+                eager = 'fetchpriority="high"' if priority and mode == 'dark' else 'loading="lazy"'
             images.append(f'''<a class="capture capture-{mode}" href="{src}" aria-label="{t["show.zoom"]} · {bar}">
           <span class="chrome" aria-hidden="true"><i></i>{bar}{glyph("expand")}</span>
           <img width="1440" height="966" {eager} src="{src}" alt="{caption}">
@@ -379,6 +384,8 @@ class Site(Portfolio):
         if showcase:
             extra = ('<link rel="stylesheet" href="/assets/showcase/showcase-v1.css">\n'
                      '<script defer src="/assets/showcase/showcase-v1.js"></script>')
+            if key in ("tools", "trippanel"):
+                extra += '\n<link rel="stylesheet" href="/assets/showcase/preview-v1.css">'
             if key in ("secretdrop", "linkup", "tabup", "pixelforge", "statusdrop"):
                 extra += '\n<link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">'
             image = f"{self.base}{SHOW_ASSETS}/social-{key}-{self.lang}-v1.jpg"
