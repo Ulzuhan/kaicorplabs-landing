@@ -12,6 +12,7 @@
   "limits": "Ver límites",
   "screens": "Arveil en Mac y Android con una conversación de ejemplo.",
   "download": "Elige tu plataforma",
+  "betaWindow": "La app puede consultar este anuncio de actualización beta hasta el {date}. Después de esa fecha, revisa las notas de la versión antes de descargarla.",
   "notes": "Notas de la versión",
   "android": "Android 7.0 o posterior · ARM64",
   "macos": "macOS 12 o posterior · Apple silicon",

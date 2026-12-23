@@ -16,6 +16,15 @@ const fields = ["settings","leaving","newQR","admin","administrator","links","fa
 const fonts = `@font-face{font-family:"Sofia Sans";src:url("./sofia-sans-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Space Grotesk";src:url("./spacegrotesk-700.woff2") format("woff2");font-weight:700;font-display:swap}
 `;
+// LinkUp accepts an explicit language in Settings as well as on the
+// dashboard. Keep that route out of other products and the theme logic.
+// Fail the build if the source changes instead of dropping the adapter.
+export function linkupBootstrap(js) {
+  const slot = '(publicRoot ||';
+  if (js.split(slot).length !== 2) throw Error("Missing or ambiguous language route in nav.js");
+  return js.replace(slot, slot + ' host === "linkup" && url.pathname === "/settings" ||');
+}
+
 export function tools({emit, read, data, css, js, Header}) {
   const targets = JSON.parse(process.env.KC_TOOLS || "{}");
   const labels = {};
@@ -35,7 +44,7 @@ export function tools({emit, read, data, css, js, Header}) {
     // Products can own localized adapters, templates and catalog extensions.
     // A runtime patch must not replace those with the original scaffold.
     if(process.argv.includes("--runtime-only") && slug==="linkup") {
-      emit(resolve(root,"internal/web/static/js/theme.js"),js);
+      emit(resolve(root,"internal/web/static/js/theme.js"),linkupBootstrap(js));
       const p=resolve(root,"internal/web/templates/navigation.html");
       const version=JSON.parse(read("package.json")).version;
       emit(p,read(p).replace(/data-kc-version="[^"]+"/,'data-kc-version="'+version+'"'));
@@ -60,7 +69,11 @@ export function tools({emit, read, data, css, js, Header}) {
       if(trip) emit(out+"/nav.ts",read("nav.ts"));
       else emit(out+"/nav.js",js);
       assets(trip?resolve(root,"web/kc"):out,read("tools.css"));
-    } else if(slug==="statusdrop") statusdrop(ctx,root);
+    } else if(slug==="statusdrop") {
+      // Native menu, no client runtime. Its localized fragments belong
+      // to the site/catalogue refresh, not a script update.
+      if (!process.argv.includes("--runtime-only")) statusdrop(ctx,root);
+    }
     else if(slug==="linkup") linkup(ctx,root);
     else throw Error("Unsupported navigation target "+slug);
   }
@@ -105,7 +118,7 @@ function linkup(ctx,root) {
   const {assets,emit,read,js,catalog}=ctx;
   const out=resolve(root,"internal/web");
   assets(out+"/static/kc",read("tools.css"));
-  emit(out+"/static/js/theme.js",js);
+  emit(out+"/static/js/theme.js",linkupBootstrap(js));
   emit(out+"/static/kc/locale.js",read("linkup.js").replace("/* catalog */ {}",JSON.stringify(catalog.labels)));
   const html=render(ctx,"linkup","en",{
     suffix:"@@sso@@",route:()=>"#",actions:"@@actions@@",
