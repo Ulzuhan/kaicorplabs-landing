@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.2 — 2026-12-23
+
+- Reserve space for the catalogue selector and prioritize the visible TripPanel screenshot in each theme.
+- Use a lightweight frame on small screens, retain the desktop background and keep the full directory accessible without JavaScript.
+
 ## 1.8.1 — 2026-12-23
 
 - Keep the DocDrop search field outside the compact menu and retain the language selected in LinkUp settings when regenerating shared navigation.
