@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 — 2026-12-23
+
+- Keep the DocDrop search field outside the compact menu and retain the language selected in LinkUp settings when regenerating shared navigation.
+- Verify the signed Arveil beta announcement and show its validity date on the four localized download pages. The existing beta announcement is unchanged.
+
 ## 1.8.0 — 2026-12-21
 
 - Introduce KaiCorp Games on the home page and in the shared navigation for Labs and Arveil in four languages.
