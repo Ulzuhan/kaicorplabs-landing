@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.3 — 2026-12-26
+
+- Renew the signed Arveil beta announcement until 24 February 2027 and show the new date on the
+  four localized download pages. The packages it offers are unchanged.
+
 ## 1.8.2 — 2026-12-23
 
 - Reserve space for the catalogue selector and prioritize the visible TripPanel screenshot in each theme.
