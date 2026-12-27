@@ -5,6 +5,13 @@ html:has(input[name="kn-mode"][value="light"]:checked) {color-scheme:light}
 html:has(input[name="kn-mode"]:not([value="system"]):checked) .kn .kn-pop a[data-kn-for-theme="system"] {display:none}
 html:has(input[name="kn-mode"][value="light"]:checked) .kn .kn-pop a[data-kn-for-theme="light"],
 html:has(input[name="kn-mode"][value="dark"]:checked) .kn .kn-pop a[data-kn-for-theme="dark"] {display:flex}
+@media(max-width:560px){
+  html:has(input[name="kn-mode"][value="light"]:checked) .kn a.kc-switcher-link[data-kn-for-theme="light"],
+  html:has(input[name="kn-mode"][value="dark"]:checked) .kn a.kc-switcher-link[data-kn-for-theme="dark"] {display:grid}
+}
+@media(min-width:561px){
+  .kn .kn-foot a[data-kn-for-theme]:nth-last-child(-n+3){margin-left:auto}
+}
 .kn .kn-brand img {border-radius:8px}
 .kn .kn-mid nav a {text-decoration:none}
 .kn .kn-local nav {font-size:14px}

@@ -428,6 +428,10 @@ class Site(Portfolio):
                 seo += f'\n<script type="application/ld+json">{payload}</script>'
         main_class = 'commercial' if key in PORTFOLIO else 'wrap ' + (key if key in PAGES else 'detail')
         labels = ' '.join(f'data-{k}="{t[k]}"' for k in ('account','mytools','security','admin','logout','pending'))
+        # Explicit application paths and independent public links use their own entry flow.
+        direct = " ".join(app["host"] for app in self.apps.values()
+                          if app["in_switcher"] and not app.get("app_path"))
+        labels += f' data-sso="{escape(direct)}"'
         return f'''<!DOCTYPE html>
 <html lang="{self.lang}">
 <head>

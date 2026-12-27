@@ -22,7 +22,16 @@ const fonts = `@font-face{font-family:"Sofia Sans";src:url("./sofia-sans-latin.w
 export function linkupBootstrap(js) {
   const slot = '(publicRoot ||';
   if (js.split(slot).length !== 2) throw Error("Missing or ambiguous language route in nav.js");
-  return js.replace(slot, slot + ' host === "linkup" && url.pathname === "/settings" ||');
+  return js.replace(slot, slot + ' host === "linkup" && url.pathname === "/settings" && displayOnly ||');
+}
+
+// Do not regenerate the surrounding server templates or per-product sprite URLs.
+export function updateHeader(src,version) {
+  const trigger=/<summary class="kn-trigger"(?: aria-keyshortcuts="[^"]*")?/g;
+  if (src.match(trigger)?.length!==1 || src.match(/data-kc-version="/g)?.length!==1)
+    throw Error("Missing or ambiguous server-rendered switcher");
+  return src.replace(/data-kc-version="[^"]+"/,'data-kc-version="'+version+'"')
+    .replace(trigger,'<summary class="kn-trigger" aria-keyshortcuts="Control+K Meta+K"');
 }
 
 export function tools({emit, read, data, css, js, Header}) {
@@ -38,22 +47,46 @@ export function tools({emit, read, data, css, js, Header}) {
     }
     emit(out+"/nav.css",fonts+css+extra);
   };
-  const ctx={emit,read,js,Header,catalog,assets};
+  const version=JSON.parse(read("package.json")).version;
+  const ctx={emit,read,js,Header,catalog,assets,version};
   arveil(ctx);
   for(const [slug,root] of Object.entries(targets)) {
+    if (slug==="oneleft" || slug==="games") {
+      const games=slug==="games";
+      const out=resolve(root,games?"suite":"src/suite");
+      const sprite=games ? "/icons-"+iconVersion+".svg" : "/kc/icons-v1.svg?v="+iconVersion;
+      emit(out+"/Embedded.tsx",read("Embedded.tsx")
+        .replace("@@product@@",slug).replace("@@version@@",version)
+        .replace("@@sprite@@",sprite).replace("../catalog.json",games?"../suite.json":"../catalog.json"));
+      emit(out+"/Header.tsx",read("Header.tsx"));
+      emit(out+"/nav.js",js);
+      emit(resolve(root,games?"suite.json":"src/catalog.json"),JSON.stringify(games?data:catalog,null,2)+"\n");
+      if (games) {
+        emit(resolve(root,"web/icons-"+iconVersion+".svg"),readFileSync("../landing/assets/studio/icons-v1.svg"));
+        emit(resolve(root,"web/nav.css"),fonts+css+read("embedded.css"));
+      } else {
+        // OneLeft bundles styles in app.css. Keep its static-file allowlist unchanged.
+        emit(out+"/nav.css",fonts.replace("./sofia-sans-latin.woff2","/fonts/sofia-sans-latin.woff2")
+          .replace("./spacegrotesk-700.woff2","/fonts/spacegrotesk.woff2")+css+read("embedded.css"));
+        emit(resolve(root,"public/kc/icons-v1.svg"),readFileSync("../landing/assets/studio/icons-v1.svg"));
+        emit(resolve(root,"public/fonts/sofia-sans-latin.woff2"),readFileSync("../landing/assets/fonts/sofia-sans-latin.woff2"));
+      }
+      continue;
+    }
     // Products can own localized adapters, templates and catalog extensions.
     // A runtime patch must not replace those with the original scaffold.
     if(process.argv.includes("--runtime-only") && slug==="linkup") {
       emit(resolve(root,"internal/web/static/js/theme.js"),linkupBootstrap(js));
       const p=resolve(root,"internal/web/templates/navigation.html");
-      const version=JSON.parse(read("package.json")).version;
-      emit(p,read(p).replace(/data-kc-version="[^"]+"/,'data-kc-version="'+version+'"'));
+      emit(resolve(root,"internal/web/static/kc/nav.css"),fonts+css+read("tools.css"));
+      emit(p,updateHeader(read(p),version));
       continue;
     }
     if(["secretdrop","qr-forge","tabup","pixelforge","trippanel"].includes(slug)){
       const out=resolve(root,slug==="qr-forge"?"web/src/suite":"src/suite");
       const trip=slug==="trippanel";
       if(process.argv.includes("--runtime-only")){
+        emit((trip?resolve(root,"web/kc"):out)+"/nav.css",fonts+css+read("tools.css"));
         emit(out+"/Header.tsx",read("Header.tsx"));
         emit(out+(trip?"/nav.ts":"/nav.js"),trip?read("nav.ts"):js);
         continue;
@@ -70,9 +103,8 @@ export function tools({emit, read, data, css, js, Header}) {
       else emit(out+"/nav.js",js);
       assets(trip?resolve(root,"web/kc"):out,read("tools.css"));
     } else if(slug==="statusdrop") {
-      // Native menu, no client runtime. Its localized fragments belong
-      // to the site/catalogue refresh, not a script update.
-      if (!process.argv.includes("--runtime-only")) statusdrop(ctx,root);
+      // These fragments have no per-instance data. Go fills the slots.
+      statusdrop(ctx,root);
     }
     else if(slug==="linkup") linkup(ctx,root);
     else throw Error("Unsupported navigation target "+slug);
@@ -95,17 +127,19 @@ function render({catalog,Header}, current, language, options) {
       const href=s.app_path ? (current===s.slug ? "@@dashboard@@" : s.url+s.app_path+"?lang="+language)
         : current===s.slug ? "/" : s.url+options.suffix;
       const entry={...s,description:t[s.slug+".desc"],href};
-      // OneLeft accepts presentation hints, never the generic SSO suffix.
+      // OneLeft and Games accept presentation hints without the generic SSO suffix.
       if(["oneleft","games"].includes(s.slug) && current==="statusdrop")entry.href+="&kc_theme=@@oneleft-theme@@";
-      if(["oneleft","games"].includes(s.slug) && current==="arveil"){
+      if(current==="arveil"){
         entry.themeLinks=modes.map(mode=>({mode,href:href+"&kc_theme="+mode}));
       }
       return entry;
     }),
     languages:locales.map(code=>({code,name:catalog.langs[code],href:options.route(code)})),
     links:{
-      labs:"https://kaicorplabs.com"+prefix(language),
-      account:"https://account.kaicorplabs.com/"+(language==="en"?"":"?lang="+language),
+      ...(current==="arveil" ? {modes} : {}),
+      labs:"https://kaicorplabs.com"+prefix(language)+(current==="statusdrop" ? "@@labs-hint@@" : ""),
+      account:"https://account.kaicorplabs.com/"+(current==="statusdrop" ? "@@account-hint@@" :
+        language==="en" && current==="linkup" ? "" : "?lang="+language),
       status:current==="statusdrop"?"@@public-status@@":status.url+"/?lang="+language,
     },
     ...options,

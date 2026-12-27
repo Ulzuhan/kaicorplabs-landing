@@ -107,9 +107,9 @@ if(acc){
   const src=read(p);
   if(!src.includes(a)||!src.includes(b))throw Error('No header markers in '+p);
   const version=JSON.parse(read("package.json")).version;
-  emit(p,checkRuntime ? src.replace(/data-kc-version="[^"]+"/,'data-kc-version="'+version+'"')
+  emit(p,checkRuntime ? updateHeader(src,version)
     : src.slice(0,src.indexOf(a)+a.length)+'\n'+template('account')+'\n'+src.slice(src.indexOf(b)));
 }
 
-import {tools} from "./tools.mjs";
+import {tools,updateHeader} from "./tools.mjs";
 tools({emit,read,data,css,js,Header});
