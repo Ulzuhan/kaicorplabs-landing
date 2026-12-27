@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TripPanel · Gruppenreisen · KaiCorp Labs</title>
+<title>TripPanel · Reisepläne und Tickets · KaiCorp Labs</title>
 <meta name="description" content="Behalte Buchungen, Tickets und Zeiten im Blick. Bei einer Flugänderung siehst du, wer früher losmuss.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/de/projects/trippanel/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/trippanel/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/trippanel/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/trippanel/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/de/projects/trippanel/">
-<meta property="og:title" content="TripPanel · Gruppenreisen · KaiCorp Labs">
+<meta property="og:title" content="TripPanel · Reisepläne und Tickets · KaiCorp Labs">
 <meta property="og:description" content="Behalte Buchungen, Tickets und Zeiten im Blick. Bei einer Flugänderung siehst du, wer früher losmuss.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-trippanel-de-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TripPanel · Gruppenreisen · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/trippanel/", "@type": "SoftwareApplication", "name": "TripPanel", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-trippanel-de-v1.jpg", "sameAs": "https://github.com/Ulzuhan/trippanel"}</script>
+<meta property="og:image:alt" content="TripPanel · Reisepläne und Tickets · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/trippanel/", "@type": "SoftwareApplication", "name": "TripPanel", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-trippanel-de-v1.jpg", "sameAs": "https://github.com/Ulzuhan/trippanel", "description": "Behalte Buchungen, Tickets und Zeiten im Blick. Bei einer Flugänderung siehst du, wer früher losmuss.", "inLanguage": "de"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
 <link rel="stylesheet" href="/assets/showcase/preview-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -93,13 +94,19 @@
   </section>
   <section class="story-info">
     <div><h2>Zugang und Datenschutz</h2>
-      <p><a href="/de/account/">Mit KaiCorp Account hast du Zugang zu den von uns gehosteten Tools. Wir prüfen deine erste Anfrage persönlich.</a></p>
+      <p>Erkunde die Beispielreise auf die Philippinen ohne Anmeldung. Mit Konto kannst du importierte Buchungen prüfen, Mitreisende einladen und deine Reiseroute offline speichern. Aktualisiere die Kopie nach Änderungen.</p>
+      <div class="setup-links access-links">
+        <a href="/de/account/">Zugang beantragen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Datenschutz <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>TripPanel speichert Reisende, Buchungen, Dateien und Änderungen. Geteilte Links zeigen den Reiseplan. Wer Tickets und private Details sehen kann, hängt von Buchung und Zuordnung ab.</p><a href="/de/privacy/#trippanel">Mehr erfahren <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>TripPanel speichert Reisende, Buchungen, Dateien und Änderungen. Geteilte Links zeigen den Reiseplan. Wer Tickets und private Details sehen kann, hängt von Buchung und Zuordnung ab.</p><a href="/de/privacy/#trippanel">Alle Datenschutzhinweise <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Selbst betreiben</h2>
-      <p>Die Anleitung erklärt Anmeldung, Speicher und optionalen E-Mail-Import.</p>
+      <p>Binde dauerhaften Speicher ein und richte die Anmeldung ein. Nach dem ersten erfolgreichen Start kannst du eine vorhandene Datenbank voraussetzen, damit bei einem Speicherfehler keine leere Instanz startet.</p>
+      <details><summary>Beispieleinstellung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>TRIPPANEL_REQUIRE_EXISTING_DB=1</code></pre><p>Dies ist eine einzelne Einstellung. Prüfe vor dem Start die weiteren Anforderungen in der Anleitung.</p>
+      </details>
       <div class="setup-links"><a href="https://github.com/Ulzuhan/trippanel#readme">Installationsanleitung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/trippanel"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Quellcode auf GitHub</a></div>
     </div>

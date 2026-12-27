@@ -11,12 +11,25 @@ from commercial import CASES, CASE_PATHS, PORTFOLIO, GITHUB, Portfolio
 HEADER = Path(__file__).with_name("header.html").read_text(encoding="utf8")
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "de": "Deutsch"}
 ACCOUNT = "https://account.kaicorplabs.com"
-DEMO = "https://trippanel.kaicorplabs.com/demo"
 ART = "/assets/studio"
 PAGES = {"home": "/", "tools": "/projects/", "workflows": "/workflows/",
          "teams": "/for-teams/", "about": "/about/", "account": "/account/",
          "privacy": "/privacy/"}
 
+
+# One illustrative variable per product. Never present an unpinned pull as an installation.
+SETTINGS = {
+    "trippanel": "TRIPPANEL_REQUIRE_EXISTING_DB=1",
+    "tabup": "TABUP_DATA_DIR=/data",
+    "docdrop": "DOCDROP_MAX_FILE_BYTES=10737418240",
+    "secretdrop": "SECRETDROP_STORE_DIR=/data",
+    "linkup": "LINKUP_PUBLIC_HOST=go.example.com",
+    "qr-forge": "QRFORGE_PUBLIC_URL=https://qr.example.com",
+    "pixelforge": "PIXELFORGE_MAX_JOBS=1",
+    "statusdrop": "STATUSDROP_PUBLIC_URL=https://status.example.com",
+    "oneleft": "ONELEFT_ORIGIN=https://library.example.com",
+}
+SHARED_PRIVACY = ('privacy.device', 'identity', 'providers', 'backup', 'rights')
 
 SHOW_ASSETS = "/assets/showcase"
 STORY_ICONS = {
@@ -122,6 +135,28 @@ class Site(Portfolio):
     def public_status(self):
         return self.apps["statusdrop"]["url"] + "/?lang=" + self.lang
 
+    def launch_url(self, key):
+        app = self.apps[key]
+        return app["url"] + app.get("app_path", "/") + "?lang=" + self.lang
+
+    def trip_demo(self):
+        return self.apps["trippanel"]["url"] + "/demo?lang=" + self.lang
+
+    def library_directory(self):
+        return self.apps["oneleft"]["url"] + "/?page=directory&amp;lang=" + self.lang
+
+    def games_url(self):
+        return self.service_link(next(link for link in self.public_links if link['slug'] == 'games'))
+
+    def arveil_url(self, privacy=False):
+        path = ('/privacidad/' if self.lang == 'es' else '/privacy/') if privacy else '/'
+        return 'https://arveil.kaicorplabs.com' + local(self.lang, path)
+
+    def launch_label(self, key):
+        if key == 'statusdrop':
+            return self.t['statusdrop.open']
+        return self.t['open'].replace('{name}', escape(self.apps[key]['name']))
+
     def header(self, page):
         t = self.t
         links = []
@@ -204,13 +239,15 @@ class Site(Portfolio):
   </dialog>'''
 
     def product_actions(self, key):
-        t, app = self.t, self.apps[key]
-        label = t["open"].replace("{name}", escape(app["name"]))
-        url = self.service_link(app) if 'app_path' in app else app['url'] + (f'/?lang={self.lang}' if self.lang != 'en' else '')
-        primary = (f'<a class="btn launch" href="{DEMO}?lang={self.lang}">{t["show.demo"]} {icon("arrow")}</a>'
+        t = self.t
+        label = self.launch_label(key)
+        url = self.launch_url(key)
+        primary = (f'<a class="btn launch" href="{self.trip_demo()}">{t["show.demo"]} {icon("arrow")}</a>'
                    if key == "trippanel" else f'<a class="btn launch" href="{url}">{label} {icon("arrow")}</a>')
         if key == "trippanel":
             secondary = f'<a class="btn discover" href="{url}">{label} {icon("arrow")}</a>'
+        elif key == "statusdrop":
+            secondary = f'<a class="btn discover" href="{self.public_status()}">{t["statusdrop.public"]} {icon("arrow")}</a>'
         else:
             secondary = f'<a class="btn discover" href="#install">{t["show.deploy"]} {icon("server")}</a>'
         return f'<div class="actions">{primary}{secondary}</div>'
@@ -223,19 +260,22 @@ class Site(Portfolio):
             for case, tools in CASES.items() if key in tools
         )
         if key == 'oneleft':
-            related = f'<a class="back" href="{app["url"]}/?page=directory&amp;lang={self.lang}">{t["oneleft.directory"]} {icon("arrow")}</a>'
-        public = app.get('access') == 'public'
-        status = t['public'] if public else t['hosted']
-        if app['status'] == 'preview':
-            status = t['preview']
-        access = (t['public.info'] if public else
-                  f'<a href="{self.url("account")}">{t["account.info"]}</a>')
+            related = f'<a class="back" href="{self.library_directory()}">{t["oneleft.directory"]} {icon("arrow")}</a>'
+        status = t['preview'] if app['status'] == 'preview' else t['hosted']
+        access = t[key + '.use']
+        install_link = ''
+        if key == 'statusdrop':
+            status = t['access.managed']
+            access = t['public.info'] + ' ' + access
+            install_link = f'<a href="#install">{t["show.deploy"]} {icon("server")}</a>'
         name = escape(app['name'])
         points = []
         for i, symbol in enumerate(STORY_ICONS[key], 1):
             ref = f'show.{key}.{i}'
             points.append(f'<article>{glyph(symbol)}<h2>{t[ref]}</h2><p>{t[ref + ".info"]}</p></article>')
-        command = '' if key in ('trippanel', 'statusdrop') else f'<pre>docker pull ghcr.io/ulzuhan/{key}:latest</pre>'
+        deployment = ''
+        if key not in ('trippanel', 'oneleft'):
+            deployment = f'<a href="{repo}/blob/main/DEPLOYMENT.md">{t["access.deploy"]} {icon("arrow")}</a>'
         return f'''<div class="product-story {key}">
   <a class="back" href="{self.url('tools')}">{icon("right")} {t["show.catalog"]}</a>
   <section class="story-top">
@@ -253,13 +293,19 @@ class Site(Portfolio):
   <section class="story-info">
     <div><h2>{t["show.access"]}</h2>
       <p>{access}</p>
+      <div class="setup-links access-links">
+        <a href="{self.url('account')}">{t["access.apply"]} {icon("right")}</a>{install_link}
+      </div>
       <details><summary>{t["privacy"]} {icon("next")}</summary>
-        <p>{t[key+".data"]}</p><a href="{self.url("privacy")}#{key}">{t["more"]} {icon("right")}</a>
+        <p>{t[key+".data"]}</p><a href="{self.url("privacy")}#{key}">{t["privacy.details"]} {icon("right")}</a>
       </details>
     </div>
     <div id="install"><h2>{t["self"]}</h2>
-      <p>{t[key+".self"]}</p>{command}
-      <div class="setup-links"><a href="{repo}#readme">{t["guide"]} {icon("arrow")}</a>
+      <p>{t[key+".self"]}</p>
+      <details><summary>{t["access.example"]} {icon("next")}</summary>
+        <pre><code>{escape(SETTINGS[key])}</code></pre><p>{t["access.installNote"]}</p>
+      </details>
+      <div class="setup-links"><a href="{repo}#readme">{t["guide"]} {icon("arrow")}</a>{deployment}
         <a href="{repo}">{icon("github")} {t["source"]}</a></div>
     </div>
   </section>
@@ -276,27 +322,36 @@ class Site(Portfolio):
                           for g in groups)
         items = []
         for k, app in self.apps.items():
-            flag = t['preview'] if app['status'] == 'preview' else (t['public'] if app.get('access') == 'public' else '')
+            flag = t['preview'] if app['status'] == 'preview' else ''
             pill = f'<span class="pill">{flag}</span>' if flag else ''
             items.append(f'''  <article class="tile" data-category="{app['category']}" data-service="{app['host']}">
     <a href="{self.url(k)}">{art(k)}{pill}
-      <div class="tile-info"><h2>{escape(app["name"])}</h2><p>{t[k+".desc"]}</p>{icon("next")}</div>
+      <div class="tile-info"><h2>{escape(app["name"])}</h2><p>{t[k+".catalog"]}</p>{icon("next")}</div>
     </a>
   </article>''')
         tiles = '\n'.join(items)
         return f'''{self.explorer()}
 <div class="catalog-head">
-<h2>{t["tools"]}</h2>
+<h2>{t["tools.compare"]}</h2>
 <div class="filters" role="group" aria-label="{t["filter"]}" hidden>{filters}</div>
 </div>
 <div class="catalogue">
 {tiles}
 </div>
 {self.lightbox()}
-<div class="under">
-  <a href="https://ulzuhan.github.io/arveil/"><strong>Arveil</strong> {t["arveil"]} {icon("arrow")}</a>
-  <a href="{self.url("workflows")}">{t["workflows"]} {icon("right")}</a>
-</div>'''
+<section class="beyond" aria-labelledby="beyond-title">
+  <h2 id="beyond-title">{t["tools.more"]}</h2>
+  <div class="more-projects">
+    <a href="{self.games_url()}">{badge("games")}<span><strong>KaiCorp Games</strong>
+      <span>{t["games.caption"]}</span></span>{icon("arrow")}</a>
+    <a href="{self.arveil_url()}">{badge("key")}<span><strong>Arveil</strong>
+      <span>{t["arveil.caption"]}</span></span>{icon("arrow")}</a>
+  </div>
+  <div class="under">
+    <a href="{self.url('privacy')}">{t["privacy.docs"]} {icon("right")}</a>
+    <a href="{self.url("workflows")}">{t["workflows"]} {icon("right")}</a>
+  </div>
+</section>'''
 
     def account(self):
         t = self.t
@@ -338,26 +393,99 @@ class Site(Portfolio):
   <div class="actions">{contact("contact@kaicorplabs.com")}<a class="btn" href="{GITHUB}">GitHub {icon("arrow")}</a></div>
 </div>'''
 
+    def policy_details(self, key):
+        prefix = ('trip' if key == 'trippanel' else key) + '.policy.'
+        for name, body in self.t.items():
+            if name.startswith(prefix):
+                yield self.t['topic.' + name.removeprefix(prefix)], body
+
+    def privacy_products(self):
+        for key, app in self.apps.items():
+            yield key, escape(app['name'])
+        yield 'games', 'KaiCorp Games'
+
     def privacy(self):
         t = self.t
-        groups = []
-        for key, app in self.apps.items():
-            extra = ''
-            policy = {'trippanel': 'trip.policy.', 'secretdrop': 'secretdrop.policy.'}.get(key)
-            if policy:
-                extra = ''.join(f'<p>{val}</p>' for k, val in t.items() if k.startswith(policy))
-            groups.append(f'''<details id="{key}" class="policy">
-  <summary>{badge(key)} {escape(app["name"])} {icon("next")}</summary>
-  <div><p>{t[key+'.data']}</p>{extra}<a href="{self.url(key)}">{t["more"]} →</a></div>
+        rows = []
+        for key, name in self.privacy_products():
+            paragraphs = f'<p>{t[key + ".data"]}</p>' + ''.join(
+                f'<h3>{title}</h3><p>{body}</p>' for title, body in self.policy_details(key))
+            link, label = ((self.games_url(), t["games.link"]) if key == "games"
+                           else (self.url(key), t["privacy.product"]))
+            rows.append(f'''<details id="{key}" class="policy">
+  <summary>{badge(key)}<span>{name}<small>{t[key+'.summary']}</small></span>{icon("next")}</summary>
+  <div>{paragraphs}<a href="{link}">{label} {icon("right")}</a></div>
 </details>''')
-        sections = ''.join(f'<h2>{t[key]}</h2><p>{t[key+".body"]}</p>' for key in ('identity','providers','backup','rights'))
-        return (intro(t['privacy'],t['privacy.title'],t['privacy.info']) + '<div class="prose policies">'
-                + '\n'.join(groups) + sections + contact("contact@kaicorplabs.com") + '</div>')
+        contents = [('products', t['privacy.index'])] + [(s.split('.')[-1], t[s]) for s in SHARED_PRIVACY]
+        links = ''.join(f'<a href="#{anchor}">{text} {icon("next")}</a>' for anchor, text in contents)
+        sections = ''.join(f'<section id="{s.split(".")[-1]}"><h3>{t[s]}</h3><p>{t[s+".body"]}</p></section>'
+                           for s in SHARED_PRIVACY)
+        return f'''{intro(t['privacy'], t['privacy.title'], t['privacy.info'])}
+<div class="privacy-grid">
+  <nav class="contents" aria-label="{t['privacy.toc']}">
+    <details open><summary>{t['privacy.toc']} {icon('next')}</summary>{links}</details>
+  </nav>
+  <div class="privacy-body">
+    <section id="products" aria-labelledby="policy-title">
+      <h2 id="policy-title">{t["privacy.services"]}</h2>
+      {''.join(rows)}
+      <p class="arveil-notice"><a href="{self.arveil_url(privacy=True)}">{t['privacy.arveil']} {icon("arrow")}</a></p>
+    </section>
+    <section class="common-policy">
+      <h2>{t['privacy.common']}</h2>{sections}
+      <div class="actions">{contact("contact@kaicorplabs.com")}<a href="#products">{t["privacy.back"]} ↑</a></div>
+    </section>
+  </div>
+</div>'''
+
+    def manifest(self):
+        """Use the same public descriptions and access paths for the plain-text index."""
+        t, p = self.t, self.copy
+
+        def page(key, label=None, fragment=''):
+            return f'[{label or t[key]}]({self.base}{self.url(key)}{fragment})'
+
+        languages = ' · '.join(f'[{name}]({self.base}{local(lang, "/llms.txt")})'
+                               for lang, name in LANGUAGES.items())
+        lines = ['# KaiCorp Labs', '', f'> {t["home.info"]}', '', languages, '',
+                 f'- {page("about")} · {t["about.info"]}',
+                 f'- {page("account", "KaiCorp Account")} · {t["account.info"]} {t["approval"]} {t["manage.info"]}',
+                 f'- {page("privacy")} · {t["privacy.info"]}',
+                 f'- {page("teams")} · {p["intro"]} {p["partnerD"]}',
+                 '', '## ' + page('tools'), '']
+        for key, app in self.apps.items():
+            label = app['name'] + (' · ' + t['preview'] if app['status'] == 'preview' else '')
+            paths = [f'[{self.launch_label(key)}]({self.launch_url(key)})']
+            if key == 'statusdrop':
+                paths.append(f'[{t["statusdrop.public"]}]({self.public_status()})')
+            if key == 'trippanel':
+                paths.append(f'[{t["show.demo"]}]({self.trip_demo()})')
+            if key == 'oneleft':
+                paths.append(f'[{t["oneleft.directory"]}]({self.library_directory()})')
+            paths.extend([page("privacy", t["privacy"], "#" + key), f'[{t["guide"]}]({GITHUB}/{key}#readme)'])
+            lines.extend([f'- {page(key, label)} · {p["d_" + key]} {t[key + ".use"]}',
+                          '  ' + ' · '.join(paths)])
+        lines.extend(['', '## ' + t["tools.more"], '',
+                      f'- [KaiCorp Games]({self.games_url()}) · {t["games.copy"]} {page("privacy", t["privacy"], "#games")}',
+                      f'- [Arveil]({self.arveil_url()}) · {t["arveil.caption"]}. {t["arveil"]} [{t["privacy"]}]({self.arveil_url(True)})',
+                      '', '## ' + page('workflows'), ''])
+        for case in CASES:
+            steps = ' '.join(p[f'{case}{n}'] for n in (1, 2, 3))
+            lines.append(f'- {page(case, p[case+"H"])} {steps} {p[case+"Note"]}')
+        lines.extend(['', '## ' + page('privacy', t['privacy.docs']), ''])
+        for section in SHARED_PRIVACY:
+            lines.append(f'- {t[section]} · {t[section+".body"]}')
+        lines.extend(['', '## ' + t['privacy.index'], ''])
+        for key, name in self.privacy_products():
+            lines.append(f'- {page("privacy", name, "#" + key)} · {t[key + ".data"]}')
+            for topic, paragraph in self.policy_details(key):
+                lines.append(f'  - {topic} · {paragraph}')
+        return unescape('\n'.join(lines)) + '\n'
 
     def render(self, key):
         t = self.t
         if key in self.apps:
-            title = f'{escape(self.apps[key]["name"])} · {t[key+".desc"]} · KaiCorp Labs'
+            title = f'{escape(self.apps[key]["name"])} · {t[key+".catalog"]} · KaiCorp Labs'
             content = self.product(key)
         elif key in CASES:
             title = f'{self.copy[key+"H"]} · {self.copy[key]} · KaiCorp Labs'
@@ -396,6 +524,8 @@ class Site(Portfolio):
             image = f"{self.base}/assets/portfolio/social-{key}-{self.lang}-v1.jpg"
             if key in CASES:
                 desc = self.copy[key + "D"]
+        if showcase or key == 'privacy' or key in CASES or key == 'home':
+            extra += '\n<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">'
         if key != "404":
             alternates = '\n'.join(f'<link rel="alternate" hreflang="{lang}" href="{self.base}{local(lang,path)}">'
                                    for lang in LANGUAGES)
@@ -419,10 +549,16 @@ class Site(Portfolio):
             elif key in CASES:
                 schema.update({"@type": "Article", "headline": unescape(self.copy[key+"H"]), "image": image,
                                "inLanguage": self.lang, "about": [self.apps[k]["name"] for k in CASES[key]]})
+            elif key == 'tools':
+                schema.update({"@type": "ItemList", "name": unescape(t["tools.title"]),
+                               "itemListElement": [
+                                   {"@type": "ListItem", "position": position, "name": app["name"],
+                                    "url": self.base + self.url(slug)}
+                                   for position, (slug, app) in enumerate(self.apps.items(), 1)]})
             elif key in self.apps:
                 schema.update({"@type":"SoftwareApplication","name":self.apps[key]["name"],
                                "operatingSystem":"Web","applicationCategory":"WebApplication","image":image,
-                               "sameAs":GITHUB+"/"+key})
+                               "sameAs":GITHUB+"/"+key, "description":unescape(desc), "inLanguage":self.lang})
             if "@type" in schema:
                 payload = json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
                 seo += f'\n<script type="application/ld+json">{payload}</script>'
@@ -462,6 +598,12 @@ class Site(Portfolio):
 </body>
 </html>
 '''
+
+
+def manifests(root, catalog):
+    for lang in LANGUAGES:
+        site = Site(catalog, lang, read_copy(root, lang))
+        yield 'landing' + local(lang, '/llms.txt'), site.manifest()
 
 
 def pages(root, catalog):

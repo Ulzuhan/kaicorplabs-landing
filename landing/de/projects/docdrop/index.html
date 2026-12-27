@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DocDrop · Große Dateien · KaiCorp Labs</title>
-<meta name="description" content="Sende Videos in voller Auflösung. Setze unterbrochene Uploads fort und bestimme, wann der Link abläuft.">
+<title>DocDrop · Dateien senden und anfordern · KaiCorp Labs</title>
+<meta name="description" content="Teile das Originalvideo und den fertigen Schnitt mit einem Link. Setze einen unterbrochenen Upload fort oder fordere Dateien von Kunden an.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/de/projects/docdrop/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/docdrop/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/docdrop/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/docdrop/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/de/projects/docdrop/">
-<meta property="og:title" content="DocDrop · Große Dateien · KaiCorp Labs">
-<meta property="og:description" content="Sende Videos in voller Auflösung. Setze unterbrochene Uploads fort und bestimme, wann der Link abläuft.">
+<meta property="og:title" content="DocDrop · Dateien senden und anfordern · KaiCorp Labs">
+<meta property="og:description" content="Teile das Originalvideo und den fertigen Schnitt mit einem Link. Setze einen unterbrochenen Upload fort oder fordere Dateien von Kunden an.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-de-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DocDrop · Große Dateien · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-de-v1.jpg", "sameAs": "https://github.com/Ulzuhan/docdrop"}</script>
+<meta property="og:image:alt" content="DocDrop · Dateien senden und anfordern · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-de-v1.jpg", "sameAs": "https://github.com/Ulzuhan/docdrop", "description": "Teile das Originalvideo und den fertigen Schnitt mit einem Link. Setze einen unterbrochenen Upload fort oder fordere Dateien von Kunden an.", "inLanguage": "de"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -76,7 +77,7 @@
     <div class="story-copy">
       <div class="identity"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span> DocDrop <span class="tag">Gehostet</span></div>
       <h1>Große Dateien, <span>kurzlebige Links.</span></h1>
-      <p class="lede">Sende Videos in voller Auflösung. Setze unterbrochene Uploads fort und bestimme, wann der Link abläuft.</p>
+      <p class="lede">Teile das Originalvideo und den fertigen Schnitt mit einem Link. Setze einen unterbrochenen Upload fort oder fordere Dateien von Kunden an.</p>
       <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=de">DocDrop öffnen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Selbst hosten <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
     </div>
     <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-de-dark-v1.webp" aria-label="Screenshot vergrößern · docdrop.kaicorplabs.com">
@@ -88,18 +89,24 @@
         </a></div></div>
   </section>
   <section class="benefits" aria-label="So funktioniert es">
-    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><h2>Original verschicken</h2><p>Standardmäßig kannst du bis zu 10 GB pro Datei teilen und unterbrochene Uploads fortsetzen.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Ablauf festlegen</h2><p>Lege Dauer und Downloadlimit fest. Sobald eine der Grenzen erreicht ist, endet der Zugriff.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/></svg><h2>Dateien empfangen</h2><p>Für den Download ist kein Konto nötig. Mit einem Gastlink kannst du auch Dateien anfordern.</p></article>
+    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><h2>Original verschicken</h2><p>Standardmäßig sind 10 GiB pro Datei möglich. Setze einen unterbrochenen Upload an derselben Stelle fort.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Ablauf festlegen</h2><p>Lege Dauer und Downloadlimit fest. Sobald eine der Grenzen erreicht ist, endet der Zugriff.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/></svg><h2>Dateien empfangen</h2><p>Für den Download ist kein Konto nötig. Mit einem Gastlink kannst du auch Dateien anfordern.</p></article>
   </section>
   <section class="story-info">
     <div><h2>Zugang und Datenschutz</h2>
-      <p><a href="/de/account/">Mit KaiCorp Account hast du Zugang zu den von uns gehosteten Tools. Wir prüfen deine erste Anfrage persönlich.</a></p>
+      <p>Melde dich an, um Dateien zu verwalten und anzufordern. Gäste können ohne Konto Dateien hochladen oder herunterladen. Bitte bei einem verschlüsselten Upload um den vollständigen Downloadlink, um den Schlüssel wiederherzustellen.</p>
+      <div class="setup-links access-links">
+        <a href="/de/account/">Zugang beantragen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Datenschutz <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>Standardmäßig verschlüsselt der Browser die Datei. Der Schlüssel steht im URL-Fragment, das der Browser bei Anfragen auslässt. Wer den vollständigen Link hat, kann die Datei lesen. Ohne Verschlüsselung können wir das ebenfalls. Bei Ablauf oder Erreichen des Downloadlimits endet der Zugriff. Sicherungskopien können die Dateien bis zur regulären Löschung enthalten.</p><a href="/de/privacy/#docdrop">Mehr erfahren <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>Standardmäßig verschlüsselt der Browser die Datei, ihren Namen und ihren Typ. Er speichert den Schlüssel lokal und fügt ihn im Link hinter # ein. Diesen Teil sendet er beim Abruf nicht an den Server. Wer den vollständigen Link hat, kann die Datei lesen, solange der Zugriff gilt. Ohne Verschlüsselung kann auch der Server sie lesen.</p><a href="/de/privacy/#docdrop">Alle Datenschutzhinweise <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Selbst betreiben</h2>
-      <p>Lege Speichergrenzen und Ablaufzeiten fest.</p><pre>docker pull ghcr.io/ulzuhan/docdrop:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/docdrop#readme">Installationsanleitung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Nutze HTTPS für die Verschlüsselung im Browser und binde ein dauerhaftes Datenvolume ein. Lege vor den ersten Uploads die maximale Dateigröße und den gemeinsamen Speicherplatz fest.</p>
+      <details><summary>Beispieleinstellung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>DOCDROP_MAX_FILE_BYTES=10737418240</code></pre><p>Dies ist eine einzelne Einstellung. Prüfe vor dem Start die weiteren Anforderungen in der Anleitung.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/docdrop#readme">Installationsanleitung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/docdrop/blob/main/DEPLOYMENT.md">Betriebsanleitung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/docdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Quellcode auf GitHub</a></div>
     </div>
   </section>

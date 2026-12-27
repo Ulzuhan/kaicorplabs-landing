@@ -1,0 +1,84 @@
+/* Product guidance, privacy index and other projects use the Labs theme tokens. */
+.commercial .featureCopy .catalog-access { display:block; margin-top:8px; font-size:.96rem; color:var(--sky); font-weight:580 }
+/* The preview flag belongs to the product. Pending is a separate account state.
+   Pin it to the bottom of the artwork even when translations wrap onto two lines. */
+.catalogue .tile a { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr }
+.catalogue .tile .art, .catalogue .tile .pill.pending { grid-area:1 / 1 }
+.catalogue .tile .pill.pending {
+  position:static; align-self:end; justify-self:start; z-index:1; margin:8px; max-width:calc(100% - 16px);
+  align-items:center; gap:6px; background:#0a1529f2; overflow-wrap:anywhere;
+}
+.catalogue .tile .pill.pending::before { content:""; width:6px; height:6px; flex:none; border-radius:50%; background:#ffca6b }
+.catalogue .tile-info p, .product-story .setup-links a { overflow-wrap:anywhere }
+.badge.games { --accent:#beacff; --ink:#6537b9 }
+.badge.key { --accent:#8cdfff; --ink:#005882 }
+.beyond { margin-top:clamp(36px,5vw,72px) }
+.more-projects { display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,5vw,76px); border-block:1px solid var(--line); margin-top:16px }
+.more-projects a { display:flex; align-items:center; gap:16px; min-height:96px; padding:15px 0 }
+.more-projects a>span:not(.badge) { display:grid; gap:2px; line-height:1.25; overflow-wrap:anywhere }
+.more-projects strong { font:700 1.25rem var(--heading); letter-spacing:-.04em }
+.more-projects strong+span { color:var(--sub); font-size:1rem }
+.more-projects a>.icon { margin-left:auto; color:var(--blue) }
+.product-story .story-info .setup-links { row-gap:8px }
+.product-story .story-info details>p { margin-block:10px }
+.product-story .story-info pre { font:400 .86rem/1.55 var(--mono) }
+/* A local scrim keeps the small labels legible over the bright parts of both illustrations. */
+.commercial .poster::after, .commercial .sea::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg,#110a31a6 0%,#15062978 35%,transparent 82%);
+}
+.commercial .sea::before { background:linear-gradient(140deg,#031326a9,transparent 64%) }
+.commercial .poster>span, .commercial .poster small { z-index:1 }
+.commercial .poster small, .commercial .sea small { font-size:12px }
+.commercial .caseViewer .caption { margin:14px auto 0; max-width:60ch; font-size:.97rem; line-height:1.42; text-wrap:pretty }
+.privacy .intro { margin-bottom:clamp(30px,4vw,56px) }
+.privacy .intro .lede { max-width:75ch }
+.privacy-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(248px,26%); gap:clamp(32px,5vw,78px); align-items:start }
+.contents { grid-column:2; grid-row:1; position:sticky; top:24px; border-top:2px solid var(--blue); padding-top:18px }
+.contents summary { display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; font:500 .82rem/1.5 var(--mono); color:var(--quiet); letter-spacing:.065em; text-transform:uppercase }
+.contents summary .icon { transform:rotate(90deg) }
+.contents [open] summary .icon { transform:rotate(-90deg) }
+.contents a { display:flex; align-items:center; justify-content:space-between; padding-block:12px; gap:8px; border-bottom:1px solid var(--line); line-height:1.3; font-weight:600 }
+.contents a .icon { width:1rem; color:var(--blue); transform:rotate(90deg) }
+.privacy-body { grid-column:1; grid-row:1; min-width:0; overflow-wrap:anywhere }
+.privacy-body h2 { margin-bottom:20px }
+.privacy-body .policy { margin-bottom:9px }
+.privacy-body .policy summary { padding:16px 20px; gap:17px; line-height:1.25 }
+.privacy-body .policy small { display:block; font-size:1rem; margin-top:3px; font-weight:480; color:var(--sub) }
+.privacy-body .policy .badge { width:42px }
+.policy summary>.icon { color:var(--blue) }
+.policy summary:hover,.policy[open] summary { color:var(--blue) }
+.policy[open] { border-color:color-mix(in srgb,var(--blue) 46%,var(--line)) }
+.privacy-body .policy>div { margin:2px 20px 0 79px; padding:18px 0 22px; border-top:1px solid var(--line) }
+.privacy-body p { line-height:1.56; max-width:78ch }
+.privacy-body .policy h3 { font:700 1.16rem/1.3 "Sofia Sans",system-ui,sans-serif; letter-spacing:-.018em; margin:20px 0 4px; color:var(--text) }
+.privacy-body .policy a, .arveil-notice a, .common-policy .actions>a:not(.btn) { color:var(--blue); font-weight:610 }
+.privacy-body .policy a { display:inline-block; margin-top:16px }
+.privacy-body a:not(.btn):hover { text-decoration:underline; text-underline-offset:4px }
+.arveil-notice { margin-top:23px; font-size:1rem }
+.common-policy { margin-top:clamp(42px,5vw,68px) }
+.common-policy section { padding:24px 0; border-top:1px solid var(--line) }
+.common-policy section:target h3 { color:var(--blue) }
+.common-policy h3 { margin-bottom:9px; font-size:1.32rem }
+.common-policy .actions { gap:18px 26px; margin-top:4px; font-size:1rem }
+@media (max-height:580px) { .contents { position:static } }
+@media (max-width:860px) {
+  .privacy-grid { display:flex; flex-direction:column; gap:28px; align-items:stretch }
+  .contents { position:static; padding:0; border-block:1px solid var(--line) }
+  .contents summary { min-height:50px; padding:12px 0; color:var(--blue) }
+  .contents a { min-height:46px; padding:10px 0; font-size:1rem }
+  .contents a:last-child { border-bottom:0 }
+  .privacy-body .policy>div { margin-inline:18px }
+}
+@media (max-width:680px) {
+  .more-projects { grid-template-columns:minmax(0,1fr); gap:0 }
+  .more-projects a+a { border-top:1px solid var(--line) }
+  .beyond .under { flex-wrap:wrap }
+  .privacy-body .policy summary { padding:15px; gap:12px }
+  .privacy-body .policy .badge { width:36px }
+  .privacy-body .policy small { font-size:.94rem }
+  .privacy-body .policy>div { margin-inline:15px }
+  .common-policy section { padding:19px 0 }
+  .common-policy .btn { max-width:100%; white-space:normal }
+  .commercial .caseViewer .caption { text-align:start; font-size:.93rem }
+}

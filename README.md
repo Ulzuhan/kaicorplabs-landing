@@ -40,6 +40,13 @@ All nine product pages use the same screenshot viewer and layout under
 from the catalog. For a new product, add its `STORY_ICONS` entry, artwork,
 localized copy, position in `ORDER` and at least one use case in `CASES`.
 Keep the regular links and the full directory usable without JavaScript.
+The short labels ending in `.desc` also feed the shared app switcher.
+For Labs, use `.catalog` for the tile and title, `portfolio.d_*` for the
+featured description, `.use` for access and `.self` for hosting. The
+`SETTINGS` values in `scripts/render_landing.py` illustrate individual
+settings documented by each project. Check them against the source on
+release and keep credentials and live origins out of the examples.
+
 Choose a featured product directly with `/projects/?product=docdrop` or
 `/projects/?product=qr-forge`. The default is TripPanel.
 
@@ -56,6 +63,22 @@ Provide a 1440 × 966 WebP in both themes for each locale and a localized
 1200 × 630 JPEG for each social preview. Match the asset names in the
 renderer and tests. Bump the file version when replacing an asset that has
 already shipped, since nginx caches these files for a year.
+
+## Privacy and text indexes
+
+Run `python3 scripts/build-site.py --write` after updating a translation.
+The four `llms.txt` indexes are generated alongside the HTML. Both use the
+same product descriptions, access rules, use cases and privacy paragraphs.
+Keep a concise `.data` summary for each product. The detailed privacy
+view takes `<slug>.policy.<topic>` in reading order and the heading from
+`topic.<topic>`. TripPanel retains the existing `trip.policy.` prefix.
+A direct link such as `/es/privacy/#linkup` opens the matching section.
+
+The directory lists hosted tools. Games and Arveil have their own entry
+points. The StatusDrop dashboard uses `/app` and the KaiCorp status
+page uses `/`. The same distinction applies to the shared launcher and
+the system status link. Check the generated files with
+`python3 scripts/build-site.py --check` and `python3 scripts/check-assets.py`.
 
 ## Portfolio and deployment plans
 

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LinkUp · Liens courts · KaiCorp Labs</title>
-<meta name="description" content="Donnez une adresse courte au programme d’un festival. Retirez les paramètres de suivi, gardez le jour choisi et consultez le nombre de clics.">
+<title>LinkUp · Liens courts et tests A/B · KaiCorp Labs</title>
+<meta name="description" content="Gardez la même adresse courte pour votre événement. Passez de la billetterie au programme, adaptez la langue et comparez les clics par destination.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/fr/projects/linkup/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/linkup/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/linkup/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/linkup/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/fr/projects/linkup/">
-<meta property="og:title" content="LinkUp · Liens courts · KaiCorp Labs">
-<meta property="og:description" content="Donnez une adresse courte au programme d’un festival. Retirez les paramètres de suivi, gardez le jour choisi et consultez le nombre de clics.">
+<meta property="og:title" content="LinkUp · Liens courts et tests A/B · KaiCorp Labs">
+<meta property="og:description" content="Gardez la même adresse courte pour votre événement. Passez de la billetterie au programme, adaptez la langue et comparez les clics par destination.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-linkup-fr-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LinkUp · Liens courts · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/linkup/", "@type": "SoftwareApplication", "name": "LinkUp", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-linkup-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/linkup"}</script>
+<meta property="og:image:alt" content="LinkUp · Liens courts et tests A/B · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/linkup/", "@type": "SoftwareApplication", "name": "LinkUp", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-linkup-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/linkup", "description": "Gardez la même adresse courte pour votre événement. Passez de la billetterie au programme, adaptez la langue et comparez les clics par destination.", "inLanguage": "fr"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -76,8 +77,8 @@
   <section class="story-top">
     <div class="story-copy">
       <div class="identity"><span class="badge linkup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#linkup"/></svg></span> LinkUp <span class="tag">En ligne</span></div>
-      <h1>Des liens courts. <span>Des URL épurées.</span></h1>
-      <p class="lede">Donnez une adresse courte au programme d’un festival. Retirez les paramètres de suivi, gardez le jour choisi et consultez le nombre de clics.</p>
+      <h1>Un lien court. <span>La bonne destination.</span></h1>
+      <p class="lede">Gardez la même adresse courte pour votre événement. Passez de la billetterie au programme, adaptez la langue et comparez les clics par destination.</p>
       <div class="actions"><a class="btn launch" href="https://link.kaicorplabs.com/?lang=fr">Ouvrir LinkUp <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Installer <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
     </div>
     <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/linkup-fr-dark-v1.webp" aria-label="Agrandir la capture · link.kaicorplabs.com">
@@ -89,18 +90,24 @@
         </a></div></div>
   </section>
   <section class="benefits" aria-label="Fonctionnement">
-    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><h2>Vérifiez la destination</h2><p>Dans l’exemple, day=2 ouvre toujours le deuxième jour du festival. LinkUp retire utm_source de l’adresse.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg><h2>Choisissez un alias</h2><p>Choisissez un nom facile à retenir comme /agenda. Pour une campagne temporaire, limitez la durée ou le nombre de clics.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg><h2>Suivez les clics</h2><p>Consultez le total des clics et l’heure du dernier clic pour chaque lien. Une même personne peut cliquer plusieurs fois.</p></article>
+    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><h2>Vérifiez la destination</h2><p>Dans l’exemple, day=2 ouvre toujours le deuxième jour du festival. LinkUp retire utm_source de l’adresse.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg><h2>Choisissez un alias</h2><p>Choisissez un nom facile à retenir comme /agenda. Pour une campagne temporaire, limitez la durée ou le nombre de clics.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg><h2>Comparez les variantes</h2><p>Comparez les clics quotidiens de deux destinations. Vérifiez combien de visites chaque variante a reçues avant de modifier la répartition.</p></article>
   </section>
   <section class="story-info">
     <div><h2>Accès et confidentialité</h2>
-      <p><a href="/fr/account/">Utilisez KaiCorp Account pour accéder à nos outils hébergés. Nous examinons personnellement votre première demande.</a></p>
+      <p>Gérez vos liens avec KaiCorp Account. Les visiteurs ont besoin d’une adresse courte valide et du code PIN si vous en avez défini un. Un lien suspendu, expiré ou épuisé cesse de rediriger.</p>
+      <div class="setup-links access-links">
+        <a href="/fr/account/">Demander l’accès <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>Nous conservons la destination, l’alias, le créateur, le nombre de clics et l’heure du dernier. LinkUp ne conserve ni IP, ni cookie, ni référent du visiteur. Le routage par appareil lit l’identifiant du navigateur sans le garder.</p><a href="/fr/privacy/#linkup">En savoir plus <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>LinkUp conserve l’URL principale saisie et la destination utilisée pour la redirection après retrait des paramètres de suivi reconnus. Les rapports comptent les redirections, y compris les visites répétées. Ils ne mesurent pas les achats de billets.</p><a href="/fr/privacy/#linkup">Détails sur la confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Héberger votre instance</h2>
-      <p>Un binaire Go sert le tableau de bord et utilise SQLite.</p><pre>docker pull ghcr.io/ulzuhan/linkup:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/linkup#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Choisissez une adresse publique stable et un stockage persistant pour SQLite. Configurez le fournisseur d’identité et testez le domaine avant de diffuser les liens.</p>
+      <details><summary>Exemple de configuration <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>LINKUP_PUBLIC_HOST=go.example.com</code></pre><p>Ce paramètre est un exemple. Consultez le guide pour connaître les autres prérequis avant le démarrage.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/linkup#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/linkup/blob/main/DEPLOYMENT.md">Guide de déploiement <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/linkup"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Code sur GitHub</a></div>
     </div>
   </section>

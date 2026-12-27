@@ -21,6 +21,29 @@
     });
 
     const filters = document.querySelector(".filters");
+    const contents = document.querySelector(".privacy .contents details");
+    const compact = matchMedia("(max-width: 860px)");
+    if (contents) {
+      const fitIndex = () => { contents.open = !compact.matches; };
+      fitIndex();
+      compact.addEventListener("change", fitIndex);
+      // Re-selecting the current section does not fire hashchange.
+      contents.addEventListener("click", event => {
+        if (compact.matches && event.target.closest("a") && event.button === 0 &&
+            !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) contents.open = false;
+      });
+      // Keep an expanded product addressable after a language change or refresh.
+      document.querySelectorAll(".policy[id]").forEach(section => {
+        section.addEventListener("toggle", () => {
+          const anchor = "#" + section.id;
+          if (!section.open && location.hash !== anchor) return;
+          const hash = section.open ? anchor : "";
+          if (location.hash === hash) return;
+          history.replaceState(history.state, "", location.pathname + location.search + hash);
+          syncLocation();
+        });
+      });
+    }
     function syncLocation() {
       if (filters) {
         const options = Array.from(filters.querySelectorAll("button"));
@@ -31,6 +54,7 @@
         });
       }
       const target = document.getElementById(location.hash.slice(1));
+      if (contents && compact.matches && target && target.closest(".privacy-body")) contents.open = false;
       if (target?.matches(".policy")) target.open = true;
       document.querySelectorAll(".kn-languages a").forEach(a => { a.hash = location.hash; });
     }

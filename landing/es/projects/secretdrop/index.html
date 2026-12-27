@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SecretDrop · Secretos de un solo uso · KaiCorp Labs</title>
-<meta name="description" content="Comparte la contraseña del wifi del estudio con una visita. Elige una lectura y 24 horas de validez. El enlace caduca en cuanto se alcanza uno de los límites.">
+<title>SecretDrop · Mensajes con límite de lecturas · KaiCorp Labs</title>
+<meta name="description" content="Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/es/projects/secretdrop/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/secretdrop/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/secretdrop/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/secretdrop/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/secretdrop/">
-<meta property="og:title" content="SecretDrop · Secretos de un solo uso · KaiCorp Labs">
-<meta property="og:description" content="Comparte la contraseña del wifi del estudio con una visita. Elige una lectura y 24 horas de validez. El enlace caduca en cuanto se alcanza uno de los límites.">
+<meta property="og:title" content="SecretDrop · Mensajes con límite de lecturas · KaiCorp Labs">
+<meta property="og:description" content="Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SecretDrop · Secretos de un solo uso · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/secretdrop/", "@type": "SoftwareApplication", "name": "SecretDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/secretdrop"}</script>
+<meta property="og:image:alt" content="SecretDrop · Mensajes con límite de lecturas · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/secretdrop/", "@type": "SoftwareApplication", "name": "SecretDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/secretdrop", "description": "Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.", "inLanguage": "es"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -76,8 +77,8 @@
   <section class="story-top">
     <div class="story-copy">
       <div class="identity"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#secretdrop"/></svg></span> SecretDrop <span class="tag">En línea</span></div>
-      <h1>Una lectura. <span>El enlace caduca.</span></h1>
-      <p class="lede">Comparte la contraseña del wifi del estudio con una visita. Elige una lectura y 24 horas de validez. El enlace caduca en cuanto se alcanza uno de los límites.</p>
+      <h1>Envía un secreto. <span>Limita las lecturas.</span></h1>
+      <p class="lede">Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.</p>
       <div class="actions"><a class="btn launch" href="https://secret.kaicorplabs.com/?lang=es">Abrir SecretDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
     </div>
     <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/secretdrop-es-dark-v1.webp" aria-label="Ampliar captura · secret.kaicorplabs.com">
@@ -93,14 +94,20 @@
   </section>
   <section class="story-info">
     <div><h2>Acceso y privacidad</h2>
-      <p><a href="/es/account/">Accede a las herramientas que alojamos con KaiCorp Account. Revisamos personalmente la primera solicitud.</a></p>
+      <p>Inicia sesión para compartir una contraseña, código o un mensaje. Elige entre 1 y 10 lecturas y de 1 a 168 horas de validez. Al destinatario le basta el enlace completo.</p>
+      <div class="setup-links access-links">
+        <a href="/es/account/">Solicitar acceso <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Privacidad <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>El navegador cifra tu mensaje con AES-256-GCM. La clave va después de # en el enlace y el navegador la excluye de la petición. El servidor recibe el mensaje cifrado, el vector de inicialización y los datos de uso. Las nuevas copias excluyen los mensajes.</p><a href="/es/privacy/#secretdrop">Más información <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>El navegador cifra tu mensaje con AES-256-GCM. La clave va después de # en el enlace y el navegador la excluye de la petición. El servidor recibe el mensaje cifrado, el vector de inicialización y los datos de uso. Las nuevas copias excluyen los mensajes.</p><a href="/es/privacy/#secretdrop">Todos los detalles de privacidad <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Instala tu propia instancia</h2>
-      <p>Los límites compartidos por defecto son 100 MiB y 1000 registros, incluidos los de enlaces agotados.</p><pre>docker pull ghcr.io/ulzuhan/secretdrop:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/secretdrop#readme">Guía de instalación <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Los límites compartidos por defecto son 100 MiB y 1000 registros, incluidos los de enlaces agotados.</p>
+      <details><summary>Ejemplo de configuración <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>SECRETDROP_STORE_DIR=/data</code></pre><p>Este es un ajuste de ejemplo. Consulta en la guía los demás requisitos antes de iniciar el servicio.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/secretdrop#readme">Guía de instalación <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/secretdrop/blob/main/DEPLOYMENT.md">Guía de despliegue <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/secretdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código en GitHub</a></div>
     </div>
   </section>

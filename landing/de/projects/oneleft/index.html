@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OneLeft · Spielesammlung · KaiCorp Labs</title>
+<title>OneLeft · Spielesammlung und Wunschliste · KaiCorp Labs</title>
 <meta name="description" content="Sortiere Module, Discs und digitale Spiele nach Konsole. Teile deinen Wunschzettel, damit deine Freunde das passende Geschenk finden.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/de/projects/oneleft/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/oneleft/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/oneleft/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/oneleft/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/de/projects/oneleft/">
-<meta property="og:title" content="OneLeft · Spielesammlung · KaiCorp Labs">
+<meta property="og:title" content="OneLeft · Spielesammlung und Wunschliste · KaiCorp Labs">
 <meta property="og:description" content="Sortiere Module, Discs und digitale Spiele nach Konsole. Teile deinen Wunschzettel, damit deine Freunde das passende Geschenk finden.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-oneleft-de-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OneLeft · Spielesammlung · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/oneleft/", "@type": "SoftwareApplication", "name": "OneLeft", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-oneleft-de-v1.jpg", "sameAs": "https://github.com/Ulzuhan/oneleft"}</script>
+<meta property="og:image:alt" content="OneLeft · Spielesammlung und Wunschliste · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/oneleft/", "@type": "SoftwareApplication", "name": "OneLeft", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-oneleft-de-v1.jpg", "sameAs": "https://github.com/Ulzuhan/oneleft", "description": "Sortiere Module, Discs und digitale Spiele nach Konsole. Teile deinen Wunschzettel, damit deine Freunde das passende Geschenk finden.", "inLanguage": "de"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -92,13 +93,19 @@
   </section>
   <section class="story-info">
     <div><h2>Zugang und Datenschutz</h2>
-      <p><a href="/de/account/">Mit KaiCorp Account hast du Zugang zu den von uns gehosteten Tools. Wir prüfen deine erste Anfrage persönlich.</a></p>
+      <p>Melde dich an, um physische Exemplare hinzuzufügen oder Steam-Dateien im Format .acf oder JSON zu importieren. Öffentliche Profile lassen sich ohne Konto durchsuchen. Den Eintrag im Verzeichnis bestimmst du.</p>
+      <div class="setup-links access-links">
+        <a href="/de/account/">Zugang beantragen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Datenschutz <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>Deine Sammlung ist standardmäßig privat. Du entscheidest, was du veröffentlichst. Öffentliche Profile können verifizierte IGDB-Cover zeigen. Persönliche Fotos bleiben privat. Bei der Coversuche erhält IGDB den Suchbegriff. Jeder Assistent hat eigene Berechtigungen.</p><a href="/de/privacy/#oneleft">Mehr erfahren <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>Deine Sammlung ist zunächst privat. Du wählst die Spiele, Wünsche und Kauflinks aus, die du teilst. Öffentliche Profile können IGDB-Cover anzeigen. Persönliche Fotos bleiben privat. Die Coversuche übermittelt Titel oder Spielkennung an IGDB und ruft das Cover über die Bild-ID ab.</p><a href="/de/privacy/#oneleft">Alle Datenschutzhinweise <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Selbst betreiben</h2>
-      <p>Betreibe OneLeft mit SQLite und OpenID Connect. Richte Steam und IGDB für den Online-Import und die Coversuche separat ein.</p><pre>docker pull ghcr.io/ulzuhan/oneleft:latest</pre>
+      <p>Betreibe eine Instanz mit dauerhaftem SQLite-Speicher, HTTPS und einem mit KaiCorp Account kompatiblen Identitätsanbieter. IGDB und die Steam Web API benötigen eigene Zugangsdaten. Der Steam-Dateiimport funktioniert auch ohne sie.</p>
+      <details><summary>Beispieleinstellung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>ONELEFT_ORIGIN=https://library.example.com</code></pre><p>Dies ist eine einzelne Einstellung. Prüfe vor dem Start die weiteren Anforderungen in der Anleitung.</p>
+      </details>
       <div class="setup-links"><a href="https://github.com/Ulzuhan/oneleft#readme">Installationsanleitung <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/oneleft"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Quellcode auf GitHub</a></div>
     </div>

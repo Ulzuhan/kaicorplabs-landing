@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixelforge · Outils d’image · KaiCorp Labs</title>
-<meta name="description" content="Comparez la photo originale au détourage. Vérifiez les contours, puis téléchargez un PNG transparent pour votre boutique.">
+<title>Pixelforge · Détourage et conversion en SVG · KaiCorp Labs</title>
+<meta name="description" content="Détourez un produit, retouchez ses contours à la main et exportez un PNG transparent pour votre boutique. Vous pouvez aussi convertir un logo en SVG.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/fr/projects/pixelforge/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/pixelforge/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/pixelforge/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/pixelforge/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/fr/projects/pixelforge/">
-<meta property="og:title" content="Pixelforge · Outils d’image · KaiCorp Labs">
-<meta property="og:description" content="Comparez la photo originale au détourage. Vérifiez les contours, puis téléchargez un PNG transparent pour votre boutique.">
+<meta property="og:title" content="Pixelforge · Détourage et conversion en SVG · KaiCorp Labs">
+<meta property="og:description" content="Détourez un produit, retouchez ses contours à la main et exportez un PNG transparent pour votre boutique. Vous pouvez aussi convertir un logo en SVG.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-pixelforge-fr-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixelforge · Outils d’image · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/pixelforge/", "@type": "SoftwareApplication", "name": "Pixelforge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-pixelforge-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/pixelforge"}</script>
+<meta property="og:image:alt" content="Pixelforge · Détourage et conversion en SVG · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/pixelforge/", "@type": "SoftwareApplication", "name": "Pixelforge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-pixelforge-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/pixelforge", "description": "Détourez un produit, retouchez ses contours à la main et exportez un PNG transparent pour votre boutique. Vous pouvez aussi convertir un logo en SVG.", "inLanguage": "fr"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -77,7 +78,7 @@
     <div class="story-copy">
       <div class="identity"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg></span> Pixelforge <span class="tag">En ligne</span></div>
       <h1>Gardez le sujet. <span>Retirez le fond.</span></h1>
-      <p class="lede">Comparez la photo originale au détourage. Vérifiez les contours, puis téléchargez un PNG transparent pour votre boutique.</p>
+      <p class="lede">Détourez un produit, retouchez ses contours à la main et exportez un PNG transparent pour votre boutique. Vous pouvez aussi convertir un logo en SVG.</p>
       <div class="actions"><a class="btn launch" href="https://pixel.kaicorplabs.com/?lang=fr">Ouvrir Pixelforge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Installer <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
     </div>
     <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/pixelforge-fr-dark-v1.webp" aria-label="Agrandir la capture · pixel.kaicorplabs.com">
@@ -93,14 +94,20 @@
   </section>
   <section class="story-info">
     <div><h2>Accès et confidentialité</h2>
-      <p><a href="/fr/account/">Utilisez KaiCorp Account pour accéder à nos outils hébergés. Nous examinons personnellement votre première demande.</a></p>
+      <p>Connectez-vous pour traiter des images. Prévisualisez un fichier ou choisissez jusqu’à 12 images par lot pour un total de 100 Mo. Confirmez pour les traiter dans l’ordre. Téléchargez les résultats séparément ou dans une archive ZIP.</p>
+      <div class="setup-links access-links">
+        <a href="/fr/account/">Demander l’accès <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>Notre serveur traite les images sans les transmettre à un service de retouche externe. Les images sont supprimées à la fin du traitement.</p><a href="/fr/privacy/#pixelforge">En savoir plus <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>L’aperçu reste dans le navigateur. Le lancement envoie l’original et les réglages au serveur Pixelforge. Les lots sont transmis après confirmation. Le serveur traite l’image sans passer par un éditeur externe. Les retouches et l’export en PNG, JPEG et WebP se font dans le navigateur.</p><a href="/fr/privacy/#pixelforge">Détails sur la confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Héberger votre instance</h2>
-      <p>Le premier démarrage télécharge quatre modèles, environ 400 Mo au total, et vérifie leurs empreintes.</p><pre>docker pull ghcr.io/ulzuhan/pixelforge:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/pixelforge#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Autorisez le téléchargement initial des modèles et réservez un espace temporaire privé pour les envois. Adaptez la file et le nombre de traitements simultanés à la mémoire disponible.</p>
+      <details><summary>Exemple de configuration <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>PIXELFORGE_MAX_JOBS=1</code></pre><p>Ce paramètre est un exemple. Consultez le guide pour connaître les autres prérequis avant le démarrage.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/pixelforge#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/pixelforge/blob/main/DEPLOYMENT.md">Guide de déploiement <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/pixelforge"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Code sur GitHub</a></div>
     </div>
   </section>
