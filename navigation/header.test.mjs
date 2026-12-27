@@ -38,3 +38,23 @@ test("theme-specific links remain available with a product control",()=>{
   ]});
   for(const mode of ["light","dark"]) assert.ok(html.includes('data-kn-for-theme="'+mode+'"'));
 });
+
+test("update only the version and shortcut in existing Go templates",async()=>{
+  const {updateHeader}=await import("./tools.mjs");
+  const tpl='<header data-kc-version="old">{{.Action}}<summary class="kn-trigger" aria-label="{{.Caption}}"></summary></header>';
+  const after=updateHeader(tpl,"new");
+  assert.equal(after, tpl.replace('"old"','"new"').replace('aria-label=', 'aria-keyshortcuts="Control+K Meta+K" aria-label='));
+  assert.equal(updateHeader(after,"new"),after);
+  assert.throws(()=>updateHeader(tpl+tpl,"new"),/ambiguous/);
+  assert.throws(()=>updateHeader(tpl.replace("kn-trigger","unrelated"),"new"),/Missing/);
+});
+test("script-free theme variants apply to all three footer links as well as products",()=>{
+  const modes=["system","light","dark"];
+  const html=render({links:{...defaults.links,modes},native:true,entries:[
+    {slug:"oneleft",name:"OneLeft",href:"/",description:"Games",
+     themeLinks:modes.map(mode=>({mode,href:"/?kc_theme="+mode}))},
+  ]});
+  assert.match(html,/popover="auto"/);
+  for(const mode of modes) assert.equal(html.split('data-kn-for-theme="'+mode+'"').length-1,4);
+  assert.doesNotMatch(html,/aria-keyshortcuts|<script/);
+});

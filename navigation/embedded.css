@@ -1,0 +1,13 @@
+/* Tools with an existing product toolbar use the same disclosures in slots. */
+.kn.kn-embedded {position:relative;background:transparent;border:0;display:inline-flex;align-items:center;flex:none}
+.kn.kn-embedded:has(details[open]) {z-index:40}
+.kn.kn-embedded :is(.kn-trigger,.kn-caption button) {width:40px;height:40px}
+.kn.kn-embedded .kn-switch > nav {height:auto;display:block;transform:none;gap:0;right:auto;bottom:auto;text-align:left}
+.kn.kn-embedded .kn-switch:not([open]) > nav {display:none}
+.kn.kn-embedded .kn-controls summary {height:40px}
+@media(max-width:560px){
+  .kn.kn-embedded .kn-switch > .kn-pop {position:fixed;inset:58px 12px auto;width:auto}
+}
+@media(pointer:coarse){
+  .kn.kn-embedded :is(button,summary,.kn-foot a,.kn-controls a){min-height:44px;min-width:44px}
+}
