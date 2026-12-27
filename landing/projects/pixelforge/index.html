@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixelforge · Image tools · KaiCorp Labs</title>
-<meta name="description" content="Compare the original photo with the cutout. Check fine edges, then download a transparent PNG for your shop.">
+<title>Pixelforge · Background removal and SVG · KaiCorp Labs</title>
+<meta name="description" content="Turn a product photo into a clean cutout. Restore fine edges by hand, export a transparent PNG or turn a logo into a scalable SVG.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/projects/pixelforge/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/pixelforge/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/pixelforge/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/pixelforge/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/projects/pixelforge/">
-<meta property="og:title" content="Pixelforge · Image tools · KaiCorp Labs">
-<meta property="og:description" content="Compare the original photo with the cutout. Check fine edges, then download a transparent PNG for your shop.">
+<meta property="og:title" content="Pixelforge · Background removal and SVG · KaiCorp Labs">
+<meta property="og:description" content="Turn a product photo into a clean cutout. Restore fine edges by hand, export a transparent PNG or turn a logo into a scalable SVG.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-pixelforge-en-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixelforge · Image tools · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/projects/pixelforge/", "@type": "SoftwareApplication", "name": "Pixelforge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-pixelforge-en-v1.jpg", "sameAs": "https://github.com/Ulzuhan/pixelforge"}</script>
+<meta property="og:image:alt" content="Pixelforge · Background removal and SVG · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/projects/pixelforge/", "@type": "SoftwareApplication", "name": "Pixelforge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-pixelforge-en-v1.jpg", "sameAs": "https://github.com/Ulzuhan/pixelforge", "description": "Turn a product photo into a clean cutout. Restore fine edges by hand, export a transparent PNG or turn a logo into a scalable SVG.", "inLanguage": "en"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -77,8 +78,8 @@
     <div class="story-copy">
       <div class="identity"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg></span> Pixelforge <span class="tag">Hosted</span></div>
       <h1>Keep the subject. <span>Remove the background.</span></h1>
-      <p class="lede">Compare the original photo with the cutout. Check fine edges, then download a transparent PNG for your shop.</p>
-      <div class="actions"><a class="btn launch" href="https://pixel.kaicorplabs.com">Open Pixelforge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Self-host <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <p class="lede">Turn a product photo into a clean cutout. Restore fine edges by hand, export a transparent PNG or turn a logo into a scalable SVG.</p>
+      <div class="actions"><a class="btn launch" href="https://pixel.kaicorplabs.com/?lang=en">Open Pixelforge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Self-host <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
     </div>
     <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/pixelforge-en-dark-v1.webp" aria-label="Enlarge screenshot · pixel.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>pixel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
@@ -93,14 +94,20 @@
   </section>
   <section class="story-info">
     <div><h2>Access and privacy</h2>
-      <p><a href="/account/">Use KaiCorp Account to access the tools we host. We review your first request personally.</a></p>
+      <p>Sign in to process images. Preview one file or select up to 12 images per batch, 100 MB combined. Confirm the batch to process files in order and download results individually or as a ZIP.</p>
+      <div class="setup-links access-links">
+        <a href="/account/">Request tool access <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Privacy <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>Our server processes images without forwarding them to an external image service. Uploaded images are deleted when the job finishes.</p><a href="/privacy/#pixelforge">Learn more <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>The preview stays in your browser. Starting a job sends the original and settings to the Pixelforge server. Batches upload after confirmation. Processing runs on that server without an external image editor. Touch-ups and PNG, JPEG and WebP exports run in the browser.</p><a href="/privacy/#pixelforge">Full privacy details <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Run your own copy</h2>
-      <p>The first start downloads four models, around 400 MB in total, and checks their hashes.</p><pre>docker pull ghcr.io/ulzuhan/pixelforge:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/pixelforge#readme">Setup guide <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Allow model downloads at first startup and reserve private temporary space for uploads. Set queue capacity and concurrency to fit the memory available.</p>
+      <details><summary>Example setting <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>PIXELFORGE_MAX_JOBS=1</code></pre><p>This is one setting. Check the guide for the other requirements before starting the service.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/pixelforge#readme">Setup guide <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/pixelforge/blob/main/DEPLOYMENT.md">Deployment guide <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/pixelforge"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Source on GitHub</a></div>
     </div>
   </section>

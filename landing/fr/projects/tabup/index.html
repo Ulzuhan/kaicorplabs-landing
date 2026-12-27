@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TabUp · Dépenses partagées · KaiCorp Labs</title>
+<title>TabUp · Frais partagés et paiements · KaiCorp Labs</title>
 <meta name="description" content="Une personne a payé l’appartement, une autre le déjeuner. Ajoutez les billets de tram et voyez qui doit combien avant de quitter Lisbonne.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/fr/projects/tabup/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/tabup/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/tabup/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/tabup/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/fr/projects/tabup/">
-<meta property="og:title" content="TabUp · Dépenses partagées · KaiCorp Labs">
+<meta property="og:title" content="TabUp · Frais partagés et paiements · KaiCorp Labs">
 <meta property="og:description" content="Une personne a payé l’appartement, une autre le déjeuner. Ajoutez les billets de tram et voyez qui doit combien avant de quitter Lisbonne.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-tabup-fr-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TabUp · Dépenses partagées · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/tabup/", "@type": "SoftwareApplication", "name": "TabUp", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-tabup-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/tabup"}</script>
+<meta property="og:image:alt" content="TabUp · Frais partagés et paiements · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/tabup/", "@type": "SoftwareApplication", "name": "TabUp", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-tabup-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/tabup", "description": "Une personne a payé l’appartement, une autre le déjeuner. Ajoutez les billets de tram et voyez qui doit combien avant de quitter Lisbonne.", "inLanguage": "fr"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -93,14 +94,20 @@
   </section>
   <section class="story-info">
     <div><h2>Accès et confidentialité</h2>
-      <p><a href="/fr/account/">Utilisez KaiCorp Account pour accéder à nos outils hébergés. Nous examinons personnellement votre première demande.</a></p>
+      <p>Connectez-vous pour créer un groupe, joindre des reçus et enregistrer des paiements partiels. Avec le même compte et un accès aux deux outils, vous pouvez aussi répartir une dépense de groupe saisie dans TripPanel.</p>
+      <div class="setup-links access-links">
+        <a href="/fr/account/">Demander l’accès <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>Groupes, frais, règlements, commentaires et activité sont conservés. Les photos des reçus perdent leurs données EXIF et GPS. La lecture automatique est désactivée ici. Le fournisseur de taux reçoit devises et dates.</p><a href="/fr/privacy/#tabup">En savoir plus <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>Groupes, frais, règlements, commentaires et activité sont conservés. Les photos des reçus perdent leurs données EXIF et GPS. La lecture automatique est désactivée ici. Le fournisseur de taux reçoit devises et dates.</p><a href="/fr/privacy/#tabup">Détails sur la confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Héberger votre instance</h2>
-      <p>Utilisez SQLite avec des comptes locaux ou un fournisseur OpenID Connect.</p><pre>docker pull ghcr.io/ulzuhan/tabup:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/tabup#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Configurez des comptes locaux ou OpenID Connect. Conservez la base SQLite et les reçus sur un volume persistant. Intégrez les deux à votre plan de restauration.</p>
+      <details><summary>Exemple de configuration <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>TABUP_DATA_DIR=/data</code></pre><p>Ce paramètre est un exemple. Consultez le guide pour connaître les autres prérequis avant le démarrage.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/tabup#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/tabup/blob/main/DEPLOYMENT.md">Guide de déploiement <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/tabup"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Code sur GitHub</a></div>
     </div>
   </section>

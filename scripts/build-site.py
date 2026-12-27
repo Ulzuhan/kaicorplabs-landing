@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from render_landing import pages
+from render_landing import manifests, pages
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = {
@@ -150,6 +150,11 @@ def sync(root=ROOT, *, write=False):
         errores.extend(encaje_landing(rel, page_text))
         updated = ASSET_VER_RE.sub(lambda m: f"{m.group(1)}?v={hashes[m.group(1)]}", page_text)
         pendientes.append((root / rel, rel, updated))
+
+    for rel, updated in manifests(root, catalog):
+        page = root / rel
+        if not page.exists() or page.read_text(encoding="utf-8") != updated:
+            pendientes.append((page, rel, updated))
 
     # Nada se escribe si una sola página no encaja: o se regenera todo o no se toca nada.
     if errores:

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DocDrop · Archivos grandes · KaiCorp Labs</title>
-<meta name="description" content="Envía el vídeo original a máxima resolución. Reanuda una subida interrumpida y elige cuándo caduca el enlace.">
+<title>DocDrop · Envíos y solicitudes de archivos · KaiCorp Labs</title>
+<meta name="description" content="Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/es/projects/docdrop/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/docdrop/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/docdrop/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/docdrop/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/docdrop/">
-<meta property="og:title" content="DocDrop · Archivos grandes · KaiCorp Labs">
-<meta property="og:description" content="Envía el vídeo original a máxima resolución. Reanuda una subida interrumpida y elige cuándo caduca el enlace.">
+<meta property="og:title" content="DocDrop · Envíos y solicitudes de archivos · KaiCorp Labs">
+<meta property="og:description" content="Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-es-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DocDrop · Archivos grandes · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/docdrop"}</script>
+<meta property="og:image:alt" content="DocDrop · Envíos y solicitudes de archivos · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/docdrop", "description": "Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.", "inLanguage": "es"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -76,7 +77,7 @@
     <div class="story-copy">
       <div class="identity"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span> DocDrop <span class="tag">En línea</span></div>
       <h1>Archivos grandes, <span>enlaces temporales.</span></h1>
-      <p class="lede">Envía el vídeo original a máxima resolución. Reanuda una subida interrumpida y elige cuándo caduca el enlace.</p>
+      <p class="lede">Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.</p>
       <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=es">Abrir DocDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
     </div>
     <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-es-dark-v1.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
@@ -88,18 +89,24 @@
         </a></div></div>
   </section>
   <section class="benefits" aria-label="Cómo funciona">
-    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><h2>Envía el original</h2><p>Comparte hasta 10 GB por archivo de forma predeterminada. Si se corta la subida, retómala donde lo dejaste.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Decide cuándo caduca</h2><p>Elige una fecha de caducidad y un límite de descargas. El enlace deja de funcionar al alcanzar el primero de los dos.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/></svg><h2>Recibe archivos</h2><p>El destinatario puede descargar sin cuenta. Si necesitas que te envíe archivos, comparte un enlace de invitado.</p></article>
+    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><h2>Envía el original</h2><p>El límite predeterminado es de 10 GiB por archivo. Si se corta la subida, retómala donde lo dejaste.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Decide cuándo caduca</h2><p>Elige una fecha de caducidad y un límite de descargas. El enlace deja de funcionar al alcanzar el primero de los dos.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/></svg><h2>Recibe archivos</h2><p>El destinatario puede descargar sin cuenta. Si necesitas que te envíe archivos, comparte un enlace de invitado.</p></article>
   </section>
   <section class="story-info">
     <div><h2>Acceso y privacidad</h2>
-      <p><a href="/es/account/">Accede a las herramientas que alojamos con KaiCorp Account. Revisamos personalmente la primera solicitud.</a></p>
+      <p>Inicia sesión para gestionar envíos y pedir archivos. Los invitados pueden subir o descargar sin cuenta. Si el invitado cifra el archivo, pídele el enlace de descarga completo para recuperar la clave.</p>
+      <div class="setup-links access-links">
+        <a href="/es/account/">Solicitar acceso <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Privacidad <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>El navegador cifra por defecto cada archivo. La clave viaja en el fragmento de la URL, que el navegador excluye de las peticiones al servidor. Quien tenga el enlace completo podrá leer el archivo. Si desactivas el cifrado, también podremos leerlo. El acceso termina al caducar o alcanzar el límite de descargas. Las copias de seguridad pueden conservar archivos hasta su rotación.</p><a href="/es/privacy/#docdrop">Más información <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>Por defecto, el navegador cifra el archivo, su nombre y su tipo. Guarda la clave localmente y la añade después de # en el enlace. Esa parte se omite al solicitar el archivo al servidor. Quien tenga el enlace completo podrá leerlo mientras siga activo. Si desactivas el cifrado, el servidor también podrá leerlo.</p><a href="/es/privacy/#docdrop">Todos los detalles de privacidad <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Instala tu propia instancia</h2>
-      <p>Configura las cuotas de almacenamiento y la caducidad de tu instalación.</p><pre>docker pull ghcr.io/ulzuhan/docdrop:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/docdrop#readme">Guía de instalación <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Usa HTTPS para el cifrado en el navegador y monta un volumen persistente. Define el tamaño máximo por archivo y la cuota compartida antes de habilitar las subidas.</p>
+      <details><summary>Ejemplo de configuración <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>DOCDROP_MAX_FILE_BYTES=10737418240</code></pre><p>Este es un ajuste de ejemplo. Consulta en la guía los demás requisitos antes de iniciar el servicio.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/docdrop#readme">Guía de instalación <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/docdrop/blob/main/DEPLOYMENT.md">Guía de despliegue <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/docdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código en GitHub</a></div>
     </div>
   </section>

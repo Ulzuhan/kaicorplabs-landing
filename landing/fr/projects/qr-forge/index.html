@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR-Forge · QR codes dynamiques · KaiCorp Labs</title>
-<meta name="description" content="Orientez vos visiteurs vers un nouveau menu, programme ou site de réservation sans réimprimer le QR code.">
+<title>QR-Forge · QR statiques et dynamiques · KaiCorp Labs</title>
+<meta name="description" content="Imprimez les accès Wi-Fi sur une étiquette ou changez la destination d’une affiche déjà distribuée. Choisissez un QR code statique pour un contenu fixe ou dynamique pour une campagne.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
-<script src="/assets/theme.js?v=6feed520"></script>
+<script src="/assets/theme.js?v=df12447b"></script>
 <link rel="canonical" href="https://kaicorplabs.com/fr/projects/qr-forge/">
 <link rel="alternate" hreflang="en" href="https://kaicorplabs.com/projects/qr-forge/">
 <link rel="alternate" hreflang="es" href="https://kaicorplabs.com/es/projects/qr-forge/">
@@ -17,14 +17,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/qr-forge/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaicorplabs.com/fr/projects/qr-forge/">
-<meta property="og:title" content="QR-Forge · QR codes dynamiques · KaiCorp Labs">
-<meta property="og:description" content="Orientez vos visiteurs vers un nouveau menu, programme ou site de réservation sans réimprimer le QR code.">
+<meta property="og:title" content="QR-Forge · QR statiques et dynamiques · KaiCorp Labs">
+<meta property="og:description" content="Imprimez les accès Wi-Fi sur une étiquette ou changez la destination d’une affiche déjà distribuée. Choisissez un QR code statique pour un contenu fixe ou dynamique pour une campagne.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-qr-forge-fr-v1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="QR-Forge · QR codes dynamiques · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/qr-forge/", "@type": "SoftwareApplication", "name": "QR-Forge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-qr-forge-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/qr-forge"}</script>
+<meta property="og:image:alt" content="QR-Forge · QR statiques et dynamiques · KaiCorp Labs">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/qr-forge/", "@type": "SoftwareApplication", "name": "QR-Forge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-qr-forge-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/qr-forge", "description": "Imprimez les accès Wi-Fi sur une étiquette ou changez la destination d’une affiche déjà distribuée. Choisissez un QR code statique pour un contenu fixe ou dynamique pour une campagne.", "inLanguage": "fr"}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
 <script defer src="/assets/showcase/showcase-v1.js"></script>
+<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -76,7 +77,7 @@
     <div class="story-copy">
       <div class="identity"><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#qr-forge"/></svg></span> QR-Forge <span class="tag">En ligne</span></div>
       <h1>Imprimez une fois. <span>Changez la destination.</span></h1>
-      <p class="lede">Orientez vos visiteurs vers un nouveau menu, programme ou site de réservation sans réimprimer le QR code.</p>
+      <p class="lede">Imprimez les accès Wi-Fi sur une étiquette ou changez la destination d’une affiche déjà distribuée. Choisissez un QR code statique pour un contenu fixe ou dynamique pour une campagne.</p>
       <div class="actions"><a class="btn launch" href="https://qr.kaicorplabs.com/?lang=fr">Ouvrir QR-Forge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Installer <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
     </div>
     <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/qr-forge-fr-dark-v1.webp" aria-label="Agrandir la capture · qr.kaicorplabs.com">
@@ -88,18 +89,24 @@
         </a></div></div>
   </section>
   <section class="benefits" aria-label="Fonctionnement">
-    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3m5-3v2m-7 5h1m5-2v2h-1"/></svg><h2>Imprimez un QR dynamique</h2><p>Reliez l’affiche d’un festival à la billetterie et téléchargez le code au format PNG ou SVG.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg><h2>Modifiez la destination</h2><p>Le jour du festival, redirigez le même code vers le programme. Comparez les deux liens avant de confirmer.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg><h2>Suivez les scans</h2><p>Consultez les scans par jour et par pays pour savoir quand l’affiche a suscité le plus d’intérêt.</p></article>
+    <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3m5-3v2m-7 5h1m5-2v2h-1"/></svg><h2>Imprimez des étiquettes en série</h2><p>Importez un CSV de contacts ou de lieux. Choisissez le format des étiquettes et testez une feuille avant de lancer le tirage.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg><h2>Modifiez la destination</h2><p>Un QR code dynamique peut ouvrir la billetterie aujourd’hui et le programme demain. Changez sa destination dans QR-Forge sans remplacer l’affiche.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg><h2>Comparez les campagnes</h2><p>Comparez deux codes dynamiques ou deux campagnes sur une période. Consultez le tableau quotidien ou exportez les résultats en CSV.</p></article>
   </section>
   <section class="story-info">
     <div><h2>Accès et confidentialité</h2>
-      <p><a href="/fr/account/">Utilisez KaiCorp Account pour accéder à nos outils hébergés. Nous examinons personnellement votre première demande.</a></p>
+      <p>Gérez vos codes avec KaiCorp Account. La lecture est sans compte. Un code statique contient directement les données. Un code dynamique dépend d’une redirection active sur le domaine d’origine.</p>
+      <div class="setup-links access-links">
+        <a href="/fr/account/">Demander l’accès <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+      </div>
       <details><summary>Confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
-        <p>Nous stockons les codes et destinations. Les scans enregistrent la date, le pays et un identifiant de navigateur abrégé, sans IP ni référent. Durée par défaut de 365 jours.</p><a href="/fr/privacy/#qr-forge">En savoir plus <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
+        <p>QR-Forge conserve vos codes et leur contenu ou destination. Quiconque possède un QR code statique peut lire ses données, même un mot de passe Wi-Fi. QR-Forge ne comptabilise aucun scan de code statique. Le site lié peut compter ses propres visites.</p><a href="/fr/privacy/#qr-forge">Détails sur la confidentialité <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
       </details>
     </div>
     <div id="install"><h2>Héberger votre instance</h2>
-      <p>Réglez QRFORGE_PUBLIC_URL avant l’impression. Cette adresse fait partie de chaque code.</p><pre>docker pull ghcr.io/ulzuhan/qr-forge:latest</pre>
-      <div class="setup-links"><a href="https://github.com/Ulzuhan/qr-forge#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
+      <p>Configurez QRFORGE_PUBLIC_URL et testez un exemplaire imprimé avant le tirage. Gardez cette adresse active tant que les codes dynamiques sont en circulation.</p>
+      <details><summary>Exemple de configuration <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#next"/></svg></summary>
+        <pre><code>QRFORGE_PUBLIC_URL=https://qr.example.com</code></pre><p>Ce paramètre est un exemple. Consultez le guide pour connaître les autres prérequis avant le démarrage.</p>
+      </details>
+      <div class="setup-links"><a href="https://github.com/Ulzuhan/qr-forge#readme">Guide d’installation <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a href="https://github.com/Ulzuhan/qr-forge/blob/main/DEPLOYMENT.md">Guide de déploiement <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
         <a href="https://github.com/Ulzuhan/qr-forge"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Code sur GitHub</a></div>
     </div>
   </section>

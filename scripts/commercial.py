@@ -43,15 +43,15 @@ def visual(key, step, p):
                 f'{svg("check")}</div>')
 
     if key == 'agency':
-        files = [('forma.png', '1 920 × 1 080 px', 'pixelforge'), ('forma-26.zip', '2.8 GB · 100 %', 'docdrop'),
-                 ('drop.example/forma', p['expiry'], 'linkup')]
+        files = [('forma.png', '1 920 × 1 080 px', 'pixelforge'), ('forma.png + RAW', '2.8 GB · 100 %', 'docdrop'),
+                 ('drop.example/forma', p['expiry'], 'docdrop')]
         return f'<div class="poster">{artwork("campaign")}<span>FORMA<span>.</span></span><small>STUDIO / 26</small></div>' + row(*files[step])
     if key == 'events':
         image = svg('linkup') if step == 0 else artwork('example')
-        info = (p['programme'], 'forma.example/live', 'qr-forge') if step == 2 else (p['tickets'], 'go.example/forma', 'linkup')
+        info = (p['programme' if step == 2 else 'tickets'], 'go.example/forma', 'qr-forge' if step == 1 else 'linkup')
         return f'<div class="pass"><span>FORMA<span>.</span></span><small>LIVE / MADRID 26</small>{image}</div>' + row(*info)
     if key == 'business':
-        data = [('Q4.pdf', p['encrypted'], 'lock'), ('Q4.zip', '1 × ' + p['download'], 'docdrop'),
+        data = [('Q4.zip', p['encrypted'], 'lock'), ('Q4.zip', '1 × ' + p['download'], 'docdrop'),
                 (p['private'], p['read'], 'key')]
         return f'<div class="veil">{svg(data[step][2])}</div>' + row(*data[step])
     if key == 'tech':
@@ -109,7 +109,7 @@ class Portfolio:
 <section class="arcade" aria-labelledby="games-title"><div class="container">
   <div><p class="kicker">KaiCorp Games</p><h2 id="games-title">{t["games.head"]}</h2>
     <p class="lead">{t["games.copy"]}</p>
-    <a class="button primary" href="https://games.kaicorplabs.com/?lang={self.lang}">{t["games.cta"]} {svg("right")}</a>
+    <a class="button primary" href="{self.games_url()}">{t["games.cta"]} {svg("right")}</a>
   </div>
   <div class="shelves">{self.game_covers()}</div>
 </div></section>
@@ -150,14 +150,16 @@ class Portfolio:
         hidden = ' hidden' if embedded and key != 'agency' else ''
         steps, slides = [], []
         for i in range(3):
-            tool = products[0] if i == 0 or (key == 'business' and i == 1) else products[-1]
+            # The printed code contains the short URL. The final edit belongs to LinkUp.
+            first = i == 0 or (key, i) in {('business', 1), ('events', 2)}
+            tool = products[0] if first else products[-1]
             steps.append(f'<li><button type="button" data-step="{i}" aria-pressed="{str(i == 0).lower()}" '
                          f'disabled><span>0{i+1}</span>{p[key+str(i+1)]}</button></li>')
             slides.append(f"""<div data-slide="{i}"{'' if i == 0 else ' hidden'}>
         <div class="stagehead">{self.product_label(tool)}<span>{p['example']}</span></div>
         <div class="scene"><div class="{'monitor' if key == 'tech' else 'sample'}">{visual(key, i, p)}</div></div>
       </div>""")
-        note = f'<small class="caption">{p["help"]}</small>' if len(products) > 1 else ''
+        note = f'<small class="caption">{p[key+"Note"]}</small>'
         href = self.url('teams') + '#case=' + key + '&amp;tools=' + ','.join(products)
         more = self.url(key) if embedded else self.url(products[0])
         return f"""<article class="caseBody" data-panel="{key}"{hidden}>
@@ -209,20 +211,25 @@ class Portfolio:
             buttons.append(f'<button type="button" aria-pressed="{str(index == 0).lower()}" aria-controls="feature-{key}">'
                            f'{self.product_label(key)}{svg("forward")}</button>')
             if key == "trippanel":
-                launch = f'https://trippanel.kaicorplabs.com/demo?lang={self.lang}'
+                launch = self.trip_demo()
                 label = t['show.demo']
             else:
-                launch = self.apps[key]['url'] + self.apps[key].get('app_path', '/') + f'?lang={self.lang}'
-                label = t['open'].replace('{name}', escape(self.apps[key]['name']))
+                launch = self.launch_url(key)
+                label = self.launch_label(key)
             if key == 'oneleft':
-                example = self.apps[key]['url'] + '/?page=directory&amp;lang=' + self.lang
+                example = self.library_directory()
                 example_label = t['oneleft.directory']
+            elif key == 'statusdrop':
+                example = self.public_status()
+                example_label = t['statusdrop.public']
             else:
                 example = self.url(product_case(key))
                 example_label = p["look"]
+            access = 'preview' if self.apps[key]['status'] == 'preview' else (
+                'public' if key == 'statusdrop' else 'hosted')
             panels.append(f"""<article id="feature-{key}"{'' if index == 0 else ' hidden'}>
   <div class="featureCopy"><div><h2><a href="{self.url(key)}">{escape(self.apps[key]["name"])}</a></h2>
-    <p>{p["d_"+key]}</p></div>
+    <p>{p["d_"+key]}</p><span class="catalog-access">{t["explore."+access]}</span></div>
     <a href="{self.url('teams')}#tools={key}" class="button primary">{p["onePlan"]}{svg("right")}</a>
   </div>
   {self.showcase_frame(key, priority=index == 0)}
