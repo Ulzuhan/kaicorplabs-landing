@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 — 2026-12-27
+
+- Share the application menu with OneLeft and Games. Keep language and appearance across products, support keyboard navigation and use direct sign-in only for eligible tools on the current account.
+
 ## 1.8.3 — 2026-12-26
 
 - Renew the signed Arveil beta announcement until 24 February 2027 and show the new date on the
