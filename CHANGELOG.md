@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0 — 2026-12-27
+
+- Explain what each hosted tool does, what visitors can open without an account and how to install it. Give the StatusDrop dashboard and the public status page separate links.
+- Link each catalogue entry to its privacy details. Keep the selected section when switching languages and publish a text index in English, Spanish, French and German.
+- Show how to change the destination of a printed QR code with LinkUp and when to use a dynamic code in QR-Forge.
+- Improve the layout of pending access labels on small screens and the contrast of text in the interactive examples.
+
 ## 1.9.0 — 2026-12-27
 
 - Share the application menu with OneLeft and Games. Keep language and appearance across products, support keyboard navigation and use direct sign-in only for eligible tools on the current account.
