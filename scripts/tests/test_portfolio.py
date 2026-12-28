@@ -87,7 +87,12 @@ class PortfolioTests(unittest.TestCase):
                 with self.subTest(lang=lang, key=key):
                     path = {'home': '', 'teams': 'for-teams', 'workflows': 'workflows'}.get(key, f'workflows/{key}')
                     text = page(lang, path)
-                    image = f'assets/portfolio/social-{key}-{lang}-v2.jpg'
+                    version = 3 if key == 'group' else 2
+                    image = f'assets/portfolio/social-{key}-{lang}-v{version}.jpg'
+                    if key == 'group':
+                        previous = SITE / f'assets/portfolio/social-group-{lang}-v2.jpg'
+                        self.assertTrue(previous.is_file())
+                        self.assertNotEqual(previous.read_bytes(), (SITE / image).read_bytes())
                     self.assertIn(f'property="og:image" content="https://kaicorplabs.com/{image}"', text)
                     self.assertTrue((SITE / image).is_file())
                     for payload in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text):

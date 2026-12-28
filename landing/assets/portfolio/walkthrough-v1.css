@@ -1,0 +1,209 @@
+/* Only the examples on the home page and the five individual guides. */
+.commercial .walkthrough,.walkthrough .steps,.walkthrough .guide-intro .guide-switch {scroll-margin-top:74px}
+.commercial .walkthrough:not(.embedded) {padding-block:23px clamp(44px,5vw,78px)}
+.walkthrough .case-top {display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:0; border-bottom:var(--thin)}
+.walkthrough .case-top .caseBar {margin:0; border:0}
+.walkthrough .case-top .textLink {min-height:44px; font-size:16px; flex-shrink:0}
+.commercial .walkthrough:not(.embedded) .caseBody {padding-top:clamp(32px,4vw,58px)}
+.commercial .walkthrough .caseBody {align-items:start; grid-template-columns: minmax(0,46%) minmax(0,49%)}
+.commercial .walkthrough:not(.embedded) h1 {font-size:clamp(34px,3.5vw,52px);text-wrap:pretty}
+.walkthrough .guide-intro p {color:var(--soft);font-size:clamp(17px,1.32vw,20px);line-height:1.48;max-width:58ch}
+.walkthrough .guide-fallback {margin-top:18px;line-height:1.5}
+.walkthrough .guide-fallback summary {font-size:16px;font-weight:650;color:var(--sky);padding:0;min-height:45px}
+.walkthrough .guide-fallback summary:after {content:"+"}
+.walkthrough .guide-fallback[open] summary:after {content:"−"}
+.walkthrough .guide-fallback li {margin-block:8px}
+.walkthrough .guide-switch {display:inline-flex;align-items:stretch;gap:4px;border:var(--thin);padding:4px;border-radius:12px;background:var(--nav);max-width:100%}
+.walkthrough .guide-intro .guide-switch {margin-top:18px}
+.walkthrough .guide-switch button,.walkthrough .guide-action {padding:8px 14px;border-radius:8px;color:var(--soft);font-size:16px;font-weight:650;line-height:1.22;min-height:36px}
+.walkthrough .guide-switch button:hover {background:var(--surf);color:var(--ink)}
+.walkthrough .guide-switch button[aria-pressed=true] {color:var(--sky);background:var(--well);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sky) 38%,transparent)}
+.walkthrough .guide-switch button:focus-visible,.walkthrough .guide-action:focus-visible {outline-offset:1px}
+.walkthrough .guide-action {display:flex;justify-content:center;align-items:center;gap:9px;background:var(--primary);color:var(--on);min-height:42px;max-width:100%}
+.walkthrough .guide-action:hover {background:var(--sky)}
+.walkthrough .guide-action .ico {width:18px;height:18px;flex:none}
+.walkthrough .steps {gap:4px;margin-block:18px 22px}
+.walkthrough .steps li {min-width:0}
+.walkthrough .steps button {border-radius:13px;align-items:flex-start;gap:13px;line-height:1.35;padding:12px 15px 13px 11px}
+.walkthrough .steps button:not(:disabled):hover {background:var(--surf)}
+.walkthrough .steps button[aria-pressed=true]:enabled {background:linear-gradient(100deg,var(--well),color-mix(in srgb,var(--well) 17%,transparent));box-shadow:inset 2px 0 0 var(--sky)}
+.walkthrough .steps button .step-index {display:grid;place-items:center;border:var(--thin);border-radius:50%;height:32px;width:32px;font-size:12px;flex-shrink:0;line-height:1}
+.walkthrough .steps button[aria-pressed=true]:enabled .step-index {background:var(--primary);color:var(--on);border-color:var(--primary)}
+.walkthrough .steps button .step-content,.walkthrough .steps button[aria-pressed=true] .step-content {display:block;color:var(--soft);font:480 17px/1.38 var(--font);text-wrap:pretty}
+.walkthrough .steps button[aria-pressed=true]:enabled .step-content,.walkthrough .steps button:hover .step-content {color:var(--ink)}
+.walkthrough .steps .step-content small {display:block;font:500 11px/1.42 var(--mono);letter-spacing:.034em;text-transform:uppercase;margin-bottom:4px;color:var(--quiet)}
+.walkthrough .steps button[aria-pressed=true]:enabled small {color:var(--sky)}
+.walkthrough .caseViewer {align-self:center}
+.walkthrough .demo-stage {padding:22px 25px 18px;scroll-margin-top:74px;box-shadow:inset 0 1px 0 #ffffff08}
+.walkthrough .device {display:flex;align-items:center;gap:7px;font-weight:630}
+.walkthrough .stagehead {min-height:27px}
+.walkthrough .stagehead>span:last-child {color:var(--soft);font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.walkthrough .scene {min-height:378px;padding:24px 0}
+.walkthrough .scene .sample {width:min(100%,378px);background:var(--nav);box-shadow:0 18px 44px -15px #02091866,0 3px 12px -8px #02091855;isolation:isolate}
+.walkthrough .stagefoot button {width:44px;height:44px}
+.walkthrough .guide-privacy {display:block;margin:12px auto 0;text-align:center;font-size:14px;color:var(--soft);line-height:1.4}
+.commercial .walkthrough .caseViewer .caption {font-size:16px;margin:18px auto 0;max-width:57ch;line-height:1.45;color:var(--soft);text-wrap:pretty}
+.walkthrough .sample .fileRow {padding:15px 20px;line-height:1.32;gap:12px}
+.walkthrough .sample .fileRow small {color:var(--soft);font-size:15px;margin-top:2px}
+.walkthrough .sample .fileRow b {font-size:18px;font-weight:650}
+.walkthrough .sample .screenTitle {gap:8px;font-size:22px;text-wrap:balance}
+.walkthrough .sample .guide-switch {background:var(--paper);width:100%}
+.walkthrough .sample .guide-switch button {flex:1;min-width:0;font-size:15px;padding-inline:9px}
+.walkthrough [data-slide] {animation:guide-in .18s ease-out}
+@keyframes guide-in {from {opacity:.3;transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce) { .walkthrough [data-slide] {animation:none} }
+
+/* A pair of real Pixelforge demo assets. */
+.walkthrough .studio-image,.walkthrough .deliverable img {background:repeating-conic-gradient(#b8c1cf 0 25%,#e4ebf2 0 50%) 0 0 /22px 22px}
+.walkthrough .studio-image {aspect-ratio:3/2}
+.walkthrough .studio-image img {width:100%;height:100%;object-fit:contain}
+.walkthrough .art-agency.art-0 .guide-switch {margin:14px 16px 0;width:calc(100% - 32px)}
+.walkthrough .image-file,.walkthrough .deliverable {display:flex;align-items:center;gap:12px;justify-content:space-between;padding:13px 17px}
+.walkthrough .image-file {font-size:15px;flex-wrap:wrap}
+.walkthrough .image-file>span {color:var(--soft);font-size:14px}
+.walkthrough .art-agency .screenTitle {padding:20px 18px 10px}
+.walkthrough .deliverable b {flex:1;font-weight:600}
+.walkthrough .deliverable img {border-radius:7px}
+.walkthrough .deliverable .ico {color:var(--sky);width:18px}
+.walkthrough .deliverable+.fileRow {border-top:var(--thin);margin-top:8px}
+
+/* Both posters keep a stable address throughout the demo. */
+.commercial .walkthrough .pass {aspect-ratio:2.55;background:linear-gradient(107deg,#daff98,#8af2aa);border-bottom:1px dashed #1b362277}
+.walkthrough .pass::before {content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 9px,#41751a26 10px,transparent 11px);mask-image:linear-gradient(90deg,transparent,#000)}
+.commercial .walkthrough .pass>span:first-child {font-size:clamp(27px,3vw,46px);letter-spacing:-.09em}
+.commercial .walkthrough .pass>[data-route] {position:static;display:contents}
+.walkthrough .pass .ico,.walkthrough .pass img {top:50%;transform:translateY(-50%);width:31%;background:white;border-radius:9px}
+.commercial .walkthrough .pass .ico {padding:6%;color:#0e211c;height:auto;aspect-ratio:1}
+.commercial .walkthrough .pass img {padding:0;background:#fff;border-radius:4px}
+.walkthrough .art-events .fileRow small {font:13px/1.45 var(--mono);overflow-wrap:anywhere}
+.walkthrough .measure {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 17px 10px;border-top:var(--thin)}
+.walkthrough .measure>span {color:var(--soft);font-size:14px;line-height:1.2}
+.walkthrough .measure b {display:block;color:var(--ink);font:500 22px/1.35 var(--mono)}
+.walkthrough .measure .guide-action {font-size:15px;flex-shrink:0}
+.walkthrough .scan-reply {padding:0 17px 13px;font-size:15px;color:var(--sky)}
+
+/* Device, file link and one-read message. */
+.walkthrough .art-business .veil {height:181px}
+.walkthrough .veil small,.walkthrough .veil code {position:absolute;color:white;font-size:14px;letter-spacing:.025em}
+.walkthrough .veil small {top:10%;text-align:center}
+.walkthrough .veil code {bottom:9%;font:13px var(--mono)}
+.walkthrough .veil code b {color:#a4efff}
+.walkthrough .art-business .guide-action {margin:0 17px 16px;width:calc(100% - 34px)}
+
+/* Only the owner sees probe samples. */
+.walkthrough .art-tech,.walkthrough .art-group:not(.art-0) {padding:20px}
+.walkthrough .art-tech .audience {display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:16px}
+.walkthrough .audience .ico {width:16px}
+.walkthrough .art-tech .guide-switch {margin-bottom:24px}
+.walkthrough .art-tech p {font-size:17px;line-height:1.4;color:var(--soft);min-height:64px;margin:10px 0}
+.walkthrough .art-tech .fileRow {border-top:var(--thin);padding:14px 0 0}
+.walkthrough .art-tech .lightdot {flex:none}
+.walkthrough .latency-bars {padding:20px 0;display:grid;gap:9px;color:var(--soft);font:13px/1.35 var(--mono)}
+.walkthrough .latency-bars div {display:flex;gap:9px;align-items:center;white-space:nowrap}
+.walkthrough .latency-bars i {display:block;border-radius:0 4px 4px 0;height:15px;width:57%;background:linear-gradient(90deg,#ffb063,#ff8d38)}
+.walkthrough .latency-bars div+div i {width:69%}
+.walkthrough .latency-bars small {font-size:12px}
+
+/* Fixed example of a group cost. */
+.walkthrough .art-group .sea {background-image:linear-gradient(0deg,#041425e6,#03132614 74%),url(coron-v2.webp)}
+.walkthrough .sea small {text-shadow:0 1px 4px #021628;background:#071321bf;padding:5px 7px;border-radius:4px}
+.walkthrough .split,.walkthrough .balance,.walkthrough .payer {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.walkthrough .payer,.walkthrough .split {padding-block:16px;color:var(--soft);font-size:16px}
+.walkthrough .split {border-bottom:var(--thin)}
+.walkthrough .split b {text-align:right;color:var(--ink)}
+.walkthrough .balance {border-radius:11px;background:var(--surf);border:var(--thin);padding:16px}
+.walkthrough .balance small {display:block;color:var(--soft);font-size:14px}
+.walkthrough .balance b {font:650 28px/1.2 var(--display);letter-spacing:-.045em;color:var(--sky);white-space:nowrap}
+.walkthrough .art-group .guide-action {margin-top:20px;width:100%}
+.walkthrough .art-group.art-2 .balance {margin-top:18px}
+.walkthrough .sample .payer .guide-switch {width:auto}
+.walkthrough .payer .guide-switch button {flex:auto;padding-inline:15px}
+
+/* While parsing, reserve the controls' actual dimensions without exposing inactive buttons. */
+.has-guide .walkthrough .guide-fallback {display:none}
+.has-guide .walkthrough .caseBody:not(.guided) .guide-switch[hidden] {display:inline-flex!important;visibility:hidden}
+.has-guide .walkthrough .caseBody:not(.guided) .stagefoot[hidden] {display:flex!important;visibility:hidden}
+@media(max-width:1050px) {
+  .walkthrough .case-top .caseBar {gap:8px 15px}
+  .walkthrough .case-top .caseBar a {font-size:16px}
+  .walkthrough .demo-stage {padding:16px}
+  .walkthrough .steps button {gap:10px}
+  .walkthrough .measure {flex-wrap:wrap}
+  .walkthrough .measure .guide-action {flex-shrink:1}
+}
+@media(min-width:776px) and (max-width:930px) {
+  .walkthrough .case-top {align-items:start;flex-direction:column;gap:2px}
+  .walkthrough .case-top .caseBar {gap:10px 18px}
+  .walkthrough .caseViewer {position:sticky;top:82px;align-self:start}
+}
+@media(max-width:775px) {
+  .walkthrough .case-top {align-items:start;gap:10px;flex-direction:column;border:none}
+  .walkthrough .case-top .caseBar {gap:7px}
+  .walkthrough .case-top .caseBar a {padding:7px 10px;font-size:15px}
+  .commercial .walkthrough:not(.embedded) {padding-block:10px 42px}
+  .commercial .walkthrough:not(.embedded) .caseBody {padding-top:22px}
+  .commercial .walkthrough .caseBody {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "steps" "sample" "choices";gap:0}
+  .commercial .walkthrough .guide-intro {grid-area:intro}
+  .commercial .walkthrough .caseBody .choices {grid-area:choices}
+  .commercial .walkthrough .caseViewer {grid-area:sample;width:100%}
+  .commercial .walkthrough:not(.embedded) h1,.commercial .walkthrough .guide-intro h3 {font-size:clamp(28px,7.5vw,37px);margin:15px 0 10px}
+  .walkthrough .guide-intro .guide-switch {margin-top:13px}
+  .commercial .walkthrough .steps {grid-area:steps;gap:1px;margin:14px 0 18px}
+  .walkthrough .steps button {padding:11px 10px;gap:10px}
+  .walkthrough .steps button .step-content,.walkthrough .steps button[aria-pressed=true] .step-content {font-size:16px}
+  .walkthrough .steps button .step-index {height:27px;width:27px;font-size:11px}
+  .walkthrough .steps .step-content small {font-size:10.5px}
+  .walkthrough .scene {min-height:330px}
+  .commercial .walkthrough .caseViewer .caption {margin-top:12px;text-align:left}
+  .walkthrough .case-top .textLink {display:inline-flex}
+}
+@media(max-width:490px) {
+  .walkthrough .guide-switch {width:100%}
+  .walkthrough .guide-switch button {flex:1;padding-inline:7px}
+  .walkthrough .scene {min-height:303px}
+  .walkthrough .demo-stage {padding:14px}
+  .walkthrough .stagehead>span:last-child {font-size:10px}
+  .walkthrough .art-tech,.walkthrough .art-group:not(.art-0) {padding:15px}
+  .walkthrough .sample .screenTitle {font-size:20px}
+  .walkthrough .sample .fileRow {padding:13px 15px}
+  .walkthrough .measure {padding-inline:14px}
+  .walkthrough .measure .guide-action {font-size:14px;padding-inline:11px}
+  .walkthrough .guide-privacy {margin-top:9px}
+  .walkthrough .sea b {font-size:23px}
+}
+@media(max-width:375px) {
+  .walkthrough .case-top .caseBar a {font-size:14px;padding-inline:8px}
+  .walkthrough .pass small {font-size:9px}
+  .walkthrough .art-events .fileRow small {font-size:12px}
+  .walkthrough .balance {padding:12px 10px}
+  .walkthrough .balance b {font-size:24px}
+  .walkthrough .image-file {gap:3px;font-size:14px}
+  .walkthrough .payer .guide-switch button {padding-inline:11px}
+  .walkthrough .measure .guide-action {width:100%}
+  .walkthrough .measure b {display:inline;font-size:16px;padding-left:6px}
+  .walkthrough .measure {padding-bottom:14px}
+}
+@media(pointer:coarse) {
+  .walkthrough .guide-switch button,.walkthrough .guide-action {min-height:44px}
+}
+
+.walkthrough .step-summary {display:none}
+@media(max-width:775px) {
+  .has-guide .commercial .walkthrough .caseBody {grid-template-areas:"intro" "steps" "current" "sample" "choices"}
+  .has-guide .commercial .walkthrough .steps {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0 10px}
+  .has-guide .walkthrough .steps button {position:relative;padding:0;gap:9px;align-items:center;min-height:44px;border-radius:8px}
+  .has-guide .walkthrough .steps button:after {content:"";flex:1;height:3px;border-radius:3px;background:var(--edge)}
+  .has-guide .walkthrough .steps button[aria-pressed=true]:after {background:var(--sky)}
+  .has-guide .walkthrough .steps button[aria-pressed=true]:enabled {background:none;box-shadow:none}
+  .has-guide .walkthrough .steps button .step-index {height:30px;width:30px}
+  .has-guide .walkthrough .steps button .step-content {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+  .has-guide .walkthrough .step-summary {display:grid;grid-area:current;margin-bottom:14px}
+  .walkthrough .step-summary>div {grid-area:1/1;line-height:1.36;font-size:17px;visibility:hidden}
+  .walkthrough .step-summary .current {visibility:visible}
+  .walkthrough .step-summary small {display:block;color:var(--sky);font:500 11px/1.42 var(--mono);text-transform:uppercase;letter-spacing:.035em;margin-bottom:5px}
+  .has-guide .walkthrough .scene {padding:14px 0;min-height:286px}
+  .walkthrough .guide-intro .logos {font-size:14px}
+  .walkthrough .guide-intro .logos a {min-height:32px;display:inline-flex;align-items:center}
+  .walkthrough .case-top {gap:4px}
+}
+.walkthrough .split-info {display:block;text-align:center;margin-top:9px}

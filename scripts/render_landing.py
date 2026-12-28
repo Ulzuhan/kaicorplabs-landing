@@ -6,7 +6,7 @@ from pathlib import Path
 from html import escape, unescape
 from urllib.parse import quote
 
-from commercial import CASES, CASE_PATHS, PORTFOLIO, GITHUB, Portfolio
+from commercial import STEPS, CASES, CASE_PATHS, PORTFOLIO, GITHUB, Portfolio
 
 HEADER = Path(__file__).with_name("header.html").read_text(encoding="utf8")
 LOCALES = {"en": "en_GB", "es": "es_ES", "fr": "fr_FR", "de": "de_DE"}
@@ -502,9 +502,15 @@ class Site(Portfolio):
                       f'- [KaiCorp Games]({self.games_url()}) · {t["games.copy"]} {page("privacy", t["privacy"], "#games")}',
                       f'- [Arveil]({self.arveil_url()}) · {t["arveil.caption"]}. {t["arveil"]} [{t["privacy"]}]({self.arveil_url(True)})',
                       '', '## ' + page('workflows'), ''])
+
+        def summary(path):
+            return ' '.join(p[method] + ' · ' + p[path + str(n)]
+                            for n, (_, method) in enumerate(STEPS[path], 1))
+
         for case in CASES:
-            steps = ' '.join(p[f'{case}{n}'] for n in (1, 2, 3))
-            lines.append(f'- {page(case, p[case+"H"])} {steps} {p[case+"Note"]}')
+            lines.append(f'- {page(case, p[case+"H"])} {summary(case)} {p[case+"Note"]}')
+            if case == 'events':
+                lines.append(f'  - {p["dynamic"]} · {summary("direct")}')
         lines.extend(['', '## ' + page('privacy', t['privacy.docs']), ''])
         for section in SHARED_PRIVACY:
             lines.append(f'- {t[section]} · {t[section+".body"]}')
@@ -552,8 +558,17 @@ class Site(Portfolio):
                 extra += '\n<link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">'
         if key in PORTFOLIO or key == "tools":
             extra += '\n<link rel="stylesheet" href="/assets/portfolio/portfolio-v2.css">'
-        if key in PORTFOLIO:
+        if key == "teams":
             extra += '\n<script defer src="/assets/portfolio/portfolio-v1.js"></script>'
+        if key in CASES or key == "home":
+            # The examples are above the fold only on the individual guides. Load their
+            # small controller with the styles so the mobile list paints in its final form.
+            loading = 'fetchpriority="high"' if key in CASES else 'defer'
+            extra += ('\n<link rel="stylesheet" href="/assets/portfolio/walkthrough-v1.css">'
+                      f'\n<script {loading} src="/assets/portfolio/walkthrough-v1.js"></script>')
+            cover = {'agency': 'studio-cut-v1.webp', 'group': 'coron-v2.webp'}.get(key)
+            if cover:
+                extra += f'\n<link rel="preload" as="image" href="/assets/portfolio/{cover}" fetchpriority="high">'
             if key in CASES:
                 desc = self.copy[key + "D"]
         if showcase or key == 'privacy' or key in CASES or key == 'home':
@@ -562,7 +577,8 @@ class Site(Portfolio):
             extra += '\n<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">'
         if key != "404":
             family = 'showcase' if showcase else 'portfolio'
-            image = f"{self.base}/assets/{family}/social-{key}-{self.lang}-v2.jpg"
+            version = 3 if key == 'group' else 2
+            image = f"{self.base}/assets/{family}/social-{key}-{self.lang}-v{version}.jpg"
             if key in self.apps:
                 image_alt = escape(self.apps[key]['name']) + ' · ' + t[f'show.{key}.alt']
             elif key in CASES:

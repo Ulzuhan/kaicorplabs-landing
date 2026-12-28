@@ -109,9 +109,24 @@ and team planner. Translations live with the other site copy in `content/`.
 Version the artwork, CSS and scripts under `landing/assets/portfolio/`
 when updating a published asset. The social cards are 1200 × 630 JPEGs.
 
-The five examples can be linked directly under `/workflows/<case>/`. Keep
-the individual tool pages and their installation guides reachable without
-JavaScript. Each case describes actions performed by the visitor.
+The homepage and the five guides under `/workflows/<case>/` share the same
+examples. Edit `STEPS` in `scripts/commercial.py` when an action changes.
+Each step identifies the tool and whether the visitor acts, an integration
+prefills a value, a rule runs, or the visitor confirms a change. The text
+indexes use the same instructions. All three steps are readable without
+JavaScript, including the alternative event route in the disclosure.
+
+Link to a particular step with `/workflows/group/#step-2`. For a direct
+dynamic QR code, use `/workflows/events/#dynamic-2` or the homepage link
+`/#how-events-dynamic-2`. Changing languages preserves the route and step.
+A reload resets all simulated actions, including scan counts and balances.
+The examples make no API calls or changes to any account.
+
+The two sample posters encode `https://go.example/forma` and
+`https://qr.example/r/forma`. Keep these fictional destinations when
+regenerating them. The two studio photos come from the
+[Pixelforge demo](https://github.com/Ulzuhan/pixelforge/tree/v0.12.5/src/images).
+See [the accompanying license](scripts/LICENSE-pixelforge.txt).
 
 The team planner uses a URL fragment for the selected identifiers, hosting
 choice and team size. Example: `/es/for-teams/#case=events&tools=linkup,qr-forge`.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparte un informe confidencial. · Empresas · KaiCorp Labs</title>
-<meta name="description" content="Entrega un archivo cifrado a un colaborador externo y envía la contraseña por separado en un enlace de una sola lectura.">
+<meta name="description" content="Entrega un informe cifrado por DocDrop. Envía la contraseña del ZIP por otro canal con SecretDrop.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -23,7 +23,7 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/es/workflows/business/">
 <meta property="og:title" content="Comparte un informe confidencial. · Empresas · KaiCorp Labs">
-<meta property="og:description" content="Entrega un archivo cifrado a un colaborador externo y envía la contraseña por separado en un enlace de una sola lectura.">
+<meta property="og:description" content="Entrega un informe cifrado por DocDrop. Envía la contraseña del ZIP por otro canal con SecretDrop.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/portfolio/social-business-es-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -31,10 +31,10 @@
 <meta property="og:image:alt" content="Comparte un informe confidencial. · DocDrop + SecretDrop">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Comparte un informe confidencial. · Empresas · KaiCorp Labs">
-<meta name="twitter:description" content="Entrega un archivo cifrado a un colaborador externo y envía la contraseña por separado en un enlace de una sola lectura.">
+<meta name="twitter:description" content="Entrega un informe cifrado por DocDrop. Envía la contraseña del ZIP por otro canal con SecretDrop.">
 <meta name="twitter:image" content="https://kaicorplabs.com/assets/portfolio/social-business-es-v2.jpg">
 <meta name="twitter:image:alt" content="Comparte un informe confidencial. · DocDrop + SecretDrop">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/workflows/business/", "@type": "Article", "headline": "Comparte un informe confidencial.", "inLanguage": "es", "about": ["DocDrop", "SecretDrop"], "image": "https://kaicorplabs.com/assets/portfolio/social-business-es-v2.jpg", "description": "Entrega un archivo cifrado a un colaborador externo y envía la contraseña por separado en un enlace de una sola lectura."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/workflows/business/", "@type": "Article", "headline": "Comparte un informe confidencial.", "inLanguage": "es", "about": ["DocDrop", "SecretDrop"], "image": "https://kaicorplabs.com/assets/portfolio/social-business-es-v2.jpg", "description": "Entrega un informe cifrado por DocDrop. Envía la contraseña del ZIP por otro canal con SecretDrop."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -43,7 +43,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd">
 <link rel="stylesheet" href="/assets/portfolio/portfolio-v2.css">
-<script defer src="/assets/portfolio/portfolio-v1.js"></script>
+<link rel="stylesheet" href="/assets/portfolio/walkthrough-v1.css">
+<script fetchpriority="high" src="/assets/portfolio/walkthrough-v1.js"></script>
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
@@ -82,14 +83,20 @@
     <div class="kn-pop"><button type="button" data-kn-mode="system">Sistema</button><button type="button" data-kn-mode="light">Claro</button><button type="button" data-kn-mode="dark">Oscuro</button></div></details><div data-session><a class="sign-in" href="https://account.kaicorplabs.com/entrar?lang=es" aria-label="Entrar"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#user"/></svg><span>Entrar</span></a></div></div></div></header>
 
 <main class="commercial" id="main">
-<section class="container cases" id="how">
-  <div class="sectionHead"><div><p class="kicker">Casos de uso</p><p class="case-title">Las herramientas en acción.</p></div><a class="textLink" href="/es/workflows/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#back"/></svg> Casos de uso</a></div>
-  <nav class="caseBar" aria-label="Elige un caso de uso"><a href="/es/workflows/agency/" data-case="agency">Agencias</a><a href="/es/workflows/events/" data-case="events">Eventos</a><a href="/es/workflows/business/" data-case="business" aria-current="true">Empresas</a><a href="/es/workflows/tech/" data-case="tech">Equipos técnicos</a><a href="/es/workflows/group/" data-case="group">Organizaciones</a></nav>
+<section class="container cases walkthrough" id="how">
+  <div class="case-top">
+    <a class="textLink" href="/es/workflows/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#back"/></svg> Casos de uso</a>
+    <nav class="caseBar" aria-label="Elige un caso de uso"><a href="/es/workflows/agency/" data-case="agency">Agencias</a><a href="/es/workflows/events/" data-case="events">Eventos</a><a href="/es/workflows/business/" data-case="business" aria-current="true">Empresas</a><a href="/es/workflows/tech/" data-case="tech">Equipos técnicos</a><a href="/es/workflows/group/" data-case="group">Grupos</a></nav>
+  </div>
   <article class="caseBody" data-panel="business">
   <div class="caseText">
-    <div class="logos"><a href="/es/projects/docdrop/"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span></a><span aria-hidden="true">+</span><a href="/es/projects/secretdrop/"><span class="product" data-id="secretdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#secretdrop"/></svg></span>SecretDrop</span></a></div>
-    <h1>Comparte un informe confidencial.</h1><p>Entrega un archivo cifrado a un colaborador externo y envía la contraseña por separado en un enlace de una sola lectura.</p>
-    <ol class="steps"><li><button type="button" data-step="0" aria-pressed="true" disabled><span>01</span>Guarda el PDF en un ZIP cifrado con contraseña en tu dispositivo.</button></li><li><button type="button" data-step="1" aria-pressed="false" disabled><span>02</span>Sube el ZIP a DocDrop y comparte el enlace completo para una descarga.</button></li><li><button type="button" data-step="2" aria-pressed="false" disabled><span>03</span>Envía la contraseña del ZIP por otro canal con un enlace de una lectura de SecretDrop.</button></li></ol>
+    <div class="guide-intro">
+      <div class="logos"><a href="/es/projects/docdrop/"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span></a><span aria-hidden="true">+</span><a href="/es/projects/secretdrop/"><span class="product" data-id="secretdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#secretdrop"/></svg></span>SecretDrop</span></a></div>
+      <h1>Comparte un informe confidencial.</h1><p>Entrega un informe cifrado por DocDrop. Envía la contraseña del ZIP por otro canal con SecretDrop.</p>
+
+    </div>
+    <ol class="steps"><li><button type="button" data-step="0" aria-pressed="true" id="example-business-0-step" aria-controls="example-business-0" disabled><span class="step-index">01</span><span class="step-content"><small>Manual · En tu dispositivo</small>En tu dispositivo, guarda el PDF en un ZIP cifrado con contraseña.</span></button></li><li><button type="button" data-step="1" aria-pressed="false" id="example-business-1-step" aria-controls="example-business-1" disabled><span class="step-index">02</span><span class="step-content"><small>Manual · DocDrop</small>Activa el cifrado en DocDrop, limita el ZIP a una descarga y envía el enlace completo por correo.</span></button></li><li><button type="button" data-step="2" aria-pressed="false" id="example-business-2-step" aria-controls="example-business-2" disabled><span class="step-index">03</span><span class="step-content"><small>Manual · SecretDrop</small>Guarda la contraseña del ZIP en SecretDrop para una lectura. Envía ese enlace por chat.</span></button></li></ol>
+    <div class="step-summary" aria-hidden="true"><div class="current"><span class="step-content"><small>Manual · En tu dispositivo</small>En tu dispositivo, guarda el PDF en un ZIP cifrado con contraseña.</span></div><div><span class="step-content"><small>Manual · DocDrop</small>Activa el cifrado en DocDrop, limita el ZIP a una descarga y envía el enlace completo por correo.</span></div><div><span class="step-content"><small>Manual · SecretDrop</small>Guarda la contraseña del ZIP en SecretDrop para una lectura. Envía ese enlace por chat.</span></div></div>
     <div class="choices">
       <a class="button primary" href="/es/for-teams/#case=business&amp;tools=docdrop,secretdrop">Planificar este despliegue <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
       <a class="textLink" href="/es/projects/docdrop/" data-more>Ver herramienta</a>
@@ -97,22 +104,24 @@
   </div>
   <div class="caseViewer">
     <div class="demo-stage report">
-      <div aria-live="polite" aria-atomic="true"><div data-slide="0">
-        <div class="stagehead"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span><span>Ejemplo interactivo</span></div>
-        <div class="scene"><div class="sample"><div class="veil"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#lock"/></svg></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#lock"/></svg><div><b>Q4.zip</b><small>Archivo cifrado</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div></div></div>
-      </div><div data-slide="1" hidden>
-        <div class="stagehead"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span><span>Ejemplo interactivo</span></div>
-        <div class="scene"><div class="sample"><div class="veil"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg><div><b>Q4.zip</b><small>1 × Descarga</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div></div></div>
-      </div><div data-slide="2" hidden>
-        <div class="stagehead"><span class="product" data-id="secretdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#secretdrop"/></svg></span>SecretDrop</span><span>Ejemplo interactivo</span></div>
-        <div class="scene"><div class="sample"><div class="veil"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#key"/></svg></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#key"/></svg><div><b>Nota privada</b><small>Una sola lectura</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div></div></div>
+      <div aria-live="polite" aria-atomic="true"><div data-slide="0" id="example-business-0" role="group" aria-labelledby="example-business-0-step">
+        <div class="stagehead"><span class="device"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#lock"/></svg>En tu dispositivo</span><span>Simulación</span></div>
+        <div class="scene"><div class="sample art-business art-0"><div class="veil"><small>Archivo local</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#lock"/></svg></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#lock"/></svg><div><b>Q4.zip</b><small>Archivo cifrado · AES-256</small></div></div></div></div>
+      </div><div data-slide="1" id="example-business-1" role="group" aria-labelledby="example-business-1-step" hidden>
+        <div class="stagehead"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span><span>Simulación</span></div>
+        <div class="scene"><div class="sample art-business art-1"><div class="veil"><small>Correo · Enlace completo</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg><code>drop.example/…<b>#••••</b></code></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg><div><b>Q4.zip</b><small>1 × Descarga</small></div></div></div></div>
+      </div><div data-slide="2" id="example-business-2" role="group" aria-labelledby="example-business-2-step" hidden>
+        <div class="stagehead"><span class="product" data-id="secretdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#secretdrop"/></svg></span>SecretDrop</span><span>Simulación</span></div>
+        <div class="scene"><div class="sample art-business art-2"><div class="veil"><small>Chat · Una lectura</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#key"/></svg></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#key"/></svg><div><b><span data-read="first">Contraseña del ZIP</span><span data-read="second" hidden>Lectura consumida</span></b><small><span data-read="first">Una sola lectura</span><span data-read="second" hidden>FORMA · 26</span></small></div></div><button type="button" class="guide-action" data-action="reveal" hidden><span data-read="first">Mostrar ejemplo</span><span data-read="second" hidden>Reiniciar ejemplo</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#key"/></svg></button></div></div>
       </div></div>
       <div class="stagefoot" hidden>
         <button type="button" class="circle" data-shift="-1" aria-label="Anterior"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#prev"/></svg></button>
         <span><b>01</b> <i></i> 03</span>
         <button type="button" class="circle" data-shift="1" aria-label="Siguiente"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button>
       </div>
-    </div><small class="caption">Conserva el enlace de DocDrop completo, incluida la parte tras #. La contraseña enviada aparte abre el ZIP.</small>
+      <small class="guide-privacy">Prueba con datos ficticios. Nada se envía ni se guarda.</small>
+    </div>
+    <small class="caption">La clave que sigue a # en el enlace de DocDrop descifra la descarga. Para abrir el ZIP necesitas además la contraseña de SecretDrop.</small>
   </div>
 </article>
 </section>

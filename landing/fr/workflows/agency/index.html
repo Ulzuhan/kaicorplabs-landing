@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Livrez la campagne finale. · Agences · KaiCorp Labs</title>
-<meta name="description" content="Partagez un aperçu et les originaux avec votre client via un seul lien. Fixez une date limite de téléchargement.">
+<meta name="description" content="Détourez une photo de produit et envoyez au client le résultat et l’original dans un seul lien.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -23,7 +23,7 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/fr/workflows/agency/">
 <meta property="og:title" content="Livrez la campagne finale. · Agences · KaiCorp Labs">
-<meta property="og:description" content="Partagez un aperçu et les originaux avec votre client via un seul lien. Fixez une date limite de téléchargement.">
+<meta property="og:description" content="Détourez une photo de produit et envoyez au client le résultat et l’original dans un seul lien.">
 <meta property="og:image" content="https://kaicorplabs.com/assets/portfolio/social-agency-fr-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -31,10 +31,10 @@
 <meta property="og:image:alt" content="Livrez la campagne finale. · Pixelforge + DocDrop">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Livrez la campagne finale. · Agences · KaiCorp Labs">
-<meta name="twitter:description" content="Partagez un aperçu et les originaux avec votre client via un seul lien. Fixez une date limite de téléchargement.">
+<meta name="twitter:description" content="Détourez une photo de produit et envoyez au client le résultat et l’original dans un seul lien.">
 <meta name="twitter:image" content="https://kaicorplabs.com/assets/portfolio/social-agency-fr-v2.jpg">
 <meta name="twitter:image:alt" content="Livrez la campagne finale. · Pixelforge + DocDrop">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/workflows/agency/", "@type": "Article", "headline": "Livrez la campagne finale.", "inLanguage": "fr", "about": ["Pixelforge", "DocDrop"], "image": "https://kaicorplabs.com/assets/portfolio/social-agency-fr-v2.jpg", "description": "Partagez un aperçu et les originaux avec votre client via un seul lien. Fixez une date limite de téléchargement."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/workflows/agency/", "@type": "Article", "headline": "Livrez la campagne finale.", "inLanguage": "fr", "about": ["Pixelforge", "DocDrop"], "image": "https://kaicorplabs.com/assets/portfolio/social-agency-fr-v2.jpg", "description": "Détourez une photo de produit et envoyez au client le résultat et l’original dans un seul lien."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -43,7 +43,9 @@
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd">
 <link rel="stylesheet" href="/assets/portfolio/portfolio-v2.css">
-<script defer src="/assets/portfolio/portfolio-v1.js"></script>
+<link rel="stylesheet" href="/assets/portfolio/walkthrough-v1.css">
+<script fetchpriority="high" src="/assets/portfolio/walkthrough-v1.js"></script>
+<link rel="preload" as="image" href="/assets/portfolio/studio-cut-v1.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
 </head>
 <body>
@@ -82,14 +84,20 @@
     <div class="kn-pop"><button type="button" data-kn-mode="system">Système</button><button type="button" data-kn-mode="light">Clair</button><button type="button" data-kn-mode="dark">Sombre</button></div></details><div data-session><a class="sign-in" href="https://account.kaicorplabs.com/entrar?lang=fr" aria-label="Connexion"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#user"/></svg><span>Connexion</span></a></div></div></div></header>
 
 <main class="commercial" id="main">
-<section class="container cases" id="how">
-  <div class="sectionHead"><div><p class="kicker">Cas d’usage</p><p class="case-title">Les outils en action.</p></div><a class="textLink" href="/fr/workflows/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#back"/></svg> Cas d’usage</a></div>
-  <nav class="caseBar" aria-label="Choisir un cas d’usage"><a href="/fr/workflows/agency/" data-case="agency" aria-current="true">Agences</a><a href="/fr/workflows/events/" data-case="events">Événements</a><a href="/fr/workflows/business/" data-case="business">Entreprises</a><a href="/fr/workflows/tech/" data-case="tech">Équipes IT</a><a href="/fr/workflows/group/" data-case="group">Associations</a></nav>
+<section class="container cases walkthrough" id="how">
+  <div class="case-top">
+    <a class="textLink" href="/fr/workflows/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#back"/></svg> Cas d’usage</a>
+    <nav class="caseBar" aria-label="Choisir un cas d’usage"><a href="/fr/workflows/agency/" data-case="agency" aria-current="true">Agences</a><a href="/fr/workflows/events/" data-case="events">Événements</a><a href="/fr/workflows/business/" data-case="business">Entreprises</a><a href="/fr/workflows/tech/" data-case="tech">Équipes IT</a><a href="/fr/workflows/group/" data-case="group">Groupes</a></nav>
+  </div>
   <article class="caseBody" data-panel="agency">
   <div class="caseText">
-    <div class="logos"><a href="/fr/projects/pixelforge/"><span class="product" data-id="pixelforge"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg></span>Pixelforge</span></a><span aria-hidden="true">+</span><a href="/fr/projects/docdrop/"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span></a></div>
-    <h1>Livrez la campagne finale.</h1><p>Partagez un aperçu et les originaux avec votre client via un seul lien. Fixez une date limite de téléchargement.</p>
-    <ol class="steps"><li><button type="button" data-step="0" aria-pressed="true" disabled><span>01</span>Supprimez le fond et exportez un PNG avec Pixelforge.</button></li><li><button type="button" data-step="1" aria-pressed="false" disabled><span>02</span>Envoyez le PNG et les originaux dans DocDrop. Sélectionnez-les et créez un lien de groupe.</button></li><li><button type="button" data-step="2" aria-pressed="false" disabled><span>03</span>Fixez une échéance de sept jours et partagez le lien complet.</button></li></ol>
+    <div class="guide-intro">
+      <div class="logos"><a href="/fr/projects/pixelforge/"><span class="product" data-id="pixelforge"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg></span>Pixelforge</span></a><span aria-hidden="true">+</span><a href="/fr/projects/docdrop/"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span></a></div>
+      <h1>Livrez la campagne finale.</h1><p>Détourez une photo de produit et envoyez au client le résultat et l’original dans un seul lien.</p>
+
+    </div>
+    <ol class="steps"><li><button type="button" data-step="0" aria-pressed="true" id="example-agency-0-step" aria-controls="example-agency-0" disabled><span class="step-index">01</span><span class="step-content"><small>Manuel · Pixelforge</small>Supprimez le fond dans Pixelforge et téléchargez le PNG transparent.</span></button></li><li><button type="button" data-step="1" aria-pressed="false" id="example-agency-1-step" aria-controls="example-agency-1" disabled><span class="step-index">02</span><span class="step-content"><small>Manuel · DocDrop</small>Importez le PNG et l’original dans DocDrop. Activez le chiffrement et fixez la durée des fichiers à 72 h.</span></button></li><li><button type="button" data-step="2" aria-pressed="false" id="example-agency-2-step" aria-controls="example-agency-2" disabled><span class="step-index">03</span><span class="step-content"><small>Manuel · DocDrop</small>Choisissez « Lien unique » puis 24 h et envoyez le lien complet au client.</span></button></li></ol>
+    <div class="step-summary" aria-hidden="true"><div class="current"><span class="step-content"><small>Manuel · Pixelforge</small>Supprimez le fond dans Pixelforge et téléchargez le PNG transparent.</span></div><div><span class="step-content"><small>Manuel · DocDrop</small>Importez le PNG et l’original dans DocDrop. Activez le chiffrement et fixez la durée des fichiers à 72 h.</span></div><div><span class="step-content"><small>Manuel · DocDrop</small>Choisissez « Lien unique » puis 24 h et envoyez le lien complet au client.</span></div></div>
     <div class="choices">
       <a class="button primary" href="/fr/for-teams/#case=agency&amp;tools=pixelforge,docdrop">Planifier ce déploiement <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#right"/></svg></a>
       <a class="textLink" href="/fr/projects/pixelforge/" data-more>Voir l’outil</a>
@@ -97,22 +105,29 @@
   </div>
   <div class="caseViewer">
     <div class="demo-stage agency">
-      <div aria-live="polite" aria-atomic="true"><div data-slide="0">
-        <div class="stagehead"><span class="product" data-id="pixelforge"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg></span>Pixelforge</span><span>Exemple interactif</span></div>
-        <div class="scene"><div class="sample"><div class="poster"><img class="" loading="lazy" alt="" src="/assets/portfolio/campaign-v1.svg"><span>FORMA<span>.</span></span><small>STUDIO / 26</small></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg><div><b>forma.png</b><small>1 920 × 1 080 px</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div></div></div>
-      </div><div data-slide="1" hidden>
-        <div class="stagehead"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span><span>Exemple interactif</span></div>
-        <div class="scene"><div class="sample"><div class="poster"><img class="" loading="lazy" alt="" src="/assets/portfolio/campaign-v1.svg"><span>FORMA<span>.</span></span><small>STUDIO / 26</small></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg><div><b>forma.png + RAW</b><small>2.8 GB · 100 %</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div></div></div>
-      </div><div data-slide="2" hidden>
-        <div class="stagehead"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span><span>Exemple interactif</span></div>
-        <div class="scene"><div class="sample"><div class="poster"><img class="" loading="lazy" alt="" src="/assets/portfolio/campaign-v1.svg"><span>FORMA<span>.</span></span><small>STUDIO / 26</small></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg><div><b>drop.example/forma</b><small>Expire dans 7 jours</small></div><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div></div></div>
+      <div aria-live="polite" aria-atomic="true"><div data-slide="0" id="example-agency-0" role="group" aria-labelledby="example-agency-0-step">
+        <div class="stagehead"><span class="product" data-id="pixelforge"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg></span>Pixelforge</span><span>Simulation</span></div>
+        <div class="scene"><div class="sample art-agency art-0"><div class="studio-image">
+          <img width="1152" height="768" fetchpriority="high" src="/assets/portfolio/studio-cut-v1.webp" alt="" data-view="cut">
+          <img width="1152" height="768" loading="lazy" src="/assets/portfolio/studio-original-v1.webp" alt="" data-view="source" hidden>
+        </div>
+        <div class="guide-switch" data-toggle="image" role="group" aria-label="Vue du produit" hidden><button type="button" data-value="cut" aria-pressed="true">Détourage</button><button type="button" data-value="source" aria-pressed="false">Original</button></div>
+        <div class="image-file"><b><span data-image="first">FORMA.png</span><span data-image="second" hidden>Original.webp</span></b><span>1 152 × 768 px</span></div></div></div>
+      </div><div data-slide="1" id="example-agency-1" role="group" aria-labelledby="example-agency-1-step" hidden>
+        <div class="stagehead"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span><span>Simulation</span></div>
+        <div class="scene"><div class="sample art-agency art-1"><div class="screenTitle">Deux fichiers chiffrés</div><div class="deliverable"><img width="60" height="40" loading="lazy" alt="" src="/assets/portfolio/studio-cut-v1.webp"><b>FORMA.png</b><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#lock"/></svg></div><div class="deliverable"><img width="60" height="40" loading="lazy" alt="" src="/assets/portfolio/studio-original-v1.webp"><b>Original.webp</b><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#lock"/></svg></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#shield"/></svg><div><b>2 fichiers</b><small>72 h</small></div></div></div></div>
+      </div><div data-slide="2" id="example-agency-2" role="group" aria-labelledby="example-agency-2-step" hidden>
+        <div class="stagehead"><span class="product" data-id="docdrop"><span class="p-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span>DocDrop</span><span>Simulation</span></div>
+        <div class="scene"><div class="sample art-agency art-2"><div class="screenTitle">Vue du client</div><div class="deliverable"><img width="60" height="40" loading="lazy" alt="" src="/assets/portfolio/studio-cut-v1.webp"><b>FORMA.png</b><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div><div class="deliverable"><img width="60" height="40" loading="lazy" alt="" src="/assets/portfolio/studio-original-v1.webp"><b>Original.webp</b><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#check"/></svg></div><div class="fileRow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg><div><b>Lien groupé</b><small>Expire dans 24 h</small></div></div></div></div>
       </div></div>
       <div class="stagefoot" hidden>
         <button type="button" class="circle" data-shift="-1" aria-label="Précédent"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#prev"/></svg></button>
         <span><b>01</b> <i></i> 03</span>
         <button type="button" class="circle" data-shift="1" aria-label="Suivant"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/portfolio/actions-v1.svg#forward"/></svg></button>
       </div>
-    </div><small class="caption">Chaque fichier conserve son échéance et sa limite de téléchargements. Vérifiez-les avant le partage.</small>
+      <small class="guide-privacy">Exemple fictif. Rien n’est envoyé ni enregistré.</small>
+    </div>
+    <small class="caption">Vous transférez les fichiers vous-même. Le lien groupé ne prolonge ni la durée ni le quota de téléchargements de chaque fichier.</small>
   </div>
 </article>
 </section>
