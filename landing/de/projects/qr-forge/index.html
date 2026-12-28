@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QR-Forge · Statische und dynamische QR-Codes · KaiCorp Labs</title>
-<meta name="description" content="Drucke WLAN-Zugangsdaten auf ein Etikett oder ändere das Ziel eines bereits verteilten Plakats. Nutze statische QR-Codes für feste Inhalte und dynamische für Kampagnen.">
+<meta name="description" content="Erstelle statische und dynamische QR-Codes, drucke Etiketten und ändere das Ziel dynamischer Codes nach dem Druck. Vergleiche Scans je Kampagne.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/qr-forge/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/qr-forge/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://kaicorplabs.com/de/projects/qr-forge/">
 <meta property="og:title" content="QR-Forge · Statische und dynamische QR-Codes · KaiCorp Labs">
-<meta property="og:description" content="Drucke WLAN-Zugangsdaten auf ein Etikett oder ändere das Ziel eines bereits verteilten Plakats. Nutze statische QR-Codes für feste Inhalte und dynamische für Kampagnen.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-qr-forge-de-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Erstelle statische und dynamische QR-Codes, drucke Etiketten und ändere das Ziel dynamischer Codes nach dem Druck. Vergleiche Scans je Kampagne.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-qr-forge-de-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="QR-Forge · Statische und dynamische QR-Codes · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/qr-forge/", "@type": "SoftwareApplication", "name": "QR-Forge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-qr-forge-de-v1.jpg", "sameAs": "https://github.com/Ulzuhan/qr-forge", "description": "Drucke WLAN-Zugangsdaten auf ein Etikett oder ändere das Ziel eines bereits verteilten Plakats. Nutze statische QR-Codes für feste Inhalte und dynamische für Kampagnen.", "inLanguage": "de"}</script>
+<meta property="og:image:alt" content="QR-Forge · Dynamischer QR-Code eines fiktiven Festivalplakats mit dem gedruckten Link und der Option, das Ziel zu ändern.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR-Forge · Statische und dynamische QR-Codes · KaiCorp Labs">
+<meta name="twitter:description" content="Erstelle statische und dynamische QR-Codes, drucke Etiketten und ändere das Ziel dynamischer Codes nach dem Druck. Vergleiche Scans je Kampagne.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-qr-forge-de-v2.jpg">
+<meta name="twitter:image:alt" content="QR-Forge · Dynamischer QR-Code eines fiktiven Festivalplakats mit dem gedruckten Link und der Option, das Ziel zu ändern.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/de/projects/qr-forge/", "@type": "SoftwareApplication", "name": "QR-Forge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/qr-forge", "inLanguage": "de", "screenshot": ["https://kaicorplabs.com/assets/showcase/qr-forge-de-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/qr-forge-de-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-qr-forge-de-v2.jpg", "description": "Erstelle statische und dynamische QR-Codes, drucke Etiketten und ändere das Ziel dynamischer Codes nach dem Druck. Vergleiche Scans je Kampagne."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,8 +42,9 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -78,15 +89,23 @@
       <div class="identity"><span class="badge qr-forge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#qr-forge"/></svg></span> QR-Forge <span class="tag">Gehostet</span></div>
       <h1>Einmal drucken. <span>Ziel ändern.</span></h1>
       <p class="lede">Drucke WLAN-Zugangsdaten auf ein Etikett oder ändere das Ziel eines bereits verteilten Plakats. Nutze statische QR-Codes für feste Inhalte und dynamische für Kampagnen.</p>
-      <div class="actions"><a class="btn launch" href="https://qr.kaicorplabs.com/?lang=de">QR-Forge öffnen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Selbst hosten <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://qr.kaicorplabs.com/?lang=de">QR-Forge öffnen <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Selbst hosten <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/qr-forge" aria-label="Quellcode · QR-Forge · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Quellcode</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/qr-forge-de-dark-v1.webp" aria-label="Screenshot vergrößern · qr.kaicorplabs.com">
+    <figure class="demo-shot" data-app="QR-Forge">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/qr-forge-de-dark-v2.webp" aria-label="Screenshot vergrößern · qr.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>qr.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/qr-forge-de-dark-v1.webp" alt="Dynamischer QR-Code für ein Festival mit aktueller Zieladresse und täglichen Scans.">
-        </a><a class="capture capture-light" href="/assets/showcase/qr-forge-de-light-v1.webp" aria-label="Screenshot vergrößern · qr.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/qr-forge-de-dark-v2.webp"
+               srcset="/assets/showcase/qr-forge-de-dark-720-v2.webp 720w, /assets/showcase/qr-forge-de-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Dynamischer QR-Code eines fiktiven Festivalplakats mit dem gedruckten Link und der Option, das Ziel zu ändern.">
+        </a><a class="capture capture-light" href="/assets/showcase/qr-forge-de-light-v2.webp" aria-label="Screenshot vergrößern · qr.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>qr.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/qr-forge-de-light-v1.webp" alt="Dynamischer QR-Code für ein Festival mit aktueller Zieladresse und täglichen Scans.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/qr-forge-de-light-v2.webp"
+               srcset="/assets/showcase/qr-forge-de-light-720-v2.webp 720w, /assets/showcase/qr-forge-de-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Dynamischer QR-Code eines fiktiven Festivalplakats mit dem gedruckten Link und der Option, das Ziel zu ändern.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Beispiel</strong> Ein Plakat, 2.220 Scans. Auch bei einem neuen Ziel bleibt der gedruckte QR-Code gültig.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/qr-forge-de-dark-mobile-v2.webp" aria-label="Mobilansicht · QR-Forge">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Mobilansicht</a><a class="phone-link phone-light" href="/assets/showcase/qr-forge-de-light-mobile-v2.webp" aria-label="Mobilansicht · QR-Forge">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Mobilansicht</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="So funktioniert es">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3m5-3v2m-7 5h1m5-2v2h-1"/></svg><h2>Etiketten in Serie drucken</h2><p>Importiere Kontakte oder Orte per CSV. Wähle die Etikettengröße und teste zuerst einen Bogen.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg><h2>Ziel wechseln</h2><p>Ein dynamischer QR-Code kann heute zum Ticketverkauf und morgen zum Programm führen. Ändere das Ziel in QR-Forge, ohne das Plakat zu ersetzen.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg><h2>Kampagnen vergleichen</h2><p>Vergleiche zwei dynamische Codes oder Kampagnen über einen Zeitraum. Prüfe die Tageswerte in der Tabelle oder exportiere sie als CSV.</p></article>
@@ -113,11 +132,24 @@
   <a class="team-link" href="/de/for-teams/#tools=qr-forge"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Für mein Team einrichten <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Anwendungsfälle"><a class="back" href="/de/workflows/events/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Ein Plakat, zwei Ziele.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/de/projects/" target="_blank" rel="noopener">Originalgröße <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Screenshot-Ansicht">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Desktop</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Mobil</button>
+      </div>
+      <a href="/de/projects/" target="_blank" rel="noopener" aria-label="Originalgröße" title="Originalgröße"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Screenshot vergrößern"><img alt=""></div>
+    <div class="image-scale">
+      <span>Zum Erkunden scrollen</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Einpassen</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Vergrößern</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">Screenshot konnte nicht geladen werden.</p><button type="button">Erneut versuchen</button></div>
   </dialog>
 </div>
 </main>

@@ -160,6 +160,15 @@ kaicorplabs.com	/.well-known/security.txt	200	+file	header:Content-Type=text/pla
 kaicorplabs.com	/assets/shots/trippanel-v1.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/shots/trippanel-v1.jpg
 kaicorplabs.com	/assets/shots/trippanel-v1-400.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/shots/trippanel-v1-400.jpg
 kaicorplabs.com	/assets/site.css	200	+asset	header:Content-Type=text/css	body=@landing/assets/site.css
+kaicorplabs.com	/assets/portfolio/portfolio-v2.css	200	+asset	header:Content-Type=text/css	body=@landing/assets/portfolio/portfolio-v2.css
+kaicorplabs.com	/assets/portfolio/coron-v2.webp	200	+asset	header:Content-Type=image/webp	body=@landing/assets/portfolio/coron-v2.webp
+kaicorplabs.com	/assets/portfolio/preview-v2.css	200	+asset	header:Content-Type=text/css	body=@landing/assets/portfolio/preview-v2.css
+kaicorplabs.com	/assets/showcase/showcase-v2.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/showcase/showcase-v2.js
+kaicorplabs.com	/assets/showcase/pixelforge-en-dark-720-v2.webp	200	+asset	header:Content-Type=image/webp	body=@landing/assets/showcase/pixelforge-en-dark-720-v2.webp
+kaicorplabs.com	/assets/showcase/pixelforge-en-dark-v2.webp	200	+asset	header:Content-Type=image/webp	body=@landing/assets/showcase/pixelforge-en-dark-v2.webp
+kaicorplabs.com	/assets/showcase/tabup-es-light-mobile-v2.webp	200	+asset	header:Content-Type=image/webp	body=@landing/assets/showcase/tabup-es-light-mobile-v2.webp
+kaicorplabs.com	/assets/portfolio/social-home-de-v2.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/portfolio/social-home-de-v2.jpg
+kaicorplabs.com	/assets/showcase/social-statusdrop-fr-v2.jpg	200	+asset	header:Content-Type=image/jpeg	body=@landing/assets/showcase/social-statusdrop-fr-v2.jpg
 kaicorplabs.com	/assets/portfolio/catalog-v1.css	200	+asset	header:Content-Type=text/css	body=@landing/assets/portfolio/catalog-v1.css
 kaicorplabs.com	/assets/site.css?v=ci	200	+asset	header:Content-Type=text/css	body=@landing/assets/site.css
 kaicorplabs.com	/assets/session.js	200	+asset	header:Content-Type=application/javascript	body=@landing/assets/session.js

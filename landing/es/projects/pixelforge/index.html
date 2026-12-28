@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixelforge · Eliminar fondos y crear SVG · KaiCorp Labs</title>
-<meta name="description" content="Recorta un producto, retoca los bordes a mano y exporta un PNG transparente para tu tienda. También puedes convertir un logotipo en SVG.">
+<meta name="description" content="Quita el fondo de una foto, retoca los bordes y exporta un PNG transparente. Convierte un logotipo en SVG o procesa varias imágenes en lote.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/pixelforge/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/pixelforge/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/pixelforge/">
 <meta property="og:title" content="Pixelforge · Eliminar fondos y crear SVG · KaiCorp Labs">
-<meta property="og:description" content="Recorta un producto, retoca los bordes a mano y exporta un PNG transparente para tu tienda. También puedes convertir un logotipo en SVG.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-pixelforge-es-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Quita el fondo de una foto, retoca los bordes y exporta un PNG transparente. Convierte un logotipo en SVG o procesa varias imágenes en lote.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-pixelforge-es-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixelforge · Eliminar fondos y crear SVG · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/pixelforge/", "@type": "SoftwareApplication", "name": "Pixelforge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-pixelforge-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/pixelforge", "description": "Recorta un producto, retoca los bordes a mano y exporta un PNG transparente para tu tienda. También puedes convertir un logotipo en SVG.", "inLanguage": "es"}</script>
+<meta property="og:image:alt" content="Pixelforge · El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pixelforge · Eliminar fondos y crear SVG · KaiCorp Labs">
+<meta name="twitter:description" content="Quita el fondo de una foto, retoca los bordes y exporta un PNG transparente. Convierte un logotipo en SVG o procesa varias imágenes en lote.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-pixelforge-es-v2.jpg">
+<meta name="twitter:image:alt" content="Pixelforge · El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/pixelforge/", "@type": "SoftwareApplication", "name": "Pixelforge", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/pixelforge", "inLanguage": "es", "screenshot": ["https://kaicorplabs.com/assets/showcase/pixelforge-es-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/pixelforge-es-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-pixelforge-es-v2.jpg", "description": "Quita el fondo de una foto, retoca los bordes y exporta un PNG transparente. Convierte un logotipo en SVG o procesa varias imágenes en lote."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,9 +42,10 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -79,15 +90,23 @@
       <div class="identity"><span class="badge pixelforge" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#pixelforge"/></svg></span> Pixelforge <span class="tag">En línea</span></div>
       <h1>Conserva el objeto. <span>Quita el fondo.</span></h1>
       <p class="lede">Recorta un producto, retoca los bordes a mano y exporta un PNG transparente para tu tienda. También puedes convertir un logotipo en SVG.</p>
-      <div class="actions"><a class="btn launch" href="https://pixel.kaicorplabs.com/?lang=es">Abrir Pixelforge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://pixel.kaicorplabs.com/?lang=es">Abrir Pixelforge <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/pixelforge" aria-label="Código · Pixelforge · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/pixelforge-es-dark-v1.webp" aria-label="Ampliar captura · pixel.kaicorplabs.com">
+    <figure class="demo-shot" data-app="Pixelforge">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/pixelforge-es-dark-v2.webp" aria-label="Ampliar captura · pixel.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>pixel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/pixelforge-es-dark-v1.webp" alt="El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
-        </a><a class="capture capture-light" href="/assets/showcase/pixelforge-es-light-v1.webp" aria-label="Ampliar captura · pixel.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/pixelforge-es-dark-v2.webp"
+               srcset="/assets/showcase/pixelforge-es-dark-720-v2.webp 720w, /assets/showcase/pixelforge-es-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
+        </a><a class="capture capture-light" href="/assets/showcase/pixelforge-es-light-v2.webp" aria-label="Ampliar captura · pixel.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>pixel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/pixelforge-es-light-v1.webp" alt="El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/pixelforge-es-light-v2.webp"
+               srcset="/assets/showcase/pixelforge-es-light-720-v2.webp 720w, /assets/showcase/pixelforge-es-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="El editor compara unos auriculares naranjas sobre el fondo morado original y sobre un fondo transparente.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Ejemplo</strong> Los auriculares ya se pueden descargar en PNG con fondo transparente.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/pixelforge-es-dark-mobile-v2.webp" aria-label="Ver en móvil · Pixelforge">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a><a class="phone-link phone-light" href="/assets/showcase/pixelforge-es-light-mobile-v2.webp" aria-label="Ver en móvil · Pixelforge">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="Cómo funciona">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 0 0 .1"/></svg><h2>Elige una foto</h2><p>Sube una imagen de hasta 50 MB o prueba con los auriculares del ejemplo. Elige un modelo según los bordes de la foto.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5M6 12h2m8 0h2"/></svg><h2>Compara los bordes</h2><p>En el editor, desliza el separador sobre la diadema. Alterna entre fondo claro y oscuro para detectar restos de color.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><h2>Exporta en PNG o SVG</h2><p>Descarga el recorte en PNG sin marca de agua. Si partes de un logotipo o un dibujo, usa el modo vectorial para generar un SVG escalable.</p></article>
@@ -114,11 +133,24 @@
   <a class="team-link" href="/es/for-teams/#tools=pixelforge"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Casos de uso"><a class="back" href="/es/workflows/agency/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Entrega la campaña final.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/es/projects/" target="_blank" rel="noopener">Tamaño original <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Formato de la captura">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Escritorio</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Móvil</button>
+      </div>
+      <a href="/es/projects/" target="_blank" rel="noopener" aria-label="Tamaño original" title="Tamaño original"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Ampliar captura"><img alt=""></div>
+    <div class="image-scale">
+      <span>Desliza para explorar</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Ver completa</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Ampliar</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">No se pudo cargar la captura.</p><button type="button">Reintentar</button></div>
   </dialog>
 </div>
 </main>

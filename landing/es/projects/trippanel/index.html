@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TripPanel · Itinerarios y billetes · KaiCorp Labs</title>
-<meta name="description" content="Reúne reservas, billetes y cambios de horario. Descubre quién tiene que salir antes cuando cambia un vuelo.">
+<meta name="description" content="Reúne reservas, billetes y cambios en un itinerario compartido. Prueba el viaje a Filipinas y revisa cuánto tiempo queda entre el ferry y el avión.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/trippanel/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/trippanel/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/trippanel/">
 <meta property="og:title" content="TripPanel · Itinerarios y billetes · KaiCorp Labs">
-<meta property="og:description" content="Reúne reservas, billetes y cambios de horario. Descubre quién tiene que salir antes cuando cambia un vuelo.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-trippanel-es-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Reúne reservas, billetes y cambios en un itinerario compartido. Prueba el viaje a Filipinas y revisa cuánto tiempo queda entre el ferry y el avión.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-trippanel-es-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TripPanel · Itinerarios y billetes · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/trippanel/", "@type": "SoftwareApplication", "name": "TripPanel", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-trippanel-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/trippanel", "description": "Reúne reservas, billetes y cambios de horario. Descubre quién tiene que salir antes cuando cambia un vuelo.", "inLanguage": "es"}</script>
+<meta property="og:image:alt" content="TripPanel · Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TripPanel · Itinerarios y billetes · KaiCorp Labs">
+<meta name="twitter:description" content="Reúne reservas, billetes y cambios en un itinerario compartido. Prueba el viaje a Filipinas y revisa cuánto tiempo queda entre el ferry y el avión.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-trippanel-es-v2.jpg">
+<meta name="twitter:image:alt" content="TripPanel · Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/trippanel/", "@type": "SoftwareApplication", "name": "TripPanel", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/trippanel", "inLanguage": "es", "screenshot": ["https://kaicorplabs.com/assets/showcase/trippanel-es-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/trippanel-es-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-trippanel-es-v2.jpg", "description": "Reúne reservas, billetes y cambios en un itinerario compartido. Prueba el viaje a Filipinas y revisa cuánto tiempo queda entre el ferry y el avión."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,9 +42,10 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/showcase/preview-v1.css">
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -79,15 +90,23 @@
       <div class="identity"><span class="badge trippanel" aria-hidden="true">tp</span> TripPanel <span class="tag">Vista previa</span></div>
       <h1>Un viaje, <span>un solo plan.</span></h1>
       <p class="lede">Reúne reservas, billetes y cambios de horario. Descubre quién tiene que salir antes cuando cambia un vuelo.</p>
-      <div class="actions"><a class="btn launch" href="https://trippanel.kaicorplabs.com/demo?lang=es">Probar la demo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="https://trippanel.kaicorplabs.com/?lang=es">Abrir TripPanel <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://trippanel.kaicorplabs.com/demo?lang=es">Probar la demo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="https://trippanel.kaicorplabs.com/?lang=es">Abrir TripPanel <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/trippanel" aria-label="Código · TripPanel · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/trippanel-es-dark-v1.webp" aria-label="Ampliar captura · trippanel.kaicorplabs.com">
+    <figure class="demo-shot" data-app="TripPanel">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/trippanel-es-dark-v2.webp" aria-label="Ampliar captura · trippanel.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>trippanel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/trippanel-es-dark-v1.webp" alt="Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
-        </a><a class="capture capture-light" href="/assets/showcase/trippanel-es-light-v1.webp" aria-label="Ampliar captura · trippanel.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/trippanel-es-dark-v2.webp"
+               srcset="/assets/showcase/trippanel-es-dark-720-v2.webp 720w, /assets/showcase/trippanel-es-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
+        </a><a class="capture capture-light" href="/assets/showcase/trippanel-es-light-v2.webp" aria-label="Ampliar captura · trippanel.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>trippanel.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/trippanel-es-light-v1.webp" alt="Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/trippanel-es-light-v2.webp"
+               srcset="/assets/showcase/trippanel-es-light-720-v2.webp 720w, /assets/showcase/trippanel-es-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Viaje a Filipinas con 25 minutos entre el ferry y el cierre de la entrega de equipaje.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Ejemplo</strong> Con el nuevo vuelo quedan 25 minutos entre la llegada del ferry y el cierre de equipaje.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/trippanel-es-dark-mobile-v2.webp" aria-label="Ver en móvil · TripPanel">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a><a class="phone-link phone-light" href="/assets/showcase/trippanel-es-light-mobile-v2.webp" aria-label="Ver en móvil · TripPanel">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="Cómo funciona">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></svg><h2>Reúne las reservas</h2><p>Importa un PDF o una captura y revisa los datos antes de añadir la reserva al viaje.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Detecta una conexión ajustada</h2><p>En la demo, un cambio de vuelo deja solo 25 minutos entre la llegada del ferry y el cierre de facturación.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><h2>Lleva el plan sin conexión</h2><p>Guarda tu itinerario o el del grupo. Descarga otra copia si cambian los planes.</p></article>
@@ -114,11 +133,24 @@
   <a class="team-link" href="/es/for-teams/#tools=trippanel"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Casos de uso"><a class="back" href="/es/workflows/group/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Organiza un viaje en grupo.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/es/projects/" target="_blank" rel="noopener">Tamaño original <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Formato de la captura">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Escritorio</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Móvil</button>
+      </div>
+      <a href="/es/projects/" target="_blank" rel="noopener" aria-label="Tamaño original" title="Tamaño original"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Ampliar captura"><img alt=""></div>
+    <div class="image-scale">
+      <span>Desliza para explorar</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Ver completa</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Ampliar</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">No se pudo cargar la captura.</p><button type="button">Reintentar</button></div>
   </dialog>
 </div>
 </main>

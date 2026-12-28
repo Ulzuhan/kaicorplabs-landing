@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TabUp · Gastos y pagos compartidos · KaiCorp Labs</title>
-<meta name="description" content="Una persona pagó el apartamento y otra, la comida. Añade los billetes del tranvía y mira quién debe cuánto antes de volver de Lisboa.">
+<meta name="description" content="Reparte gastos con amigos, adjunta recibos y registra pagos parciales. Consulta quién pagó, cuánto debe cada persona y cómo saldar las cuentas.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/tabup/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/tabup/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/tabup/">
 <meta property="og:title" content="TabUp · Gastos y pagos compartidos · KaiCorp Labs">
-<meta property="og:description" content="Una persona pagó el apartamento y otra, la comida. Añade los billetes del tranvía y mira quién debe cuánto antes de volver de Lisboa.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-tabup-es-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Reparte gastos con amigos, adjunta recibos y registra pagos parciales. Consulta quién pagó, cuánto debe cada persona y cómo saldar las cuentas.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-tabup-es-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TabUp · Gastos y pagos compartidos · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/tabup/", "@type": "SoftwareApplication", "name": "TabUp", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-tabup-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/tabup", "description": "Una persona pagó el apartamento y otra, la comida. Añade los billetes del tranvía y mira quién debe cuánto antes de volver de Lisboa.", "inLanguage": "es"}</script>
+<meta property="og:image:alt" content="TabUp · Gastos de tres amigos en Lisboa, con los importes del tranvía, la comida y el apartamento.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TabUp · Gastos y pagos compartidos · KaiCorp Labs">
+<meta name="twitter:description" content="Reparte gastos con amigos, adjunta recibos y registra pagos parciales. Consulta quién pagó, cuánto debe cada persona y cómo saldar las cuentas.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-tabup-es-v2.jpg">
+<meta name="twitter:image:alt" content="TabUp · Gastos de tres amigos en Lisboa, con los importes del tranvía, la comida y el apartamento.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/tabup/", "@type": "SoftwareApplication", "name": "TabUp", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/tabup", "inLanguage": "es", "screenshot": ["https://kaicorplabs.com/assets/showcase/tabup-es-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/tabup-es-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-tabup-es-v2.jpg", "description": "Reparte gastos con amigos, adjunta recibos y registra pagos parciales. Consulta quién pagó, cuánto debe cada persona y cómo saldar las cuentas."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,9 +42,10 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -79,15 +90,23 @@
       <div class="identity"><span class="badge tabup" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#tabup"/></svg></span> TabUp <span class="tag">En línea</span></div>
       <h1>Comparte gastos. <span>Cuadra las cuentas.</span></h1>
       <p class="lede">Una persona pagó el apartamento y otra, la comida. Añade los billetes del tranvía y mira quién debe cuánto antes de volver de Lisboa.</p>
-      <div class="actions"><a class="btn launch" href="https://tabup.kaicorplabs.com/?lang=es">Abrir TabUp <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://tabup.kaicorplabs.com/?lang=es">Abrir TabUp <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/tabup" aria-label="Código · TabUp · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/tabup-es-dark-v1.webp" aria-label="Ampliar captura · tabup.kaicorplabs.com">
+    <figure class="demo-shot" data-app="TabUp">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/tabup-es-dark-v2.webp" aria-label="Ampliar captura · tabup.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>tabup.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/tabup-es-dark-v1.webp" alt="Tres amigos en Lisboa gastaron 246,80 €. Dos pagos sugeridos devolverían a Alex 77,72 €.">
-        </a><a class="capture capture-light" href="/assets/showcase/tabup-es-light-v1.webp" aria-label="Ampliar captura · tabup.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/tabup-es-dark-v2.webp"
+               srcset="/assets/showcase/tabup-es-dark-720-v2.webp 720w, /assets/showcase/tabup-es-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Gastos de tres amigos en Lisboa, con los importes del tranvía, la comida y el apartamento.">
+        </a><a class="capture capture-light" href="/assets/showcase/tabup-es-light-v2.webp" aria-label="Ampliar captura · tabup.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>tabup.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/tabup-es-light-v1.webp" alt="Tres amigos en Lisboa gastaron 246,80 €. Dos pagos sugeridos devolverían a Alex 77,72 €.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/tabup-es-light-v2.webp"
+               srcset="/assets/showcase/tabup-es-light-720-v2.webp 720w, /assets/showcase/tabup-es-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Gastos de tres amigos en Lisboa, con los importes del tranvía, la comida y el apartamento.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Ejemplo</strong> El grupo gastó 246,80 € en Lisboa. A Alex le deben 77,72 €.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/tabup-es-dark-mobile-v2.webp" aria-label="Ver en móvil · TabUp">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a><a class="phone-link phone-light" href="/assets/showcase/tabup-es-light-mobile-v2.webp" aria-label="Ver en móvil · TabUp">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="Cómo funciona">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 9h6m-6 5h4"/></svg><h2>Anota cada gasto</h2><p>Crea un grupo para el viaje. Anota quién pagó, elige entre quiénes se reparte el gasto y adjunta el recibo si lo necesitas.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg><h2>Revisa el reparto</h2><p>En Lisboa, tres amigos gastaron 246,80 € en total. Alex adelantó 160 € por el apartamento y tiene que recuperar 77,72 €.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18M7 15h3"/></svg><h2>Registra los pagos</h2><p>TabUp propone que Cris devuelva 60,26 € a Alex y Bea, 17,46 €. Registra cada pago cuando lo recibas.</p></article>
@@ -114,11 +133,24 @@
   <a class="team-link" href="/es/for-teams/#tools=tabup"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Casos de uso"><a class="back" href="/es/workflows/group/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Organiza un viaje en grupo.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/es/projects/" target="_blank" rel="noopener">Tamaño original <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Formato de la captura">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Escritorio</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Móvil</button>
+      </div>
+      <a href="/es/projects/" target="_blank" rel="noopener" aria-label="Tamaño original" title="Tamaño original"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Ampliar captura"><img alt=""></div>
+    <div class="image-scale">
+      <span>Desliza para explorar</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Ver completa</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Ampliar</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">No se pudo cargar la captura.</p><button type="button">Reintentar</button></div>
   </dialog>
 </div>
 </main>

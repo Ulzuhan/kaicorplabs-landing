@@ -64,7 +64,7 @@ def git_lastmod(root, rel_path):
             capture_output=True, text=True, check=False,
         )
         if status.returncode == 0 and status.stdout.strip():
-            return datetime.date.today().isoformat()
+            return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         log = subprocess.run(
             ["git", "-C", str(root), "log", "-1", "--format=%cs", "--", rel_path],
             capture_output=True, text=True, check=False,
@@ -73,10 +73,12 @@ def git_lastmod(root, rel_path):
             return log.stdout.strip()
     except OSError:
         pass
-    return datetime.date.today().isoformat()
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
 
-def sync_sitemap(root, sitemap_path, write):
+def sync_sitemap(root, sitemap_path, write, modified=()):
+    """Preserve dates on no-op builds, including shallow CI checkouts."""
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     existing = sitemap_path.read_text(encoding="utf-8")
     by_loc = dict(SITEMAP_LOC_RE.findall(existing))
     expected_entries = []
@@ -84,7 +86,19 @@ def sync_sitemap(root, sitemap_path, write):
         rel = page.relative_to(root / "landing")
         url_path = "/" if str(rel) == "index.html" else "/" + rel.parent.as_posix() + "/"
         loc = f"https://kaicorplabs.com{url_path}"
-        lastmod = by_loc.get(loc) or git_lastmod(root, f"landing/{rel.as_posix()}")
+        name = page.relative_to(root).as_posix()
+        lastmod = by_loc.get(loc)
+        if name in modified:
+            lastmod = today
+        elif not lastmod:
+            lastmod = git_lastmod(root, name)
+        else:
+            try:
+                date = datetime.date.fromisoformat(lastmod)
+                if lastmod != date.isoformat() or lastmod > today:
+                    raise ValueError
+            except ValueError:
+                lastmod = git_lastmod(root, name)
         expected_entries.append((loc, lastmod))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod in expected_entries:
@@ -121,6 +135,7 @@ def sync(root=ROOT, *, write=False):
     hashes = asset_hashes(root)
     rendered = dict(pages(root, catalog))
     pendientes = []
+    modified = set()
     errores = []
 
     for base in ("landing", "arveil"):
@@ -144,11 +159,15 @@ def sync(root=ROOT, *, write=False):
                     errores.extend(encaje_landing(rel, updated))
             updated = ASSET_VER_RE.sub(lambda m: f"{m.group(1)}?v={hashes[m.group(1)]}", updated)
             if updated != original:
+                # Cache-key churn in shared CSS or scripts isn't a page revision.
+                if ASSET_VER_RE.sub(r"\1", original) != ASSET_VER_RE.sub(r"\1", updated):
+                    modified.add(rel)
                 pendientes.append((page, rel, updated))
 
     for rel, page_text in rendered.items():
         errores.extend(encaje_landing(rel, page_text))
         updated = ASSET_VER_RE.sub(lambda m: f"{m.group(1)}?v={hashes[m.group(1)]}", page_text)
+        modified.add(rel)
         pendientes.append((root / rel, rel, updated))
 
     for rel, updated in manifests(root, catalog):
@@ -168,7 +187,7 @@ def sync(root=ROOT, *, write=False):
 
     sitemap_path = root / "landing" / "sitemap.xml"
     if sitemap_path.is_file():
-        changed.extend(sync_sitemap(root, sitemap_path, write))
+        changed.extend(sync_sitemap(root, sitemap_path, write, modified))
     return changed
 
 

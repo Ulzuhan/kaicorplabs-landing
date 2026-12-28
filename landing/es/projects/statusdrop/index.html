@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StatusDrop · Monitores y páginas de estado · KaiCorp Labs</title>
-<meta name="description" content="Monitoriza tus servicios, recibe alertas y comunica incidencias. Tú eliges qué ven tus clientes y qué queda dentro del equipo.">
+<meta name="description" content="Monitoriza webs, recibe alertas y publica avisos en páginas de estado públicas o privadas. Consulta el estado de KaiCorp sin iniciar sesión.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/statusdrop/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/statusdrop/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/statusdrop/">
 <meta property="og:title" content="StatusDrop · Monitores y páginas de estado · KaiCorp Labs">
-<meta property="og:description" content="Monitoriza tus servicios, recibe alertas y comunica incidencias. Tú eliges qué ven tus clientes y qué queda dentro del equipo.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-statusdrop-es-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Monitoriza webs, recibe alertas y publica avisos en páginas de estado públicas o privadas. Consulta el estado de KaiCorp sin iniciar sesión.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-statusdrop-es-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="StatusDrop · Monitores y páginas de estado · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/statusdrop/", "@type": "SoftwareApplication", "name": "StatusDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-statusdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/statusdrop", "description": "Monitoriza tus servicios, recibe alertas y comunica incidencias. Tú eliges qué ven tus clientes y qué queda dentro del equipo.", "inLanguage": "es"}</script>
+<meta property="og:image:alt" content="StatusDrop · Incidencia simulada en FORMA API con cuatro servicios y 30 días de historial.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StatusDrop · Monitores y páginas de estado · KaiCorp Labs">
+<meta name="twitter:description" content="Monitoriza webs, recibe alertas y publica avisos en páginas de estado públicas o privadas. Consulta el estado de KaiCorp sin iniciar sesión.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-statusdrop-es-v2.jpg">
+<meta name="twitter:image:alt" content="StatusDrop · Incidencia simulada en FORMA API con cuatro servicios y 30 días de historial.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/statusdrop/", "@type": "SoftwareApplication", "name": "StatusDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/statusdrop", "inLanguage": "es", "screenshot": ["https://kaicorplabs.com/assets/showcase/statusdrop-es-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/statusdrop-es-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-statusdrop-es-v2.jpg", "description": "Monitoriza webs, recibe alertas y publica avisos en páginas de estado públicas o privadas. Consulta el estado de KaiCorp sin iniciar sesión."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,9 +42,10 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -79,15 +90,23 @@
       <div class="identity"><span class="badge statusdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#statusdrop"/></svg></span> StatusDrop <span class="tag">Gestión con cuenta</span></div>
       <h1>Detecta el fallo. <span>Informa a tiempo.</span></h1>
       <p class="lede">Monitoriza tus servicios, recibe alertas y comunica incidencias. Tú eliges qué ven tus clientes y qué queda dentro del equipo.</p>
-      <div class="actions"><a class="btn launch" href="https://status.kaicorplabs.com/app?lang=es">Abrir panel <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="https://status.kaicorplabs.com/?lang=es">Estado de KaiCorp <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://status.kaicorplabs.com/app?lang=es">Abrir panel <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="https://status.kaicorplabs.com/?lang=es">Estado de KaiCorp <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/statusdrop" aria-label="Código · StatusDrop · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/statusdrop-es-dark-v1.webp" aria-label="Ampliar captura · Datos de ejemplo">
+    <figure class="demo-shot" data-app="StatusDrop">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/statusdrop-es-dark-v2.webp" aria-label="Ampliar captura · Datos de ejemplo">
           <span class="chrome" aria-hidden="true"><i></i>Datos de ejemplo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/statusdrop-es-dark-v1.webp" alt="Incidencia simulada en el servicio ficticio FORMA API con 30 días de historial y un resumen de las últimas 24 horas.">
-        </a><a class="capture capture-light" href="/assets/showcase/statusdrop-es-light-v1.webp" aria-label="Ampliar captura · Datos de ejemplo">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/statusdrop-es-dark-v2.webp"
+               srcset="/assets/showcase/statusdrop-es-dark-720-v2.webp 720w, /assets/showcase/statusdrop-es-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Incidencia simulada en FORMA API con cuatro servicios y 30 días de historial.">
+        </a><a class="capture capture-light" href="/assets/showcase/statusdrop-es-light-v2.webp" aria-label="Ampliar captura · Datos de ejemplo">
           <span class="chrome" aria-hidden="true"><i></i>Datos de ejemplo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/statusdrop-es-light-v1.webp" alt="Incidencia simulada en el servicio ficticio FORMA API con 30 días de historial y un resumen de las últimas 24 horas.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/statusdrop-es-light-v2.webp"
+               srcset="/assets/showcase/statusdrop-es-light-720-v2.webp 720w, /assets/showcase/statusdrop-es-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Incidencia simulada en FORMA API con cuatro servicios y 30 días de historial.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Ejemplo</strong> La incidencia afecta a FORMA API. Los otros tres servicios funcionan con normalidad.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/statusdrop-es-dark-mobile-v2.webp" aria-label="Ver en móvil · StatusDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a><a class="phone-link phone-light" href="/assets/showcase/statusdrop-es-light-mobile-v2.webp" aria-label="Ver en móvil · StatusDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="Cómo funciona">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><h2>Detecta una incidencia</h2><p>Crea un monitor y elige cuándo recibir una alerta. En el ejemplo, FORMA API devuelve el error HTTP 503.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Compara periodos</h2><p>Alterna entre 7, 30 y 90 días. Elige un día para comparar los fallos con los de las últimas 24 horas.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0M1 12a11 11 0 0 1 22 0M12 15a3 3 0 1 1 0-6 3 3 0 1 1 0 6M12 15v7"/></svg><h2>Comunica los cambios</h2><p>Publica qué servicios se ven afectados y cómo se resuelve el fallo. En las páginas públicas de cada espacio se pueden solicitar avisos de incidencias y mantenimiento.</p></article>
@@ -114,11 +133,24 @@
   <a class="team-link" href="/es/for-teams/#tools=statusdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Casos de uso"><a class="back" href="/es/workflows/tech/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Informa durante una incidencia.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/es/projects/" target="_blank" rel="noopener">Tamaño original <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Formato de la captura">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Escritorio</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Móvil</button>
+      </div>
+      <a href="/es/projects/" target="_blank" rel="noopener" aria-label="Tamaño original" title="Tamaño original"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Ampliar captura"><img alt=""></div>
+    <div class="image-scale">
+      <span>Desliza para explorar</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Ver completa</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Ampliar</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">No se pudo cargar la captura.</p><button type="button">Reintentar</button></div>
   </dialog>
 </div>
 </main>

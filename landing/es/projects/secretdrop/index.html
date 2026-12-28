@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SecretDrop · Mensajes con límite de lecturas · KaiCorp Labs</title>
-<meta name="description" content="Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.">
+<meta name="description" content="Comparte una contraseña, credenciales o un mensaje con un enlace temporal. Cifra el contenido en el navegador y limita el número de lecturas.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/secretdrop/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/secretdrop/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/secretdrop/">
 <meta property="og:title" content="SecretDrop · Mensajes con límite de lecturas · KaiCorp Labs">
-<meta property="og:description" content="Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Comparte una contraseña, credenciales o un mensaje con un enlace temporal. Cifra el contenido en el navegador y limita el número de lecturas.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SecretDrop · Mensajes con límite de lecturas · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/secretdrop/", "@type": "SoftwareApplication", "name": "SecretDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/secretdrop", "description": "Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.", "inLanguage": "es"}</script>
+<meta property="og:image:alt" content="SecretDrop · Credenciales ficticias con la contraseña oculta, una lectura y 24 horas de validez.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SecretDrop · Mensajes con límite de lecturas · KaiCorp Labs">
+<meta name="twitter:description" content="Comparte una contraseña, credenciales o un mensaje con un enlace temporal. Cifra el contenido en el navegador y limita el número de lecturas.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v2.jpg">
+<meta name="twitter:image:alt" content="SecretDrop · Credenciales ficticias con la contraseña oculta, una lectura y 24 horas de validez.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/secretdrop/", "@type": "SoftwareApplication", "name": "SecretDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/secretdrop", "inLanguage": "es", "screenshot": ["https://kaicorplabs.com/assets/showcase/secretdrop-es-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/secretdrop-es-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-secretdrop-es-v2.jpg", "description": "Comparte una contraseña, credenciales o un mensaje con un enlace temporal. Cifra el contenido en el navegador y limita el número de lecturas."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,9 +42,10 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -78,16 +89,24 @@
     <div class="story-copy">
       <div class="identity"><span class="badge secretdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#secretdrop"/></svg></span> SecretDrop <span class="tag">En línea</span></div>
       <h1>Envía un secreto. <span>Limita las lecturas.</span></h1>
-      <p class="lede">Pasa la contraseña wifi del estudio a una visita. Elige una lectura y 24 horas de validez. El enlace se cierra al alcanzar el primero de esos límites.</p>
-      <div class="actions"><a class="btn launch" href="https://secret.kaicorplabs.com/?lang=es">Abrir SecretDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <p class="lede">Comparte las credenciales del estudio con una visita. Permite una lectura en 24 horas. El enlace se cierra al abrirlo o al vencer el plazo.</p>
+      <div class="actions"><a class="btn launch" href="https://secret.kaicorplabs.com/?lang=es">Abrir SecretDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/secretdrop" aria-label="Código · SecretDrop · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/secretdrop-es-dark-v1.webp" aria-label="Ampliar captura · secret.kaicorplabs.com">
+    <figure class="demo-shot" data-app="SecretDrop">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/secretdrop-es-dark-v2.webp" aria-label="Ampliar captura · secret.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>secret.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/secretdrop-es-dark-v1.webp" alt="SecretDrop con una contraseña de wifi ficticia, una lectura y 24 horas de validez.">
-        </a><a class="capture capture-light" href="/assets/showcase/secretdrop-es-light-v1.webp" aria-label="Ampliar captura · secret.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/secretdrop-es-dark-v2.webp"
+               srcset="/assets/showcase/secretdrop-es-dark-720-v2.webp 720w, /assets/showcase/secretdrop-es-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Credenciales ficticias con la contraseña oculta, una lectura y 24 horas de validez.">
+        </a><a class="capture capture-light" href="/assets/showcase/secretdrop-es-light-v2.webp" aria-label="Ampliar captura · secret.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>secret.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/secretdrop-es-light-v1.webp" alt="SecretDrop con una contraseña de wifi ficticia, una lectura y 24 horas de validez.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/secretdrop-es-light-v2.webp"
+               srcset="/assets/showcase/secretdrop-es-light-720-v2.webp 720w, /assets/showcase/secretdrop-es-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Credenciales ficticias con la contraseña oculta, una lectura y 24 horas de validez.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Ejemplo</strong> Las credenciales del estudio se pueden abrir una sola vez en 24 horas.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/secretdrop-es-dark-mobile-v2.webp" aria-label="Ver en móvil · SecretDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a><a class="phone-link phone-light" href="/assets/showcase/secretdrop-es-light-mobile-v2.webp" aria-label="Ver en móvil · SecretDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="Cómo funciona">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><h2>Cifra en el navegador</h2><p>Tu navegador cifra el mensaje antes de enviarlo. La clave está en la parte del enlace que sigue al signo #.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Elige los límites</h2><p>Para una visita, deja el valor inicial de una lectura. Si lo necesita un grupo, elige cuántas lecturas permites.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg><h2>Envía el enlace completo</h2><p>Envíalo por un canal privado. Cualquiera que tenga el enlace puede abrir el secreto sin cuenta mientras siga vigente.</p></article>
@@ -114,11 +133,24 @@
   <a class="team-link" href="/es/for-teams/#tools=secretdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Casos de uso"><a class="back" href="/es/workflows/business/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Comparte un informe confidencial.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/es/projects/" target="_blank" rel="noopener">Tamaño original <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Formato de la captura">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Escritorio</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Móvil</button>
+      </div>
+      <a href="/es/projects/" target="_blank" rel="noopener" aria-label="Tamaño original" title="Tamaño original"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Ampliar captura"><img alt=""></div>
+    <div class="image-scale">
+      <span>Desliza para explorar</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Ver completa</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Ampliar</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">No se pudo cargar la captura.</p><button type="button">Reintentar</button></div>
   </dialog>
 </div>
 </main>

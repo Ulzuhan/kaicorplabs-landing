@@ -53,16 +53,38 @@ Choose a featured product directly with `/projects/?product=docdrop` or
 Screenshots use local demos with disposable data. TripPanel
 uses the Philippines demo, including its existing Coron background. DocDrop
 uses sample uploads. QR-Forge uses a fictional festival at a reserved example
-domain. SecretDrop shows a sample Wi-Fi password. LinkUp uses the reserved
+domain. SecretDrop shows a masked, fictional one-time credential. LinkUp uses the reserved
 go.example domain. TabUp shows expenses in Lisbon. Pixelforge compares the
 sample headphones with their existing cutout. StatusDrop shows a simulated
-incident on FORMA API. Always label the example and preserve public access.
+incident on FORMA API. OneLeft displays a fictional library of 1,500 games.
+Always label examples and preserve public access to the product pages.
 Keep these examples separate from customer accounts and production files.
 
-Provide a 1440 × 966 WebP in both themes for each locale and a localized
-1200 × 630 JPEG for each social preview. Match the asset names in the
-renderer and tests. Bump the file version when replacing an asset that has
-already shipped, since nginx caches these files for a year.
+Capture both themes in all four languages. Export the desktop at 1440 × 966
+and the phone at 780 × 1688 (390 × 844 CSS pixels at 2×). Also export a
+720 × 483 WebP from the desktop original for the responsive thumbnail.
+The viewer opens the full image on demand. Both formats are regular links
+without scripting.
+Keep the same task in both images. Describe the visible state in
+`show.<slug>.alt` and its outcome in `preview.<slug>`.
+
+Each indexed page has a localized 1200 × 630 JPEG for Open Graph and
+Twitter cards. The optional authoring script uses Playwright with Chromium,
+local fonts and the checked-in screenshots. It blocks external requests.
+Run the following commands in an environment with those authoring dependencies.
+
+```sh
+node scripts/render-social.cjs es tabup  # one image
+node scripts/render-social.cjs           # all locales and routes
+python3 scripts/build-site.py --write
+python3 -m unittest discover -s scripts/tests
+```
+
+Review the small previews and their alt text before committing the files.
+Bump the version of any published image, script or stylesheet you replace.
+Keep old URLs available because nginx caches these files for a year. Site
+generation preserves sitemap dates on unchanged pages and on asset cache
+key updates. A changed page receives the UTC date of the content build.
 
 ## Privacy and text indexes
 
