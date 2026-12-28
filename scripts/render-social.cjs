@@ -88,7 +88,7 @@ function page(key,lang,t) {
 
 async function render(browser,key,lang,t) {
   const p=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
-  const output=(key==='tools'||apps[key]?'showcase':'portfolio')+'/social-'+key+'-'+lang+'-v2.jpg';
+  const output=(key==='tools'||apps[key]?'showcase':'portfolio')+'/social-'+key+'-'+lang+(key==='group'?'-v3.jpg':'-v2.jpg');
   const html=page(key,lang,t);
   const failures=[];
   try{

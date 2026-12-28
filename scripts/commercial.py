@@ -36,32 +36,136 @@ def product_case(key):
     return next(name for name, products in CASES.items() if key in products)
 
 
-def visual(key, step, p):
-    """Use an illustrative scene, never live customer or application data."""
-    def row(name, info, icon):
-        return (f'<div class="fileRow">{svg(icon)}<div><b>{name}</b><small>{info}</small></div>'
-                f'{svg("check")}</div>')
+# The story is readable without JS. The badges describe how the step starts,
+# not a guarantee that the next tool will publish or save something.
+STEPS = {
+    'agency':   (('pixelforge', 'manual'), ('docdrop', 'manual'), ('docdrop', 'manual')),
+    'events':   (('linkup', 'manual'), ('qr-forge', 'integrated'), ('linkup', 'manual')),
+    'direct':   (('qr-forge', 'manual'), ('qr-forge', 'autoCount'), ('qr-forge', 'manual')),
+    'business': (('device', 'manual'), ('docdrop', 'manual'), ('secretdrop', 'manual')),
+    'tech':     (('statusdrop', 'autoAlert'), ('statusdrop', 'manual'), ('statusdrop', 'confirm')),
+    'group':    (('trippanel', 'manual'), ('tabup', 'integrated'), ('trippanel', 'confirm')),
+}
 
+
+def switcher(key, label, choices):
+    controls = ''.join(f'<button type="button" data-value="{value}" aria-pressed="{str(index == 0).lower()}">{name}</button>'
+                       for index, (value, name) in enumerate(choices))
+    return (f'<div class="guide-switch" data-toggle="{key}" role="group" aria-label="{label}" hidden>'
+            f'{controls}</div>')
+
+
+def variants(first, second, key='route'):
+    return f'<span data-{key}="first">{first}</span><span data-{key}="second" hidden>{second}</span>'
+
+
+def action(key, text, symbol='right'):
+    return (f'<button type="button" class="guide-action" data-action="{key}" hidden>'
+            f'{text}{svg(symbol)}</button>')
+
+
+def figure_row(symbol, title, detail):
+    return f'<div class="fileRow">{svg(symbol)}<div><b>{title}</b><small>{detail}</small></div></div>'
+
+
+def agency_scene(i, p, embedded):
+    if i == 0:
+        priority = 'loading="lazy"' if embedded else 'fetchpriority="high"'
+        return f"""<div class="studio-image">
+          <img width="1152" height="768" {priority} src="{ART}/studio-cut-v1.webp" alt="" data-view="cut">
+          <img width="1152" height="768" loading="lazy" src="{ART}/studio-original-v1.webp" alt="" data-view="source" hidden>
+        </div>
+        {switcher("image", p["imageCompare"], [("cut", p["cut"]), ("source", p["original"])])}
+        <div class="image-file"><b>{variants("FORMA.png", "Original.webp", "image")}</b><span>1 152 × 768 px</span></div>"""
+    label = p['files'] if i == 1 else p['recipient']
+    rows = ''.join(f'<div class="deliverable"><img width="60" height="40" loading="lazy" alt="" '
+                   f'src="{ART}/studio-{photo}-v1.webp"><b>{name}</b>{svg("lock" if i == 1 else "check")}</div>'
+                   for photo, name in [('cut', 'FORMA.png'), ('original', 'Original.webp')])
+    return (f'<div class="screenTitle">{label}</div>{rows}' +
+            (figure_row("shield", p['bundleTotal'], "72 h") if i == 1 else figure_row("docdrop", p["groupLink"], p["expiry"])))
+
+
+def event_scene(i, p):
+    # The same two images are used before and after changing each route's destination.
+    paper = (svg("linkup") if i == 0 else artwork("forma-static"))
+    alternate = (svg("qr-forge") if i == 0 else artwork("forma-dynamic"))
+    poster = f"""<div class="pass"><span>FORMA<span>.</span></span><small>LIVE / MADRID 26</small>
+          {variants(paper, alternate)}</div>"""
+    target = p["programme" if i == 2 else "tickets"]
+    address = variants('go.example/forma', 'qr.example/r/forma')
+    row = figure_row("right", target, address)
+    if not i:
+        return poster + row
+    metric = variants(p['clicks'], p['scans'])
+    return (poster + row +
+            f'<div class="measure"><span>{metric} <b data-count>0</b></span>{action("scan", p["scan"], "qr-forge")}</div>'
+            f'<div class="scan-reply" role="status" hidden>{p["scanResult"]} · {target}</div>')
+
+
+def business_scene(i, p):
+    symbol = ('lock', 'docdrop', 'key')[i]
+    heading = (p['archive'], p['mailLink'], p['chatLink'])[i]
+    title = ('Q4.zip', 'Q4.zip', p['zipPass'])[i]
+    detail = (p['encrypted'] + ' · AES-256', '1 × ' + p['download'], p['read'])[i]
+    if i == 2:
+        title = variants(title, p['readDone'], 'read')
+        detail = variants(detail, 'FORMA · 26', 'read')
+    visual = (f'<div class="veil"><small>{heading}</small>{svg(symbol)}'
+              + ('<code>drop.example/…<b>#••••</b></code>' if i == 1 else '') + '</div>')
+    extra = action("reveal", variants(p['unlock'], p['demoReset'], 'read'), 'key') if i == 2 else ''
+    return visual + figure_row(symbol, title, detail) + extra
+
+
+def tech_scene(i, p):
+    if i == 0:
+        return f"""<div class="audience">{svg("lock")}{p["internal"]}</div>
+          <div class="screenTitle">FORMA API <span class="lightdot warn"></span></div>
+          <div class="latency-bars">
+            <div><i></i>610 ms</div><div><i></i>740 ms</div>
+            <small>{p["limit"]} · 500 ms</small>
+          </div>
+          {figure_row("statusdrop", p["latency"], "10:29 UTC")}"""
+    state = p['opening' if i == 1 else 'closing']
+    description = p['issue' if i == 1 else 'normal']
+    stamp = ('10:34' if i == 1 else '10:46') + ' UTC'
+    view = switcher('audience', p['incidentView'], [('page', p['post']), ('mail', p['emailView'])])
+    public = f"""<div data-view="page">
+       <div class="screenTitle">FORMA API <span class="lightdot{' warn' if i == 1 else ''}"></span></div>
+       <p>{description}</p>{figure_row("statusdrop", p["investigating" if i == 1 else "resolved"], stamp)}</div>"""
+    mail = f"""<div data-view="mail" hidden>
+       <div class="screenTitle">{state}</div><p>{description}</p>
+       {figure_row("statusdrop", "FORMA API", stamp)}</div>"""
+    return view + public + mail
+
+
+def group_scene(i, p, euro):
+    price = euro(120)
+    if i == 0:
+        return (f'<div class="sea"><small>08:30 / 10:15</small><b>Coron → El Nido</b></div>'
+                + figure_row("trippanel", price + ' · 4 ' + p['passenger'], 'Mia · Jo · Ari · Luca'))
+    label = p['groupReview']
+    balance = variants('+' + euro(90), '−' + euro(30), 'balance')
+    due = variants(p['owed'], p['owes'], 'balance')
+    if i == 1:
+        controls = ('<div class="payer"><span>' + p['payer'] + '</span>' +
+                    switcher('payer', p['payer'], [('mia', 'Mia'), ('jo', 'Jo')]) + '</div>')
+    else:
+        label = variants(label, p['booked'], 'confirmed')
+        controls = (action('confirm', variants(p['groupIssue'], p['demoReset'], 'confirmed'), 'check') +
+                    f'<small class="split-info" data-confirmed="second" hidden>{p["nothingDue"]}</small>')
+    return f"""<div class="screenTitle">{label}</div>
+       <div class="split"><span>{price} ÷ 4</span><b>{euro(30)} {p["each"]}</b></div>
+       {controls if i == 1 else ''}
+       <div class="balance"><span>{p["mia"]}<small>{due}</small></span><b>{balance}</b></div>
+       {controls if i == 2 else ''}"""
+
+
+def visual(key, step, p, lang, embedded):
     if key == 'agency':
-        files = [('forma.png', '1 920 × 1 080 px', 'pixelforge'), ('forma.png + RAW', '2.8 GB · 100 %', 'docdrop'),
-                 ('drop.example/forma', p['expiry'], 'docdrop')]
-        return f'<div class="poster">{artwork("campaign")}<span>FORMA<span>.</span></span><small>STUDIO / 26</small></div>' + row(*files[step])
-    if key == 'events':
-        image = svg('linkup') if step == 0 else artwork('example')
-        info = (p['programme' if step == 2 else 'tickets'], 'go.example/forma', 'qr-forge' if step == 1 else 'linkup')
-        return f'<div class="pass"><span>FORMA<span>.</span></span><small>LIVE / MADRID 26</small>{image}</div>' + row(*info)
-    if key == 'business':
-        data = [('Q4.zip', p['encrypted'], 'lock'), ('Q4.zip', '1 × ' + p['download'], 'docdrop'),
-                (p['private'], p['read'], 'key')]
-        return f'<div class="veil">{svg(data[step][2])}</div>' + row(*data[step])
-    if key == 'tech':
-        title = p[('latency', 'investigating', 'resolved')[step]]
-        time = ('10:29', '10:34', '10:46')[step]
-        return (f'<div class="screenTitle">FORMA API <span class="lightdot{" warn" if step < 2 else ""}"></span></div>'
-                + artwork("availability", "graph") + row(title, time + " UTC", 'statusdrop'))
-    fares = [('4 ' + p['passenger'], 'Mia · Jo · Ari · Luca', 'trippanel'),
-             ('120 €', p['shared'], 'tabup'), ('30 € ' + p['each'], '120 € ÷ 4', 'tabup')]
-    return '<div class="sea"><small>08:30 / 10:15</small><b>Coron → El Nido</b></div>' + row(*fares[step])
+        return agency_scene(step, p, embedded)
+    if key == 'group':
+        return group_scene(step, p, lambda n: f'€{n}' if lang == 'en' else f'{n} €')
+    return {'events': event_scene, 'business': business_scene, 'tech': tech_scene}[key](step, p)
 
 
 class Portfolio:
@@ -128,18 +232,20 @@ class Portfolio:
         for key in CASES:
             selected = ' aria-current="true"' if key == active else ''
             nav.append(f'<a href="{self.url(key)}" data-case="{key}"{selected}>{p[key]}</a>')
+        bar = f'<nav class="caseBar" aria-label="{p["pick"]}">{"".join(nav)}</nav>'
         if current:
-            title = f'<p class="case-title">{t["workflows.title"]}</p>'
-            link = f'<a class="textLink" href="{self.url("workflows")}">{svg("back")} {t["workflows"]}</a>'
-            bodies = self.case_panel(current)
-        else:
-            title = f'<h2>{t["workflows.title"]}</h2>'
-            link = f'<a class="textLink" href="{self.url("workflows")}">{p["caseLink"]} {svg("right")}</a>'
-            bodies = ''.join(self.case_panel(k, embedded=True) for k in CASES)
-        return f"""<section class="container cases{' embedded' if not current else ''}" id="how">
-  <div class="sectionHead"><div><p class="kicker">{t["workflows"]}</p>{title}</div>{link}</div>
-  <nav class="caseBar" aria-label="{p["pick"]}">{''.join(nav)}</nav>
-  {bodies}
+            return f"""<section class="container cases walkthrough" id="how">
+  <div class="case-top">
+    <a class="textLink" href="{self.url("workflows")}">{svg("back")} {t["workflows"]}</a>
+    {bar}
+  </div>
+  {self.case_panel(current)}
+</section>"""
+        return f"""<section class="container cases walkthrough embedded" id="how">
+  <div class="sectionHead"><div><p class="kicker">{t["workflows"]}</p><h2>{t["workflows.title"]}</h2></div>
+    <a class="textLink" href="{self.url("workflows")}">{p["caseLink"]} {svg("right")}</a></div>
+  {bar}
+  {''.join(self.case_panel(k, embedded=True) for k in CASES)}
 </section>"""
 
     def case_panel(self, key, embedded=False):
@@ -148,25 +254,48 @@ class Portfolio:
         labels = '<span aria-hidden="true">+</span>'.join(
             f'<a href="{self.url(k)}">{self.product_label(k)}</a>' for k in products)
         hidden = ' hidden' if embedded and key != 'agency' else ''
-        steps, slides = [], []
-        for i in range(3):
-            # The printed code contains the short URL. The final edit belongs to LinkUp.
-            first = i == 0 or (key, i) in {('business', 1), ('events', 2)}
-            tool = products[0] if first else products[-1]
+        routes = ''
+        if key == 'events':
+            routes = switcher('route', p['route'], [('static', p['short']), ('dynamic', p['dynamic'])])
+            alternative = ''.join(f'<li>{p["direct"+str(j)]}</li>' for j in range(1, 4))
+            routes += f'<details class="guide-fallback"><summary>{p["flowAlt"]}</summary><ol>{alternative}</ol></details>'
+
+        def instruction(path, index):
+            app, method = STEPS[path][index]
+            who = p['device'] if app == 'device' else escape(self.apps[app]['name'])
+            return (f'<span class="step-content"><small>{p[method]} · {who}</small>'
+                    f'{p[path + str(index+1)]}</span>')
+
+        steps, slides, captions = [], [], []
+        for i, (app, _) in enumerate(STEPS[key]):
+            # Confirmation happens inside TripPanel. Show the resulting expense in TabUp.
+            tool = 'tabup' if key == 'group' and i == 2 else app
+            label = self.product_label(tool) if tool != 'device' else f'<span class="device">{svg("lock")}{p["device"]}</span>'
+            copy = instruction(key, i)
+            if key == 'events':
+                copy = variants(copy, instruction('direct', i))
+                if tool != 'qr-forge':
+                    label += '<span class="alt-product" hidden>' + self.product_label('qr-forge') + '</span>'
+            captions.append(('<div class="current">' if not i else '<div>') + copy + '</div>')
+            target = f'example-{key}-{i}'
             steps.append(f'<li><button type="button" data-step="{i}" aria-pressed="{str(i == 0).lower()}" '
-                         f'disabled><span>0{i+1}</span>{p[key+str(i+1)]}</button></li>')
-            slides.append(f"""<div data-slide="{i}"{'' if i == 0 else ' hidden'}>
-        <div class="stagehead">{self.product_label(tool)}<span>{p['example']}</span></div>
-        <div class="scene"><div class="{'monitor' if key == 'tech' else 'sample'}">{visual(key, i, p)}</div></div>
+                         f'id="{target}-step" aria-controls="{target}" disabled><span class="step-index">0{i+1}</span>{copy}</button></li>')
+            slides.append(f"""<div data-slide="{i}" id="{target}" role="group" aria-labelledby="{target}-step"{'' if i == 0 else ' hidden'}>
+        <div class="stagehead">{label}<span>{p['example']}</span></div>
+        <div class="scene"><div class="sample art-{key} art-{i}">{visual(key, i, p, self.lang, embedded)}</div></div>
       </div>""")
-        note = f'<small class="caption">{p[key+"Note"]}</small>'
+        notice = {'events': 'posterPreview', 'group': 'groupPreview'}.get(key, 'previewOnly')
         href = self.url('teams') + '#case=' + key + '&amp;tools=' + ','.join(products)
         more = self.url(key) if embedded else self.url(products[0])
         return f"""<article class="caseBody" data-panel="{key}"{hidden}>
   <div class="caseText">
-    <div class="logos">{labels}</div>
-    <{level}>{p[key+'H']}</{level}><p>{p[key+'D']}</p>
+    <div class="guide-intro">
+      <div class="logos">{labels}</div>
+      <{level}>{p[key+'H']}</{level}><p>{p[key+'D']}</p>
+      {routes}
+    </div>
     <ol class="steps">{''.join(steps)}</ol>
+    <div class="step-summary" aria-hidden="true">{''.join(captions)}</div>
     <div class="choices">
       <a class="button primary" href="{href}">{p["caseStart"]} {svg("right")}</a>
       <a class="textLink" href="{more}" data-more>{p["more"] if embedded else p["backTool"]}</a>
@@ -180,7 +309,9 @@ class Portfolio:
         <span><b>01</b> <i></i> 03</span>
         <button type="button" class="circle" data-shift="1" aria-label="{p['next']}">{svg("forward")}</button>
       </div>
-    </div>{note}
+      <small class="guide-privacy">{p[notice]}</small>
+    </div>
+    <small class="caption">{p[key+"Note"]}</small>
   </div>
 </article>"""
 
