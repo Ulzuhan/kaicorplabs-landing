@@ -128,13 +128,24 @@ regenerating them. The two studio photos come from the
 [Pixelforge demo](https://github.com/Ulzuhan/pixelforge/tree/v0.12.5/src/images).
 See [the accompanying license](scripts/LICENSE-pixelforge.txt).
 
-The team planner uses a URL fragment for the selected identifiers, hosting
-choice and team size. Example: `/es/for-teams/#case=events&tools=linkup,qr-forge`.
-It only accepts choices present on the page. A locale change preserves the
-selection. The copy button writes a plain-text summary on request. The
-optional link to Hesperia Labs opens its existing Spanish or English contact
-page in another tab without a referrer, fragment or query string. No form,
-shared account, custom integration or delivery service is involved.
+The team planner offers the five workflows or a choice of individual tools.
+A plan needs at least one tool. Team size and hosting can remain undecided.
+The browser builds a trial checklist from the selected tools, their setup
+notes and the localized instructions. Without JavaScript the page lists all
+nine installation guides.
+
+Selections travel in the URL fragment, including across language changes.
+A shared link or a browser history entry can reveal those choices. For example,
+`/es/for-teams/#case=events&tools=linkup,qr-forge` opens the editor, while
+`/es/for-teams/#case=events&tools=qr-forge&view=plan` shows a dynamic QR trial.
+The planner only accepts known options. When the tool set no longer matches
+a workflow it drops that workflow's title and instructions. Use Edit or the
+browser's Back button to revise the plan.
+
+Copy and Save .txt use the same plain text and run only on request. There is
+no submission, automated deployment or quote. The optional link to Hesperia
+Labs opens the existing Spanish or English contact page in a new tab without
+a referrer, fragment or query string. No plan, account or data is transferred.
 
 Run `python3 -m unittest discover -s scripts/tests` after rebuilding.
 

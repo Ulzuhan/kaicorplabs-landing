@@ -484,7 +484,7 @@ class Site(Portfolio):
                  f'- {page("about")} · {t["about.info"]}',
                  f'- {page("account", "KaiCorp Account")} · {t["account.info"]} {t["approval"]} {t["manage.info"]}',
                  f'- {page("privacy")} · {t["privacy.info"]}',
-                 f'- {page("teams")} · {p["intro"]} {p["partnerD"]}',
+                 f'- {page("teams")} · {t["meta.teams"]} {p["intro"]} {p["partnerD"]}',
                  '', '## ' + page('tools'), '']
         for key, app in self.apps.items():
             label = app['name'] + (' · ' + t['preview'] if app['status'] == 'preview' else '')
@@ -559,7 +559,8 @@ class Site(Portfolio):
         if key in PORTFOLIO or key == "tools":
             extra += '\n<link rel="stylesheet" href="/assets/portfolio/portfolio-v2.css">'
         if key == "teams":
-            extra += '\n<script defer src="/assets/portfolio/portfolio-v1.js"></script>'
+            extra += ('\n<link rel="stylesheet" href="/assets/portfolio/planner-v1.css">'
+                      '\n<script defer src="/assets/portfolio/planner-v1.js"></script>')
         if key in CASES or key == "home":
             # The examples are above the fold only on the individual guides. Load their
             # small controller with the styles so the mobile list paints in its final form.

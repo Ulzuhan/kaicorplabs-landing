@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 198" fill="none">
+ <defs>
+  <linearGradient id="case" x1="17" y1="58" x2="201" y2="71" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#5792eb"/><stop offset=".04" stop-color="#244a9d"/>
+   <stop offset=".44" stop-color="#15387f"/><stop offset=".49" stop-color="#2958b4"/>
+   <stop offset=".53" stop-color="#0b235c"/><stop offset=".96" stop-color="#0b173b"/>
+   <stop offset="1" stop-color="#294780"/>
+  </linearGradient>
+  <linearGradient id="lid" x2=".82" y2=".64">
+   <stop stop-color="#86cfff"/><stop offset=".28" stop-color="#345eba"/><stop offset=".9" stop-color="#122860"/><stop offset="1" stop-color="#244699"/>
+  </linearGradient>
+  <linearGradient id="edge">
+   <stop stop-color="#c8fcff"/><stop offset=".53" stop-color="#60ddff"/><stop offset="1" stop-color="#6885ff"/>
+  </linearGradient>
+  <radialGradient id="glow">
+   <stop stop-color="#1e76ff" stop-opacity=".65"/><stop offset="1" stop-color="#1959e8" stop-opacity="0"/>
+  </radialGradient>
+  <path id="top" d="M24 46 98 10Q109 5 120 10L194 46Q207 52 194 59L120 95Q109 100 98 95L24 59Q11 52 24 46Z"/>
+  <path id="rim" d="M17.5 53Q18 56 24 59L98 95Q109 100 120 95L194 59Q200 56 200.5 53"/>
+  <g id="slab">
+   <path d="M17.5 52V70Q17.5 74 24 77L98 113Q109 118 120 113L194 77Q200.5 74 200.5 70V52" fill="url(#case)" stroke="#6da5ff" stroke-opacity=".64"/>
+   <use href="#top" fill="url(#lid)" stroke="#90bdff" stroke-width="1.2"/>
+   <use href="#rim" stroke="#157bff" stroke-width="6" opacity=".6"/>
+   <use href="#rim" stroke="url(#edge)" stroke-width="1.7"/>
+   <g transform="matrix(1 .48 0 1 27 69)">
+    <path d="M0 0h11m5 0h4" stroke="#9bf9ff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M37-2v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5" stroke="#061d47" stroke-width="2.2" stroke-linecap="round"/>
+   </g>
+   <g transform="matrix(1 -.48 0 1 136 101)" fill="#73eaff">
+    <circle r="1.5"/><circle cx="6" r="1.5"/><circle cx="12" r="1.5" opacity=".45"/>
+    <rect x="26" y="-3.5" width="27" height="6" rx="3" fill="#020f2c" stroke="#375894"/>
+   </g>
+  </g>
+ </defs>
+ <ellipse cx="109" cy="126" rx="109" ry="72" fill="url(#glow)"/>
+ <use href="#top" y="91" stroke="#3389ff" opacity=".35"/>
+ <use href="#top" y="83" stroke="#3389ff" fill="#196cff" fill-opacity=".14" opacity=".7"/>
+ <use href="#slab" y="63"/>
+ <use href="#slab" y="32"/>
+ <use href="#slab" y="1"/>
+ <path d="M40 49 101 19Q109 15 117 19L178 49Q188 54 178 58L117 88Q109 92 101 88L40 58Q30 54 40 49Z" fill="#071d53" fill-opacity=".56" stroke="#56afff" stroke-opacity=".6"/>
+</svg>

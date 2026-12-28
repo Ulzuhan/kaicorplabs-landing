@@ -378,81 +378,181 @@ class Portfolio:
   </div>
 </section>"""
 
+    def planner_diagram(self):
+        # The decorative nodes show a sample until a visitor selects their tools.
+        nodes = ''.join(f'<span class="edge-node" data-id="{k}">{svg(k)}</span>'
+                        for k in ('docdrop', 'linkup', 'statusdrop'))
+        return f"""<div class="topology" data-count="3" aria-hidden="true">
+        <svg class="routes" viewBox="0 0 480 198" fill="none">
+          <path d="M84 32H152C202 32 199 99 251 99H308"/>
+          <path d="M84 99H308"/>
+          <path d="M84 166H152C202 166 199 99 251 99H308"/>
+        </svg>
+        <span class="server-stack"><img src="{ART}/servers-v1.svg" width="218" height="198" alt="">
+          <img class="ribbon" src="{STUDIO}/k-ribbon-v1.svg" alt="" width="52" height="56">
+        </span>
+        {nodes}
+      </div>"""
+
+    def planner_picker(self):
+        p, t = self.copy, self.t
+        items = []
+        for key in ORDER:
+            items.append(f'''<label>
+            <span>{self.product_label(key)}<small>{t[key+'.catalog']}</small></span>
+            <input name="tool" type="checkbox" value="{key}" autocomplete="off">
+          </label>''')
+        return f"""<dialog id="tool-dialog" aria-labelledby="choose-tools">
+      <div class="dialog-head"><h2 id="choose-tools">{p['choose']}</h2>
+        <button type="button" data-dismiss class="square" aria-label="{t['close']}">{svg("close")}</button></div>
+      <div class="tool-list">{''.join(items)}</div>
+      <div class="dialog-foot">
+        <button type="button" data-dismiss class="textLink">{t['team.cancel']}</button>
+        <button type="button" id="apply-tools" class="button blue">{p['done']} <span id="pick-count"></span></button>
+      </div>
+    </dialog>"""
+
+    def planner_fields(self):
+        p, t = self.copy, self.t
+        choices = []
+        for case, keys in CASES.items():
+            tools = ' + '.join(escape(self.apps[k]['name']) for k in keys)
+            mark = keys[-1] if case in ('events', 'business', 'group') else keys[0]
+            choices.append(f'''<button type="button" class="task" data-context="{case}" data-tools="{','.join(keys)}"
+              aria-pressed="false" data-test="{t['team.test.'+case]}" data-note="{t['team.note.'+case]}">
+              <span class="task-icon" data-id="{mark}">{svg(mark)}</span>
+              <span class="task-name"><b>{t['team.task.'+case]}</b><small>{tools}</small></span>
+              <span class="picked">{svg("check")}</span>
+            </button>''')
+        sizes = ''.join(f'<option value="{v}" data-advice="{t["team.people."+v]}">'
+                        f'{p["unknown"] if v == "unknown" else v.replace("-", "–")}</option>'
+                        for v in ('unknown', '1-10', '11-50', '51-200', '201+'))
+        hosts = ''.join(f'<option value="{v}" data-advice="{t["team.environment."+v]}">{p[v]}</option>'
+                        for v in ('unknown', 'own', 'cloud'))
+        return f"""<div id="summary-fields">
+          <div class="planner-title">
+            <h2 id="plan-heading" tabindex="-1">{p['plan']}</h2>
+            <span class="plan-index" aria-label="{t['team.step1']}" role="img">01 / 02</span>
+          </div>
+          <div class="task-grid" role="group" aria-labelledby="plan-heading">
+            {''.join(choices)}
+            <button type="button" class="task custom" data-pick aria-pressed="false" aria-haspopup="dialog" aria-controls="tool-dialog">
+              <span class="task-icon">{svg("plus")}</span>
+              <span class="task-name"><b>{t['team.custom']}</b><small>{t["team.customHint"]}</small></span>
+              <span class="picked">{svg("check")}</span>
+            </button>
+          </div>
+          <div class="selection-row">
+            <div id="qr-choice" hidden role="group" aria-label="{t['team.qr']}">
+              <button type="button" data-mode="static">{t['team.static']}</button>
+              <button type="button" data-mode="dynamic">{t['team.dynamic']}</button>
+            </div>
+            <span id="selection" role="status" data-prompt="{p['ask']}" data-invalid="{p['startPlan']}">{p['ask']}</span>
+            <button type="button" data-pick class="textLink" hidden aria-haspopup="dialog" aria-controls="tool-dialog"
+              aria-label="{t["team.adjust"]}">{svg('edit')}{p["change"]}</button>
+            <button type="button" id="reset-choices" class="square" hidden title="{t['team.clear']}" aria-label="{t['team.clear']}">{svg('close')}</button>
+          </div>
+          <div class="fields">
+            <label><span>{p['size']}</span><select id="size" autocomplete="off" data-label="{t['team.people']}">{sizes}</select></label>
+            <label><span>{p['host']}</span><select id="host" autocomplete="off">{hosts}</select></label>
+          </div>
+          <button type="button" class="button blue" id="make-plan">{p['planAction']} {svg("right")}</button>
+          <small class="plan-privacy">{svg("lock")} {p['intro']}</small>
+        </div>"""
+
+    def planner_result(self):
+        p, t = self.copy, self.t
+        return f"""<div id="result" hidden>
+          <div class="planner-title">
+            <h2 id="result-heading" tabindex="-1">{t["team.planLabel"]}</h2>
+            <span class="plan-index" role="img" aria-label="{t['team.step2']}">02 / 02</span>
+          </div>
+          <div class="result-case">
+            <strong id="case-title" data-custom="{t['team.personal']}" data-direct="{t['team.task.direct']}"></strong>
+            <button type="button" id="change-plan" class="textLink" aria-label="{t['team.stepBack']}">{svg('edit')}{p['change']}</button>
+          </div>
+          <div class="plan-products"></div>
+          <ol class="pilot">
+            <li>{svg("server")}<div><b id="host-label"></b><p id="host-advice"></p></div></li>
+            <li>{svg("people")}<div><b id="size-label"></b><p id="size-advice"></p></div></li>
+            <li>{svg("check")}<div><b>{t['team.steps']}</b>
+              <p id="trial" data-direct="{t['team.test.direct']}" data-custom="{t['team.tryCustom']}"></p></div></li>
+          </ol>
+          <button type="button" id="see-guides" class="textLink" aria-controls="install-guides">{t["team.guideLink"]}{svg("right")}</button>
+          <div class="plan-actions">
+            <button type="button" class="button blue" id="copy-plan" data-success="{p['copied']}" data-help="{p['copyHelp']}">{svg("layers")}{p['copy']}</button>
+            <button type="button" class="button ghost" id="save-plan" data-help="{t['team.saveHelp']}">{svg("file")}{t['team.file']}</button>
+          </div>
+          <p id="feedback" role="status"></p>
+          <div class="plan-end">
+            <button type="button" id="read-plan" aria-expanded="false" aria-controls="plain-plan">{t["team.read"]}{svg("forward")}</button>
+            <button type="button" id="clear-plan">{t['team.clear']}</button>
+          </div>
+          <div id="plain-plan" hidden>
+            <label for="plan-text">{p['purpose']}</label>
+            <textarea id="plan-text" rows="8" readonly spellcheck="false"></textarea>
+          </div>
+        </div>"""
+
     def teams(self):
-        t, p = self.t, self.copy
-        checkboxes, guides = [], []
+        p, t = self.copy, self.t
+        guides, notes = [], []
         for key in ORDER:
             label = self.product_label(key)
-            checkboxes.append(f'<label>{label}<input name="tool" type="checkbox" value="{key}"></label>')
-            guides.append(f'<a class="textLink" data-guide="{key}" href="{GITHUB}/{key}#readme">{label}{svg("external")}</a>')
-        options = ''.join(f'<option value="{v}">{v.replace("-", "–")}</option>' for v in ('1-10', '11-50', '51-200', '201+'))
-        hosting = ''.join(f'<option value="{v}">{p[v]}</option>' for v in ('unknown', 'own', 'cloud'))
-        examples = ''.join(f'<p class="briefline" data-context="{k}" hidden>{p[k]} · {p[k+"H"]}</p>' for k in CASES)
+            source = f'{GITHUB}/{key}#readme'
+            trial = {'statusdrop': 'team.test.tech', 'qr-forge': 'team.test.direct'}.get(key, 'team.trial.'+key)
+            setup = (t['team.secret'] + ' ' if key == 'secretdrop' else '') + t[key+'.self']
+            guides.append(f'<a class="textLink" data-guide="{key}" href="{source}">{label}{svg("external")}</a>')
+            notes.append(f'''<article data-install="{key}" hidden>
+        <h3><a href="{self.url(key)}">{label}</a></h3>
+        <div class="requirements"><p>{setup}</p>
+          <p class="tool-trial"><b>{t["team.steps"]}</b> <span>{t[trial]}</span></p></div>
+        <a class="textLink" data-guide="{key}" href="{source}" aria-label="{t["team.guide"]} · {escape(self.apps[key]["name"])}">{t["team.guide"]}{svg("external")}</a>
+      </article>''')
         steps = ''.join(f'<article><span>0{i}</span>{svg(icon)}<h3>{p["title"+k]}</h3><p>{p["body"+k]}</p></article>'
                         for i, (icon, k) in enumerate(zip(('box', 'server', 'shield'), 'ABC'), 1))
-        questions = ''.join(f'<details name="questions"><summary>{p["faq"+i]}{svg("plus")}</summary>'
-                            f'<p>{p["ans"+i]}</p></details>' for i in '123')
+        pairs = [(p["faq"+i], p["ans"+i]) for i in '123']
+        pairs.extend([(t['team.price'], t['team.cost']), (t['team.faqPlan'], t['team.ansPlan'])])
+        questions = ''.join(f'<details name="questions"><summary>{q}{svg("plus")}</summary>'
+                            f'<p>{answer}</p></details>' for q, answer in pairs)
         contact = 'https://hesperialabs.com' + ('/es' if self.lang == 'es' else '') + '/company/contact/'
-        return f"""<section class="planning">
+        return f"""<section class="planning team-hero">
   <div class="container teamgrid">
     <div class="offer">
       <p class="kicker">{t['teams']}</p>{heading(t["teams.first"], t["teams.last"])}
       <p class="lead">{t["teams.info"]}</p>
-      <a href="{self.url('tools')}" class="textLink">{t['explore']} {svg("right")}</a>
+      <a href="{self.url('tools')}" class="textLink">{t['team.try']} {svg("right")}</a>
+      {self.planner_diagram()}
     </div>
     <div class="plan-area">
       <section class="planner" hidden aria-labelledby="plan-heading">
-        <h2 id="plan-heading">{p['plan']}</h2>
         <div class="plan-body">
-          <div id="summary-fields">
-            <div class="plan-choice">
-              <div class="labelrow" hidden><span>{p["toolsFor"]}</span>
-                <button data-pick class="textLink" aria-haspopup="dialog">{svg("edit")} {p["change"]}</button>
-              </div>
-              {examples}
-              <div class="picks" hidden></div>
-              <button data-pick class="pickFirst" aria-haspopup="dialog">{svg("plus")} {p['choose']}</button>
-              <small class="optional">{p['ask']}</small>
-            </div>
-            <div class="fields">
-              <label>{p['size']}<select id="size"><option value="unknown">{p['unknown']}</option>{options}</select></label>
-              <label>{p['host']}<select id="host">{hosting}</select></label>
-            </div>
-            <button class="button blue" id="make-plan">{p['planAction']} {svg("right")}</button>
-            <small>{p['intro']}</small>
-          </div>
-          <div id="result" hidden>
-            <div class="labelrow"><label for="plan-text">{p["purpose"]}</label>
-              <button id="change-plan" class="textLink">{svg('edit')} {p['change']}</button>
-            </div>
-            <textarea id="plan-text" rows="5" readonly></textarea>
-            <button class="button blue" id="copy-plan" data-success="{p['copied']}" data-help="{p['copyHelp']}">{p['copy']} {svg("layers")}</button>
-            <small role="status"></small>
-            <h3>{p["guides"]}</h3>
-            <div class="guides">{''.join(guides)}</div>
-            <p class="empty">{p["startPlan"]} <a class="textLink" href="{self.url("tools")}">{t["tools"]} →</a></p>
-          </div>
+          {self.planner_fields()}
+          {self.planner_result()}
         </div>
       </section>
       <section class="plan-guides" aria-labelledby="guide-heading">
         <h2 id="guide-heading">{p["guides"]}</h2>
+        <p>{t["team.fallback"]}</p>
         <div class="guides">{''.join(guides)}</div>
       </section>
     </div>
-    <dialog aria-labelledby="choose-tools">
-      <div class="labelrow"><h2 id="choose-tools">{p['choose']}</h2>
-        <button data-dismiss class="square" aria-label="{t['close']}">{svg("close")}</button></div>
-      <div class="picker">{''.join(checkboxes)}</div>
-      <button id="apply-tools" class="button primary">{p['done']} {svg("check")}</button>
-    </dialog>
+    {self.planner_picker()}
   </div>
 </section>
+<section id="install-guides" class="container" aria-labelledby="guide-title" hidden>
+  <p class="kicker">{p['guides']}</p>
+  <h2 id="guide-title" tabindex="-1">{t["team.requirements"]}</h2>
+  <p id="case-note" hidden data-direct="{t['team.note.direct']}"></p>
+  <div class="setup-list">{''.join(notes)}</div>
+  <p class="plan-limit">{t['team.scope']}</p>
+</section>
+<section class="container scope" id="preflight"><p class="kicker">{p['process']}</p><h2>{p['included']}</h2>
+  <div class="deliverables">{steps}</div>
+</section>
 <section class="container referral">
-  <div><h2>{p["partner"]}</h2><p>{p["partnerD"]}</p></div>
+  <div><p class="kicker">{t["team.opter"]}</p><h2>{p["partner"]}</h2><p>{p["partnerD"]}</p></div>
   <a class="button ghost" target="_blank" rel="noopener noreferrer" href="{contact}" hreflang="{'es' if self.lang == 'es' else 'en'}"
     aria-label="{p["contact"]} · {p["outside"]}">{p["contact"]} {svg("external")}</a>
-</section>
-<section class="container scope"><p class="kicker">{p['process']}</p><h2>{p['included']}</h2>
-  <div class="deliverables">{steps}</div>
 </section>
 <section class="faq"><div class="container"><h2>{p["scope"]}</h2><div>{questions}</div></div></section>"""

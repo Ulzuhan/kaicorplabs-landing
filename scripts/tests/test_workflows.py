@@ -65,7 +65,10 @@ class WorkflowTests(unittest.TestCase):
                         self.assertNotIn('<iframe', panel)
                         self.assertNotIn('href="https://', panel)
                         self.assertNotIn('src="https://', panel)
-            self.assertIn('/portfolio/portfolio-v1.js', (root / 'for-teams/index.html').read_text(encoding='utf8'))
+            teams = (root / 'for-teams/index.html').read_text(encoding='utf8')
+            self.assertIn('/portfolio/planner-v1.js', teams)
+            self.assertNotIn('/portfolio/portfolio-v1.js', teams)
+            self.assertNotIn('/portfolio/planner-v1.js', home)
             self.assertNotIn('walkthrough-v1.js', (root / 'workflows/index.html').read_text(encoding='utf8'))
 
     def test_every_control_names_a_unique_panel(self):
