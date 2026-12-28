@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0 — 2026-12-28
+
+- Explore all nine tools with desktop and mobile screenshots in light and dark mode. Open an image to switch views, zoom in or retry a failed download.
+- Load smaller previews on narrow screens and keep the full images available on demand.
+- Give every page its own title, description and link preview in English, Spanish, French and German.
+- Keep installation guides available without JavaScript and prevent the team planner from moving as it loads.
+
 ## 1.10.0 — 2026-12-27
 
 - Explain what each hosted tool does, what visitors can open without an account and how to install it. Give the StatusDrop dashboard and the public status page separate links.
