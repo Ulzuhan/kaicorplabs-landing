@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0 — 2026-12-28
+
+- Start a self-hosting trial from five common tasks or combine any of the nine tools. Get setup notes, a first test and installation guides for the selected tools, with advice for your team size and hosting choice.
+- Choose a static QR with a LinkUp short link or a dynamic QR managed by QR-Forge. Editing the selection clears instructions that no longer apply. Empty selections now prompt you to choose a tool.
+- Review, copy or download the plan as plain text in English, Spanish, French or German. The URL includes your choices. Contacting an external provider is optional and does not transfer the plan.
+- Keep all nine installation guides available if the planner cannot load.
+
 ## 1.12.0 — 2026-12-28
 
 - Try five interactive examples on the home page and in the guides for events, agencies, businesses, technical teams and groups. Each step shows who acts, what carries over between tools and when you need to confirm.
