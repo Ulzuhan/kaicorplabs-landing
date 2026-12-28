@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 — 2026-12-28
+
+- Try five interactive examples on the home page and in the guides for events, agencies, businesses, technical teams and groups. Each step shows who acts, what carries over between tools and when you need to confirm.
+- Compare LinkUp clicks and QR-Forge scans, preview an image delivery, open a sample secret, follow an incident or split a ferry fare. All examples use fictional data.
+- Share a link to a step and keep your place when switching between English, Spanish, French and German. The instructions are also available without JavaScript.
+- Correct the expiry options for DocDrop group links and distinguish them from the lifetime of each file.
+
 ## 1.11.0 — 2026-12-28
 
 - Explore all nine tools with desktop and mobile screenshots in light and dark mode. Open an image to switch views, zoom in or retry a failed download.
