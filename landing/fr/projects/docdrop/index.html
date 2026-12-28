@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocDrop · Envois et demandes de fichiers · KaiCorp Labs</title>
-<meta name="description" content="Envoyez les rushes et le montage final avec un seul lien. Reprenez un envoi interrompu ou demandez à un client de vous transmettre ses fichiers.">
+<meta name="description" content="Envoyez de gros fichiers avec un seul lien, demandez des fichiers et reprenez un envoi interrompu. Fixez une durée et un nombre de téléchargements.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/docdrop/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/docdrop/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/fr/projects/docdrop/">
 <meta property="og:title" content="DocDrop · Envois et demandes de fichiers · KaiCorp Labs">
-<meta property="og:description" content="Envoyez les rushes et le montage final avec un seul lien. Reprenez un envoi interrompu ou demandez à un client de vous transmettre ses fichiers.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-fr-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Envoyez de gros fichiers avec un seul lien, demandez des fichiers et reprenez un envoi interrompu. Fixez une durée et un nombre de téléchargements.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-fr-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DocDrop · Envois et demandes de fichiers · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-fr-v1.jpg", "sameAs": "https://github.com/Ulzuhan/docdrop", "description": "Envoyez les rushes et le montage final avec un seul lien. Reprenez un envoi interrompu ou demandez à un client de vous transmettre ses fichiers.", "inLanguage": "fr"}</script>
+<meta property="og:image:alt" content="DocDrop · Bibliothèque de démonstration avec huit fichiers, leurs aperçus et leurs dates d’expiration.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DocDrop · Envois et demandes de fichiers · KaiCorp Labs">
+<meta name="twitter:description" content="Envoyez de gros fichiers avec un seul lien, demandez des fichiers et reprenez un envoi interrompu. Fixez une durée et un nombre de téléchargements.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-fr-v2.jpg">
+<meta name="twitter:image:alt" content="DocDrop · Bibliothèque de démonstration avec huit fichiers, leurs aperçus et leurs dates d’expiration.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/fr/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/docdrop", "inLanguage": "fr", "screenshot": ["https://kaicorplabs.com/assets/showcase/docdrop-fr-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/docdrop-fr-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-fr-v2.jpg", "description": "Envoyez de gros fichiers avec un seul lien, demandez des fichiers et reprenez un envoi interrompu. Fixez une durée et un nombre de téléchargements."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,8 +42,9 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -78,15 +89,23 @@
       <div class="identity"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span> DocDrop <span class="tag">En ligne</span></div>
       <h1>Grands fichiers, <span>liens temporaires.</span></h1>
       <p class="lede">Envoyez les rushes et le montage final avec un seul lien. Reprenez un envoi interrompu ou demandez à un client de vous transmettre ses fichiers.</p>
-      <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=fr">Ouvrir DocDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Installer <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=fr">Ouvrir DocDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Installer <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/docdrop" aria-label="Code source · DocDrop · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Code source</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-fr-dark-v1.webp" aria-label="Agrandir la capture · docdrop.kaicorplabs.com">
+    <figure class="demo-shot" data-app="DocDrop">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-fr-dark-v2.webp" aria-label="Agrandir la capture · docdrop.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/docdrop-fr-dark-v1.webp" alt="Panneau d’envoi avec délai d’expiration du lien et fichiers récents.">
-        </a><a class="capture capture-light" href="/assets/showcase/docdrop-fr-light-v1.webp" aria-label="Agrandir la capture · docdrop.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/docdrop-fr-dark-v2.webp"
+               srcset="/assets/showcase/docdrop-fr-dark-720-v2.webp 720w, /assets/showcase/docdrop-fr-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Bibliothèque de démonstration avec huit fichiers, leurs aperçus et leurs dates d’expiration.">
+        </a><a class="capture capture-light" href="/assets/showcase/docdrop-fr-light-v2.webp" aria-label="Agrandir la capture · docdrop.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/docdrop-fr-light-v1.webp" alt="Panneau d’envoi avec délai d’expiration du lien et fichiers récents.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/docdrop-fr-light-v2.webp"
+               srcset="/assets/showcase/docdrop-fr-light-720-v2.webp 720w, /assets/showcase/docdrop-fr-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Bibliothèque de démonstration avec huit fichiers, leurs aperçus et leurs dates d’expiration.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Exemple</strong> Huit fichiers de Madère, chacun avec sa date d’expiration.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/docdrop-fr-dark-mobile-v2.webp" aria-label="Vue mobile · DocDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Vue mobile</a><a class="phone-link phone-light" href="/assets/showcase/docdrop-fr-light-mobile-v2.webp" aria-label="Vue mobile · DocDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Vue mobile</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="Fonctionnement">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><h2>Envoyez l’original</h2><p>La limite par défaut est de 10 Gio par fichier. En cas de coupure, reprenez l’envoi là où il s’est arrêté.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Fixez les limites</h2><p>Définissez une durée et un nombre de téléchargements. L’accès prend fin dès que l’une des limites est atteinte.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/></svg><h2>Recevez des fichiers</h2><p>Le téléchargement est possible sans compte. Envoyez un lien invité pour recevoir des fichiers en retour.</p></article>
@@ -113,11 +132,24 @@
   <a class="team-link" href="/fr/for-teams/#tools=docdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Installer pour mon équipe <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Cas d’usage"><a class="back" href="/fr/workflows/agency/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Livrez la campagne finale.</a><a class="back" href="/fr/workflows/business/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Partagez un rapport confidentiel.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/fr/projects/" target="_blank" rel="noopener">Taille réelle <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Format de la capture">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Ordinateur</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Mobile</button>
+      </div>
+      <a href="/fr/projects/" target="_blank" rel="noopener" aria-label="Taille réelle" title="Taille réelle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Agrandir la capture"><img alt=""></div>
+    <div class="image-scale">
+      <span>Faites défiler</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Vue complète</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Agrandir</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">Impossible de charger la capture.</p><button type="button">Réessayer</button></div>
   </dialog>
 </div>
 </main>

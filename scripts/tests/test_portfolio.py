@@ -74,7 +74,8 @@ class PortfolioTests(unittest.TestCase):
                 self.assertNotIn('hesperialabs.com', page(lang))
                 self.assertNotIn('<form', teams)
                 self.assertNotIn('mailto:', teams)
-                fallback = teams.split('<noscript>')[1].split('</noscript>')[0]
+                fallback = teams.split('<section class="plan-guides"')[1].split('</section>')[0]
+                self.assertEqual(fallback.count('data-guide='), len(apps))
                 for app in apps:
                     key = app['slug']
                     self.assertIn(f'https://github.com/Ulzuhan/{key}#readme', fallback)
@@ -86,7 +87,7 @@ class PortfolioTests(unittest.TestCase):
                 with self.subTest(lang=lang, key=key):
                     path = {'home': '', 'teams': 'for-teams', 'workflows': 'workflows'}.get(key, f'workflows/{key}')
                     text = page(lang, path)
-                    image = f'assets/portfolio/social-{key}-{lang}-v1.jpg'
+                    image = f'assets/portfolio/social-{key}-{lang}-v2.jpg'
                     self.assertIn(f'property="og:image" content="https://kaicorplabs.com/{image}"', text)
                     self.assertTrue((SITE / image).is_file())
                     for payload in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text):

@@ -1,0 +1,106 @@
+/* Real task examples. The image links work without the dialog, too. */
+.demo-shot { min-width:0; margin:0 }
+.demo-shot figcaption {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px 20px; margin:14px 0 0; color:var(--sub);
+  font-size:1rem; line-height:1.36;
+}
+.demo-shot .sample-copy { max-width:58ch; text-wrap:pretty }
+.demo-shot .sample-copy strong {
+  display:inline-block; color:var(--text); margin-right:4px; font-weight:720;
+}
+.demo-shot .sample-copy strong::after {
+  content:""; display:inline-block; height:.76em; width:1px; margin-left:.64em;
+  vertical-align:baseline; background:var(--quiet);
+}
+.demo-shot .phone-link, .story-copy .source-link {
+  display:inline-flex; flex:none; align-items:center; gap:7px; min-height:44px;
+  font-weight:670; color:var(--blue); font-size:1rem;
+}
+.demo-shot .phone-link .icon,.story-copy .source-link .icon {flex:none;width:19px;height:19px}
+.demo-shot .phone-link:hover,.story-copy .source-link:hover {text-decoration:underline; text-underline-offset:4px}
+.demo-shot .phone-light,[data-theme=light] .demo-shot .phone-dark {display:none}
+[data-theme=light] .demo-shot .phone-light {display:inline-flex}
+.story-copy .source-link {padding-inline:5px}
+.story-copy .actions {row-gap:10px}
+.feature .demo-shot figcaption {border-bottom:1px solid var(--line);padding-bottom:10px}
+@media(max-width:1000px) {
+  .demo-shot figcaption {font-size:.95rem;gap:10px 14px}
+}
+@media(max-width:660px) {
+  .demo-shot figcaption {display:block; margin-top:12px}
+  .demo-shot .sample-copy {display:block}
+  .demo-shot .phone-link {margin:3px 0 0}
+  .feature .demo-shot figcaption {padding-bottom:2px}
+  .story-top .story-copy .actions {column-gap:15px}
+}
+@media(max-width:365px) {
+  .story-top .story-copy .source-link {justify-content:center}
+}
+
+.magnify {
+  --toolbar:64px;
+  color:var(--text); background:var(--panel);
+  width:min(96vw,1440px,calc((96dvh - var(--toolbar) - 2px) * 1.49));
+  overflow:hidden; overscroll-behavior:contain;
+}
+.magnify[data-format=mobile] {width:min(96vw,540px)}
+.magnify .zoom-bar {
+  min-height:var(--toolbar); border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:6px; padding:7px 10px 7px 20px;
+}
+.magnify .zoom-bar #preview-title {
+  color:var(--text); font:700 1.04rem/1.2 var(--heading); margin-right:auto;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.magnify .zoom-bar button,.magnify .zoom-bar a {
+  display:inline-flex; justify-content:center; align-items:center; flex:none;
+  margin:0; border-radius:8px; min-width:44px; height:44px; color:var(--sub);
+}
+.magnify .zoom-bar a:hover,.magnify .zoom-bar button:hover {color:var(--text);background:var(--raised)}
+.magnify .zoom-bar .icon {width:19px;height:19px;flex:none}
+.magnify .formats {
+  display:flex; align-items:center; padding:2px; border:1px solid var(--line);
+  background:var(--bg); border-radius:11px;
+}
+.magnify .formats button {width:auto;gap:7px;padding:0 12px;font-size:.96rem;height:40px}
+.magnify .formats button[aria-pressed=true] {background:var(--raised);color:var(--blue);box-shadow:inset 0 0 0 1px var(--line)}
+.magnify .image-scroll {overflow:auto;overscroll-behavior:contain;max-height:calc(96dvh - var(--toolbar) - 2px);background:var(--bg)}
+.magnify .image-scroll img {width:100%;max-width:none;height:auto;margin-inline:auto}
+.magnify[data-format=mobile] .image-scroll img {
+  width:min(100%,390px,max(320px,calc((96dvh - var(--toolbar) - 2px) * .462)));
+}
+.magnify .image-scale {display:none}
+.magnify .image-error {padding:36px 20px;text-align:center}
+.magnify .image-error button {min-height:44px;margin-top:12px;font-weight:700;color:var(--blue)}
+@media(max-width:800px), (max-height:540px) {
+  .magnify {width:96vw}
+  .magnify[data-format=desktop] .image-scroll {max-height:calc(96dvh - var(--toolbar) - 51px)}
+  .magnify[data-format=desktop]:not([data-fitted]) .image-scroll img {width:max(100%,940px)}
+  .magnify[data-format=desktop] .image-scroll:not([hidden]) + .image-scale {
+    display:flex; align-items:center; justify-content:space-between;
+    padding-inline:12px; min-height:48px; gap:6px; font-size:.9rem;
+    color:var(--sub); line-height:1.2; border-top:1px solid var(--line);
+  }
+  .image-scale button {
+    min-height:44px; color:var(--blue); font-weight:670; flex:none; margin-left:auto;
+  }
+  .image-scale button span {display:flex;align-items:center;gap:6px}
+  .image-scale .icon {width:18px;height:18px}
+  .magnify[data-fitted] .image-scale > span,
+  .magnify[data-fitted] .image-scale button span:first-child,
+  .magnify:not([data-fitted]) .image-scale button span:last-child {display:none}
+}
+@media(max-width:545px) {
+  .magnify .zoom-bar {padding-inline:8px;gap:3px}
+  .magnify .zoom-bar #preview-title {position:absolute;clip-path:inset(50%);width:1px;height:1px}
+  .magnify .formats {margin-right:auto}
+  .magnify .formats button {gap:5px;padding-inline:9px;font-size:.92rem}
+}
+@media(max-width:360px) {
+  .magnify .formats .icon {display:none}
+  .magnify .formats button {padding-inline:7px;font-size:.88rem}
+}
+@media(forced-colors:active) {
+  .magnify .formats button[aria-pressed=true] {outline:2px solid Highlight; outline-offset:-4px}
+}

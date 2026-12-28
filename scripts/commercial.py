@@ -269,36 +269,45 @@ class Portfolio:
       <p class="lead">{t["teams.info"]}</p>
       <a href="{self.url('tools')}" class="textLink">{t['explore']} {svg("right")}</a>
     </div>
-    <section class="planner" hidden aria-labelledby="plan-heading">
-      <h2 id="plan-heading">{p['plan']}</h2>
-      <div id="summary-fields">
-        <div class="labelrow" hidden><span>{p["toolsFor"]}</span>
-          <button data-pick class="textLink" aria-haspopup="dialog">{svg("edit")} {p["change"]}</button>
+    <div class="plan-area">
+      <section class="planner" hidden aria-labelledby="plan-heading">
+        <h2 id="plan-heading">{p['plan']}</h2>
+        <div class="plan-body">
+          <div id="summary-fields">
+            <div class="plan-choice">
+              <div class="labelrow" hidden><span>{p["toolsFor"]}</span>
+                <button data-pick class="textLink" aria-haspopup="dialog">{svg("edit")} {p["change"]}</button>
+              </div>
+              {examples}
+              <div class="picks" hidden></div>
+              <button data-pick class="pickFirst" aria-haspopup="dialog">{svg("plus")} {p['choose']}</button>
+              <small class="optional">{p['ask']}</small>
+            </div>
+            <div class="fields">
+              <label>{p['size']}<select id="size"><option value="unknown">{p['unknown']}</option>{options}</select></label>
+              <label>{p['host']}<select id="host">{hosting}</select></label>
+            </div>
+            <button class="button blue" id="make-plan">{p['planAction']} {svg("right")}</button>
+            <small>{p['intro']}</small>
+          </div>
+          <div id="result" hidden>
+            <div class="labelrow"><label for="plan-text">{p["purpose"]}</label>
+              <button id="change-plan" class="textLink">{svg('edit')} {p['change']}</button>
+            </div>
+            <textarea id="plan-text" rows="5" readonly></textarea>
+            <button class="button blue" id="copy-plan" data-success="{p['copied']}" data-help="{p['copyHelp']}">{p['copy']} {svg("layers")}</button>
+            <small role="status"></small>
+            <h3>{p["guides"]}</h3>
+            <div class="guides">{''.join(guides)}</div>
+            <p class="empty">{p["startPlan"]} <a class="textLink" href="{self.url("tools")}">{t["tools"]} →</a></p>
+          </div>
         </div>
-        {examples}
-        <div class="picks" hidden></div>
-        <button data-pick class="pickFirst" aria-haspopup="dialog">{svg("plus")} {p['choose']}</button>
-        <small class="optional">{p['ask']}</small>
-        <div class="fields">
-          <label>{p['size']}<select id="size"><option value="unknown">{p['unknown']}</option>{options}</select></label>
-          <label>{p['host']}<select id="host">{hosting}</select></label>
-        </div>
-        <button class="button blue" id="make-plan">{p['planAction']} {svg("right")}</button>
-        <small>{p['intro']}</small>
-      </div>
-      <div id="result" hidden>
-        <div class="labelrow"><label for="plan-text">{p["purpose"]}</label>
-          <button id="change-plan" class="textLink">{svg('edit')} {p['change']}</button>
-        </div>
-        <textarea id="plan-text" rows="5" readonly></textarea>
-        <button class="button blue" id="copy-plan" data-success="{p['copied']}" data-help="{p['copyHelp']}">{p['copy']} {svg("layers")}</button>
-        <small role="status"></small>
-        <h3>{p["guides"]}</h3>
+      </section>
+      <section class="plan-guides" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">{p["guides"]}</h2>
         <div class="guides">{''.join(guides)}</div>
-        <p class="empty">{p["startPlan"]} <a class="textLink" href="{self.url("tools")}">{t["tools"]} →</a></p>
-      </div>
-    </section>
-    <noscript><h2>{p["guides"]}</h2><div class="guides">{''.join(guides)}</div></noscript>
+      </section>
+    </div>
     <dialog aria-labelledby="choose-tools">
       <div class="labelrow"><h2 id="choose-tools">{p['choose']}</h2>
         <button data-dismiss class="square" aria-label="{t['close']}">{svg("close")}</button></div>

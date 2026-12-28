@@ -9,6 +9,7 @@ from urllib.parse import quote
 from commercial import CASES, CASE_PATHS, PORTFOLIO, GITHUB, Portfolio
 
 HEADER = Path(__file__).with_name("header.html").read_text(encoding="utf8")
+LOCALES = {"en": "en_GB", "es": "es_ES", "fr": "fr_FR", "de": "de_DE"}
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "de": "Deutsch"}
 ACCOUNT = "https://account.kaicorplabs.com"
 ART = "/assets/studio"
@@ -47,6 +48,8 @@ STORY_ICONS = {
 
 def glyph(symbol):
     paths = {
+        'phone': 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2',
+        'desktop': 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8',
         'lock': 'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2',
         'filter': 'M3 4h18l-7 8v6l-4 2v-8z',
         'photo': 'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 0 0 .1',
@@ -56,6 +59,8 @@ def glyph(symbol):
         'pulse': 'M2 12h5l3-9 4 18 3-9h5',
         'signal': 'M4 12a8 8 0 0 1 16 0M1 12a11 11 0 0 1 22 0M12 15a3 3 0 1 1 0-6 3 3 0 1 1 0 6M12 15v7',
         'expand': 'M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4',
+        'original': 'M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+        'zoom': 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8',
         'close': 'M6 6l12 12M6 18 18 6',
         'ticket': 'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2',
         'clock': 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
@@ -209,34 +214,60 @@ class Site(Portfolio):
   <a href="{GITHUB}">{icon("github")} GitHub</a>
 </footer>'''
 
-    def showcase_frame(self, key, priority=True):
-        t = self.t
-        app = self.apps[key]
-        caption = t[f'show.{key}.alt']
-        bar = t['show.statusdrop.sample'] if key == 'statusdrop' else app['host']
-        images = []
+    def showcase_frame(self, key, priority=True, *, story=False):
+        t, app = self.t, self.apps[key]
+        name = escape(app['name'])
+        alt = t[f'show.{key}.alt']
+        bar = t['preview.sample'] if key == 'statusdrop' else app['host']
+        previews, phones = [], []
+        # "auto" uses the laid-out width on browsers that support lazy sizes.
+        # Keep explicit fallbacks for the separate story and catalogue grids.
+        sizes = ("auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px"
+                 if story else "auto, (max-width: 775px) 92vw, (max-width: 1420px) 61vw, 860px")
         for mode in ('dark', 'light'):
-            src = f"{SHOW_ASSETS}/{key}-{self.lang}-{mode}-v1.webp"
-            # On the directory and TripPanel pages, let layout choose the
-            # visible theme before giving that screenshot high priority.
-            if priority and key == "trippanel":
-                eager = 'loading="lazy" fetchpriority="high"'
-            else:
-                eager = 'fetchpriority="high"' if priority and mode == 'dark' else 'loading="lazy"'
-            images.append(f'''<a class="capture capture-{mode}" href="{src}" aria-label="{t["show.zoom"]} · {bar}">
+            path = f"{SHOW_ASSETS}/{key}-{self.lang}-{mode}"
+            desktop, mobile = path + '-v2.webp', path + '-mobile-v2.webp'
+            # Lazy loading lets the selected theme win before the first request.
+            # Phone images are ordinary links and load only on demand.
+            priority_hint = ' fetchpriority="high"' if priority else ''
+            previews.append(f"""<a class="capture capture-{mode}" href="{desktop}" aria-label="{t["show.zoom"]} · {bar}">
           <span class="chrome" aria-hidden="true"><i></i>{bar}{glyph("expand")}</span>
-          <img width="1440" height="966" {eager} src="{src}" alt="{caption}">
-        </a>''')
-        return '<div class="device">' + ''.join(images) + '</div>'''
+          <img width="1440" height="966" loading="lazy"{priority_hint} src="{desktop}"
+               srcset="{path}-720-v2.webp 720w, {desktop} 1440w" sizes="{sizes}" alt="{alt}">
+        </a>""")
+            phones.append(f"""<a class="phone-link phone-{mode}" href="{mobile}" aria-label="{t["preview.phone"]} · {name}">
+          {glyph("phone")}{t["preview.phone"]}</a>""")
+        frame = '<div class="device">' + ''.join(previews) + '</div>'
+        if story:
+            frame = '<div class="scenery">' + frame + '</div>'
+        return f"""<figure class="demo-shot" data-app="{name}">
+      {frame}
+      <figcaption><span class="sample-copy"><strong>{t["preview.example"]}</strong> {t["preview."+key]}</span>
+        {''.join(phones)}</figcaption>
+    </figure>"""
 
     def lightbox(self):
-        return f'''<dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="{self.url("tools")}" target="_blank" rel="noopener">{self.t["show.full"]} {icon("arrow")}</a>
-      <button type="button" autofocus aria-label="{self.t["close"]}">{glyph("close")}</button>
+        t = self.t
+        return f"""<dialog class="magnify" aria-labelledby="preview-title">
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="{t['preview.views']}">
+        <button type="button" data-format="desktop" aria-pressed="true">{glyph('desktop')}{t['preview.desktop']}</button>
+        <button type="button" data-format="mobile" aria-pressed="false">{glyph('phone')}{t['preview.mobile']}</button>
+      </div>
+      <a href="{self.url("tools")}" target="_blank" rel="noopener" aria-label="{t['show.full']}" title="{t['show.full']}">{glyph("original")}</a>
+      <button type="button" data-close autofocus aria-label="{t["close"]}">{glyph("close")}</button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
-  </dialog>'''
+    <div class="image-scroll" tabindex="0" role="region" aria-label="{t['show.zoom']}"><img alt=""></div>
+    <div class="image-scale">
+      <span>{t['preview.pan']}</span>
+      <button type="button" data-fit>
+        <span>{glyph('expand')}{t['preview.fit']}</span>
+        <span>{glyph('zoom')}{t['preview.zoom']}</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">{t['preview.error']}</p><button type="button">{t['preview.retry']}</button></div>
+  </dialog>"""
 
     def product_actions(self, key):
         t = self.t
@@ -250,7 +281,9 @@ class Site(Portfolio):
             secondary = f'<a class="btn discover" href="{self.public_status()}">{t["statusdrop.public"]} {icon("arrow")}</a>'
         else:
             secondary = f'<a class="btn discover" href="#install">{t["show.deploy"]} {icon("server")}</a>'
-        return f'<div class="actions">{primary}{secondary}</div>'
+        source = (f'<a class="source-link" href="{GITHUB}/{key}" aria-label="{t["preview.code"]} · {escape(self.apps[key]["name"])} · GitHub">'
+                  f'{icon("github")} {t["preview.code"]}</a>')
+        return f'<div class="actions">{primary}{secondary}{source}</div>'
 
     def product(self, key):
         t, app = self.t, self.apps[key]
@@ -285,7 +318,7 @@ class Site(Portfolio):
       <p class="lede">{t[key+".info"]}</p>
       {self.product_actions(key)}
     </div>
-    <div class="scenery">{self.showcase_frame(key)}</div>
+    {self.showcase_frame(key, story=True)}
   </section>
   <section class="benefits" aria-label="{t["details"]}">
     {"".join(points)}
@@ -502,52 +535,70 @@ class Site(Portfolio):
             title = self.copy['planTitle'] + ' · KaiCorp Labs'
         if key == 'workflows':
             title = t['workflows'] + ' · ' + t['workflows.title'] + ' · KaiCorp Labs'
+        if 'title.' + key in t:
+            title = t['title.' + key] + ' · KaiCorp Labs'
         path = self.paths.get(key, '/')
         canon = self.base + local(self.lang, path)
-        desc = t.get(key+'.info',t['home.info'])
+        desc = t.get('meta.' + key, t['home.info'])
         seo = '<meta name="robots" content="noindex">'
-        image = self.base + '/assets/og.jpg'
         showcase = key in self.apps or key == "tools"
         extra = ""
         if showcase:
             extra = ('<link rel="stylesheet" href="/assets/showcase/showcase-v1.css">\n'
-                     '<script defer src="/assets/showcase/showcase-v1.js"></script>')
+                     '<script defer src="/assets/showcase/showcase-v2.js"></script>')
             if key in ("tools", "trippanel"):
                 extra += '\n<link rel="stylesheet" href="/assets/showcase/preview-v1.css">'
             if key in ("secretdrop", "linkup", "tabup", "pixelforge", "statusdrop"):
                 extra += '\n<link rel="stylesheet" href="/assets/showcase/product-scenes-v1.css">'
-            image = f"{self.base}{SHOW_ASSETS}/social-{key}-{self.lang}-v1.jpg"
         if key in PORTFOLIO or key == "tools":
-            extra += '\n<link rel="stylesheet" href="/assets/portfolio/portfolio-v1.css">'
+            extra += '\n<link rel="stylesheet" href="/assets/portfolio/portfolio-v2.css">'
         if key in PORTFOLIO:
             extra += '\n<script defer src="/assets/portfolio/portfolio-v1.js"></script>'
-            image = f"{self.base}/assets/portfolio/social-{key}-{self.lang}-v1.jpg"
             if key in CASES:
                 desc = self.copy[key + "D"]
         if showcase or key == 'privacy' or key in CASES or key == 'home':
             extra += '\n<link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">'
+        if showcase:
+            extra += '\n<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">'
         if key != "404":
+            family = 'showcase' if showcase else 'portfolio'
+            image = f"{self.base}/assets/{family}/social-{key}-{self.lang}-v2.jpg"
+            if key in self.apps:
+                image_alt = escape(self.apps[key]['name']) + ' · ' + t[f'show.{key}.alt']
+            elif key in CASES:
+                image_alt = self.copy[key+"H"] + ' · ' + ' + '.join(escape(self.apps[k]['name']) for k in CASES[key])
+            else:
+                image_alt = t['card.alt.' + key]
+            other_locales = '\n'.join(f'<meta property="og:locale:alternate" content="{LOCALES[lang]}">'
+                                      for lang in LANGUAGES if lang != self.lang)
             alternates = '\n'.join(f'<link rel="alternate" hreflang="{lang}" href="{self.base}{local(lang,path)}">'
                                    for lang in LANGUAGES)
             seo = f'''<link rel="canonical" href="{canon}">
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{self.base}{path}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if key in CASES else 'website'}">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="{LOCALES[self.lang]}">
+{other_locales}
 <meta property="og:url" content="{canon}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{image}">
-<meta name="twitter:card" content="summary_large_image">'''
-            if showcase or key in PORTFOLIO:
-                seo += ('\n<meta property="og:image:width" content="1200">'
-                        '\n<meta property="og:image:height" content="630">'
-                        f'\n<meta property="og:image:alt" content="{title}">')
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{image_alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{image_alt}">'''
             schema = {"@context":"https://schema.org","url":canon}
             if key == "home":
                 schema.update({"@type":"Organization","name":"KaiCorp Labs","sameAs":[GITHUB],
                                "logo":self.base+"/assets/kaicorp-k-editorial.png","email":"contact@kaicorplabs.com"})
             elif key in CASES:
-                schema.update({"@type": "Article", "headline": unescape(self.copy[key+"H"]), "image": image,
+                schema.update({"@type": "Article", "headline": unescape(self.copy[key+"H"]),
                                "inLanguage": self.lang, "about": [self.apps[k]["name"] for k in CASES[key]]})
             elif key == 'tools':
                 schema.update({"@type": "ItemList", "name": unescape(t["tools.title"]),
@@ -557,11 +608,16 @@ class Site(Portfolio):
                                    for position, (slug, app) in enumerate(self.apps.items(), 1)]})
             elif key in self.apps:
                 schema.update({"@type":"SoftwareApplication","name":self.apps[key]["name"],
-                               "operatingSystem":"Web","applicationCategory":"WebApplication","image":image,
-                               "sameAs":GITHUB+"/"+key, "description":unescape(desc), "inLanguage":self.lang})
-            if "@type" in schema:
-                payload = json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
-                seo += f'\n<script type="application/ld+json">{payload}</script>'
+                               "operatingSystem":"Web","applicationCategory":"WebApplication",
+                               "sameAs":GITHUB+"/"+key, "inLanguage":self.lang,
+                               "screenshot":[f"{self.base}{SHOW_ASSETS}/{key}-{self.lang}-dark{suffix}-v2.webp"
+                                             for suffix in ("", "-mobile")]})
+            else:
+                page_type = {"about": "AboutPage", "workflows": "CollectionPage"}.get(key, "WebPage")
+                schema.update({"@type":page_type, "name":unescape(title),"inLanguage":self.lang})
+            schema.update({"image":image, "description":unescape(desc)})
+            payload = json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
+            seo += f'\n<script type="application/ld+json">{payload}</script>'
         main_class = 'commercial' if key in PORTFOLIO else 'wrap ' + (key if key in PAGES else 'detail')
         labels = ' '.join(f'data-{k}="{t[k]}"' for k in ('account','mytools','security','admin','logout','pending'))
         # Explicit application paths and independent public links use their own entry flow.

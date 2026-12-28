@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocDrop · Envíos y solicitudes de archivos · KaiCorp Labs</title>
-<meta name="description" content="Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.">
+<meta name="description" content="Envía archivos grandes con un solo enlace, pide archivos a otras personas y reanuda subidas interrumpidas. Elige caducidad y límite de descargas.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/docdrop/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/docdrop/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/es/projects/docdrop/">
 <meta property="og:title" content="DocDrop · Envíos y solicitudes de archivos · KaiCorp Labs">
-<meta property="og:description" content="Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-es-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Envía archivos grandes con un solo enlace, pide archivos a otras personas y reanuda subidas interrumpidas. Elige caducidad y límite de descargas.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-es-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DocDrop · Envíos y solicitudes de archivos · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-es-v1.jpg", "sameAs": "https://github.com/Ulzuhan/docdrop", "description": "Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.", "inLanguage": "es"}</script>
+<meta property="og:image:alt" content="DocDrop · Biblioteca de ejemplo con ocho archivos, miniaturas y fechas de caducidad.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DocDrop · Envíos y solicitudes de archivos · KaiCorp Labs">
+<meta name="twitter:description" content="Envía archivos grandes con un solo enlace, pide archivos a otras personas y reanuda subidas interrumpidas. Elige caducidad y límite de descargas.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-docdrop-es-v2.jpg">
+<meta name="twitter:image:alt" content="DocDrop · Biblioteca de ejemplo con ocho archivos, miniaturas y fechas de caducidad.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/es/projects/docdrop/", "@type": "SoftwareApplication", "name": "DocDrop", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/docdrop", "inLanguage": "es", "screenshot": ["https://kaicorplabs.com/assets/showcase/docdrop-es-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/docdrop-es-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-docdrop-es-v2.jpg", "description": "Envía archivos grandes con un solo enlace, pide archivos a otras personas y reanuda subidas interrumpidas. Elige caducidad y límite de descargas."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,8 +42,9 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -78,15 +89,23 @@
       <div class="identity"><span class="badge docdrop" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#docdrop"/></svg></span> DocDrop <span class="tag">En línea</span></div>
       <h1>Archivos grandes, <span>enlaces temporales.</span></h1>
       <p class="lede">Envía el vídeo original y el montaje final con un enlace. Retoma una subida interrumpida o pide al cliente que te envíe sus archivos.</p>
-      <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=es">Abrir DocDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://docdrop.kaicorplabs.com/?lang=es">Abrir DocDrop <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Instalar <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/docdrop" aria-label="Código · DocDrop · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Código</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-es-dark-v1.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
+    <figure class="demo-shot" data-app="DocDrop">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/docdrop-es-dark-v2.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/docdrop-es-dark-v1.webp" alt="Panel de subida con la caducidad del enlace y los archivos recientes.">
-        </a><a class="capture capture-light" href="/assets/showcase/docdrop-es-light-v1.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/docdrop-es-dark-v2.webp"
+               srcset="/assets/showcase/docdrop-es-dark-720-v2.webp 720w, /assets/showcase/docdrop-es-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Biblioteca de ejemplo con ocho archivos, miniaturas y fechas de caducidad.">
+        </a><a class="capture capture-light" href="/assets/showcase/docdrop-es-light-v2.webp" aria-label="Ampliar captura · docdrop.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>docdrop.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/docdrop-es-light-v1.webp" alt="Panel de subida con la caducidad del enlace y los archivos recientes.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/docdrop-es-light-v2.webp"
+               srcset="/assets/showcase/docdrop-es-light-720-v2.webp 720w, /assets/showcase/docdrop-es-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="Biblioteca de ejemplo con ocho archivos, miniaturas y fechas de caducidad.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Ejemplo</strong> Ocho archivos de Madeira, cada uno con su fecha de caducidad.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/docdrop-es-dark-mobile-v2.webp" aria-label="Ver en móvil · DocDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a><a class="phone-link phone-light" href="/assets/showcase/docdrop-es-light-mobile-v2.webp" aria-label="Ver en móvil · DocDrop">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Ver en móvil</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="Cómo funciona">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><h2>Envía el original</h2><p>El límite predeterminado es de 10 GiB por archivo. Si se corta la subida, retómala donde lo dejaste.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg><h2>Decide cuándo caduca</h2><p>Elige una fecha de caducidad y un límite de descargas. El enlace deja de funcionar al alcanzar el primero de los dos.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/></svg><h2>Recibe archivos</h2><p>El destinatario puede descargar sin cuenta. Si necesitas que te envíe archivos, comparte un enlace de invitado.</p></article>
@@ -113,11 +132,24 @@
   <a class="team-link" href="/es/for-teams/#tools=docdrop"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Instalar para mi equipo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Casos de uso"><a class="back" href="/es/workflows/agency/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Entrega la campaña final.</a><a class="back" href="/es/workflows/business/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#flow"/></svg> Comparte un informe confidencial.</a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/es/projects/" target="_blank" rel="noopener">Tamaño original <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Formato de la captura">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Escritorio</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Móvil</button>
+      </div>
+      <a href="/es/projects/" target="_blank" rel="noopener" aria-label="Tamaño original" title="Tamaño original"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Ampliar captura"><img alt=""></div>
+    <div class="image-scale">
+      <span>Desliza para explorar</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Ver completa</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Ampliar</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">No se pudo cargar la captura.</p><button type="button">Reintentar</button></div>
   </dialog>
 </div>
 </main>

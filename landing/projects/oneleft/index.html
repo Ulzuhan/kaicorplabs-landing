@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneLeft · Game library and wishlist · KaiCorp Labs</title>
-<meta name="description" content="Keep track of cartridges, discs and digital games across consoles. Share a wish list so friends can pick a gift you’ll play.">
+<meta name="description" content="Organise your physical and digital games by console. Track exclusives, build a wishlist and choose what to share on your public profile.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080b11">
 <script src="/assets/nav.js?v=9d9e5541"></script>
@@ -16,15 +16,25 @@
 <link rel="alternate" hreflang="de" href="https://kaicorplabs.com/de/projects/oneleft/">
 <link rel="alternate" hreflang="x-default" href="https://kaicorplabs.com/projects/oneleft/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KaiCorp Labs">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:url" content="https://kaicorplabs.com/projects/oneleft/">
 <meta property="og:title" content="OneLeft · Game library and wishlist · KaiCorp Labs">
-<meta property="og:description" content="Keep track of cartridges, discs and digital games across consoles. Share a wish list so friends can pick a gift you’ll play.">
-<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-oneleft-en-v1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Organise your physical and digital games by console. Track exclusives, build a wishlist and choose what to share on your public profile.">
+<meta property="og:image" content="https://kaicorplabs.com/assets/showcase/social-oneleft-en-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OneLeft · Game library and wishlist · KaiCorp Labs">
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/projects/oneleft/", "@type": "SoftwareApplication", "name": "OneLeft", "operatingSystem": "Web", "applicationCategory": "WebApplication", "image": "https://kaicorplabs.com/assets/showcase/social-oneleft-en-v1.jpg", "sameAs": "https://github.com/Ulzuhan/oneleft", "description": "Keep track of cartridges, discs and digital games across consoles. Share a wish list so friends can pick a gift you’ll play.", "inLanguage": "en"}</script>
+<meta property="og:image:alt" content="OneLeft · A sample OneLeft library with 1,500 games, a game in progress and filters by console.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OneLeft · Game library and wishlist · KaiCorp Labs">
+<meta name="twitter:description" content="Organise your physical and digital games by console. Track exclusives, build a wishlist and choose what to share on your public profile.">
+<meta name="twitter:image" content="https://kaicorplabs.com/assets/showcase/social-oneleft-en-v2.jpg">
+<meta name="twitter:image:alt" content="OneLeft · A sample OneLeft library with 1,500 games, a game in progress and filters by console.">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://kaicorplabs.com/projects/oneleft/", "@type": "SoftwareApplication", "name": "OneLeft", "operatingSystem": "Web", "applicationCategory": "WebApplication", "sameAs": "https://github.com/Ulzuhan/oneleft", "inLanguage": "en", "screenshot": ["https://kaicorplabs.com/assets/showcase/oneleft-en-dark-v2.webp", "https://kaicorplabs.com/assets/showcase/oneleft-en-dark-mobile-v2.webp"], "image": "https://kaicorplabs.com/assets/showcase/social-oneleft-en-v2.jpg", "description": "Organise your physical and digital games by console. Track exclusives, build a wishlist and choose what to share on your public profile."}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/kaicorp-k-editorial.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-editorial-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-editorial.png">
@@ -32,8 +42,9 @@
 <link rel="preload" href="/assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=23fddf3f">
 <link rel="stylesheet" href="/assets/nav.css?v=d50252fd"><link rel="stylesheet" href="/assets/showcase/showcase-v1.css">
-<script defer src="/assets/showcase/showcase-v1.js"></script>
+<script defer src="/assets/showcase/showcase-v2.js"></script>
 <link rel="stylesheet" href="/assets/portfolio/catalog-v1.css">
+<link rel="stylesheet" href="/assets/portfolio/preview-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,15 +89,23 @@
       <div class="identity"><span class="badge oneleft" aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#oneleft"/></svg></span> OneLeft <span class="tag">Hosted</span></div>
       <h1>All your games. <span>And the one you’re missing.</span></h1>
       <p class="lede">Keep track of cartridges, discs and digital games across consoles. Share a wish list so friends can pick a gift you’ll play.</p>
-      <div class="actions"><a class="btn launch" href="https://oneleft.kaicorplabs.com/?lang=en">Open OneLeft <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Self-host <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a></div>
+      <div class="actions"><a class="btn launch" href="https://oneleft.kaicorplabs.com/?lang=en">Open OneLeft <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a><a class="btn discover" href="#install">Self-host <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg></a><a class="source-link" href="https://github.com/Ulzuhan/oneleft" aria-label="Source code · OneLeft · GitHub"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#github"/></svg> Source code</a></div>
     </div>
-    <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/oneleft-en-dark-v1.webp" aria-label="Enlarge screenshot · oneleft.kaicorplabs.com">
+    <figure class="demo-shot" data-app="OneLeft">
+      <div class="scenery"><div class="device"><a class="capture capture-dark" href="/assets/showcase/oneleft-en-dark-v2.webp" aria-label="Enlarge screenshot · oneleft.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>oneleft.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" fetchpriority="high" src="/assets/showcase/oneleft-en-dark-v1.webp" alt="A sample OneLeft library with 1,500 games, a game in progress and filters by console.">
-        </a><a class="capture capture-light" href="/assets/showcase/oneleft-en-light-v1.webp" aria-label="Enlarge screenshot · oneleft.kaicorplabs.com">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/oneleft-en-dark-v2.webp"
+               srcset="/assets/showcase/oneleft-en-dark-720-v2.webp 720w, /assets/showcase/oneleft-en-dark-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="A sample OneLeft library with 1,500 games, a game in progress and filters by console.">
+        </a><a class="capture capture-light" href="/assets/showcase/oneleft-en-light-v2.webp" aria-label="Enlarge screenshot · oneleft.kaicorplabs.com">
           <span class="chrome" aria-hidden="true"><i></i>oneleft.kaicorplabs.com<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></span>
-          <img width="1440" height="966" loading="lazy" src="/assets/showcase/oneleft-en-light-v1.webp" alt="A sample OneLeft library with 1,500 games, a game in progress and filters by console.">
+          <img width="1440" height="966" loading="lazy" fetchpriority="high" src="/assets/showcase/oneleft-en-light-v2.webp"
+               srcset="/assets/showcase/oneleft-en-light-720-v2.webp 720w, /assets/showcase/oneleft-en-light-v2.webp 1440w" sizes="auto, (max-width: 800px) 82vw, (max-width: 1400px) 46vw, 600px" alt="A sample OneLeft library with 1,500 games, a game in progress and filters by console.">
         </a></div></div>
+      <figcaption><span class="sample-copy"><strong>Example</strong> Alex is playing Solsticio and can filter a collection of 1,500 games by console.</span>
+        <a class="phone-link phone-dark" href="/assets/showcase/oneleft-en-dark-mobile-v2.webp" aria-label="View on mobile · OneLeft">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>View on mobile</a><a class="phone-link phone-light" href="/assets/showcase/oneleft-en-light-mobile-v2.webp" aria-label="View on mobile · OneLeft">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>View on mobile</a></figcaption>
+    </figure>
   </section>
   <section class="benefits" aria-label="How it works">
     <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/></svg><h2>Know which edition you own</h2><p>Record the platform, region and format for each copy. Check your collection before buying the same edition twice.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></svg><h2>Share a gift list</h2><p>Publish selected wishes and shopping links. Friends can search your page without an account.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><h2>Connect an assistant</h2><p>Use MCP to check your library or propose changes. Review each change or allow direct writes for a trusted connection.</p></article>
@@ -113,11 +132,24 @@
   <a class="team-link" href="/for-teams/#tools=oneleft"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#server"/></svg> Plan a team setup <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#right"/></svg></a>
   <nav class="setup-links" aria-label="Use cases"><a class="back" href="https://oneleft.kaicorplabs.com/?page=directory&amp;lang=en">Browse public libraries <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a></nav>
   <dialog class="magnify" aria-labelledby="preview-title">
-    <div class="zoom-bar"><span id="preview-title"></span>
-      <a href="/projects/" target="_blank" rel="noopener">Original size <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/studio/icons-v1.svg?v=68144469#arrow"/></svg></a>
-      <button type="button" autofocus aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div class="zoom-bar">
+      <span id="preview-title"></span>
+      <div class="formats" role="group" aria-label="Screenshot size">
+        <button type="button" data-format="desktop" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 14v4m-4 0h8"/></svg>Desktop</button>
+        <button type="button" data-format="mobile" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>Mobile</button>
+      </div>
+      <a href="/projects/" target="_blank" rel="noopener" aria-label="Original size" title="Original size"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7m0-7L10 14M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+      <button type="button" data-close autofocus aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <div class="image-scroll" tabindex="0" role="region" aria-label="Enlarge screenshot"><img alt=""></div>
+    <div class="image-scale">
+      <span>Scroll to explore</span>
+      <button type="button" data-fit>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>Fit to screen</span>
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6m-12-8V6m-4 4h8"/></svg>Zoom in</span>
+      </button>
+    </div>
+    <div class="image-error" hidden><p role="alert">Couldn’t load this screenshot.</p><button type="button">Retry</button></div>
   </dialog>
 </div>
 </main>

@@ -47,6 +47,46 @@ class BuildSiteTests(unittest.TestCase):
             mod.sync(troot, write=True)
             self.assertEqual(mod.sync(troot, write=False), [])
 
+    def test_sitemap_only_dates_content_changes(self):
+        mod = load_build_site()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copy2(ROOT / 'catalog.json', root / 'catalog.json')
+            for name in ('content', 'landing', 'arveil'):
+                shutil.copytree(ROOT / name, root / name)
+            landing = root / 'landing'
+            sitemap = landing / 'sitemap.xml'
+            before = sitemap.read_text()
+            old = '2001-02-03'
+            for _, date in mod.SITEMAP_LOC_RE.findall(before):
+                before = before.replace(date, old)
+            sitemap.write_text(before)
+            self.assertEqual(mod.sync(root, write=True), [])
+            # Changing a shared CSS cache key does not modify page content.
+            css = landing / 'assets' / 'site.css'
+            css.write_bytes(css.read_bytes() + b'\n')
+            self.assertIn('landing/index.html', mod.sync(root, write=True))
+            self.assertEqual(sitemap.read_text(), before)
+            # Editing a single translation changes precisely one lastmod.
+            copy = root / 'content' / 'fr.json'
+            data = json.loads(copy.read_text())
+            data['meta.about'] += ' Libre.'
+            copy.write_text(json.dumps(data, ensure_ascii=False))
+            self.assertIn('landing/sitemap.xml', mod.sync(root, write=False))
+            self.assertEqual(sitemap.read_text(), before)
+            mod.sync(root, write=True)
+            dates = dict(mod.SITEMAP_LOC_RE.findall(sitemap.read_text()))
+            self.assertEqual([k for k, v in dates.items() if v != old],
+                             ['https://kaicorplabs.com/fr/about/'])
+            self.assertEqual(mod.sync(root, write=False), [])
+            # Corrupt dates should fail a check but only a write can repair them.
+            invalid = sitemap.read_text().replace(old, '3000-02-12', 1).replace(old, '2026-02-30', 1)
+            sitemap.write_text(invalid)
+            self.assertEqual(mod.sync(root, write=False), ['landing/sitemap.xml'])
+            self.assertEqual(sitemap.read_text(), invalid)
+            mod.sync(root, write=True)
+            self.assertEqual(mod.sync(root, write=False), [])
+
     def test_session_js_guards_present(self):
         js = (ROOT / "landing" / "assets" / "session.js").read_text(encoding="utf-8")
         self.assertIn('e.key === "Escape"', js)
@@ -261,7 +301,7 @@ class LanguageTests(unittest.TestCase):
             self.assertEqual(page.count('data-category="'), len(products))
             for key in ("tools", *products):
                 html = page if key == "tools" else (base / key / "index.html").read_text()
-                card = f"assets/showcase/social-{key}-{lang}-v1.jpg"
+                card = f"assets/showcase/social-{key}-{lang}-v2.jpg"
                 with self.subTest(language=lang, page=key):
                     self.assertTrue((ROOT / "landing" / card).is_file())
                     self.assertIn(f'property="og:image" content="https://kaicorplabs.com/{card}"', html)
@@ -278,7 +318,7 @@ class LanguageTests(unittest.TestCase):
                     if key != "trippanel":
                         self.assertIn('href="#install"', html)
                     for theme in ("light", "dark"):
-                        src = f"assets/showcase/{key}-{lang}-{theme}-v1.webp"
+                        src = f"assets/showcase/{key}-{lang}-{theme}-v2.webp"
                         self.assertTrue((ROOT / "landing" / src).is_file())
                         for view in ((page, html)):
                             self.assertIn(f'src="/{src}"', view)
@@ -301,7 +341,7 @@ class LanguageTests(unittest.TestCase):
             html = (ROOT / "landing" / prefix / "projects/statusdrop/index.html").read_text()
             main = html.split('<main ', 1)[1].split('</main>', 1)[0]
             self.assertIn(text["public.info"], main)
-            label = text["show.zoom"] + " · " + text["show.statusdrop.sample"]
+            label = text["show.zoom"] + " · " + text["preview.sample"]
             self.assertEqual(main.count(f'aria-label="{label}"'), 2)
             self.assertNotIn(text["account.info"], main)
             self.assertNotIn("docker pull", main)
