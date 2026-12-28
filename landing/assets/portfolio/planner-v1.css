@@ -1,0 +1,296 @@
+/* The teams page keeps the common portfolio type, colours and navigation. */
+.commercial .teamgrid {
+  grid-template-columns:minmax(0,46%) minmax(0,48%);
+  padding-block:clamp(44px,4.9vw,78px);
+}
+.commercial .team-hero::before {
+  background:radial-gradient(ellipse 44% 80% at 75% 48%,#185fde44,transparent),
+    radial-gradient(ellipse 25% 26% at 31% 75%,#14337738,transparent);
+}
+.commercial .team-hero::after {opacity:.27;mask-image:radial-gradient(ellipse 69% 91% at 68% 55%,#000a,transparent)}
+.commercial .offer .lead {margin:18px 0 12px;max-width:45ch}
+.commercial .offer {container-type:inline-size}
+/* A long trial plan or expanded text must not move the heading on the left. */
+@media (min-width:901px) {
+  .commercial .offer {align-self:start;margin-block-start:clamp(38px,3.45vw,50px)}
+}
+.commercial .offer h1 {line-height:1.035;font-size:min(67px,11.2cqw)}
+.commercial .offer .textLink {min-height:40px}
+.commercial .offer .kicker {margin-bottom:20px}
+.commercial .team-hero [data-id=oneleft],.commercial .setup-list [data-id=oneleft] {--base:#ffab66}
+.topology {
+  width:min(94%,458px);aspect-ratio:480/198;position:relative;isolation:isolate;
+  margin:clamp(22px,2.6vw,42px) 0 0 -2%;container-type:inline-size;
+}
+.topology::before {
+  content:"";position:absolute;z-index:-1;inset:-20% -7%;
+  background:radial-gradient(ellipse 44% 64% at 77% 56%,#1d60ea44,transparent),
+    radial-gradient(circle,var(--sky) .78px,transparent 1px) center/13px 13px;
+  mask-image:radial-gradient(ellipse closest-side,#0006 14%,#0003 74%,transparent);
+}
+.topology .server-stack {position:absolute;inset:0 0 0 auto;width:45.42%;filter:drop-shadow(0 8px 18px #0050fa25)}
+.topology .server-stack img {width:100%;height:100%;display:block}
+.topology .server-stack .ribbon {
+  position:absolute;left:36%;top:11.7%;width:28%;height:auto;
+  transform:scaleY(.62) rotate(-45deg);filter:drop-shadow(2px 2px 5px #1264ef);
+}
+.topology .routes {position:absolute;width:100%;height:100%;overflow:visible}
+.topology .routes path {stroke:var(--sky);stroke-width:1.25;opacity:.75;stroke-dasharray:3 4}
+.topology .edge-node {
+  display:grid;place-items:center;position:absolute;left:11.4%;top:50%;transform:translate(-50%,-50%);
+  width:11%;aspect-ratio:1;border-radius:26%;color:var(--ink);font:600 3.8cqw/1 var(--mono);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 11%,var(--surf)),var(--nav));
+  border:1px solid color-mix(in srgb,var(--tone) 48%,var(--edge));
+  box-shadow:inset 0 1px 1px #ffffff1e,0 6px 17px #060f2721,0 0 24px color-mix(in srgb,var(--tone) 9%,transparent);
+}
+.topology .edge-node .ico {width:54%;height:54%;color:var(--tone)}
+.topology[data-count="3"] .edge-node:nth-of-type(2) {top:16.16%}
+.topology[data-count="3"] .edge-node:nth-of-type(4) {top:83.84%}
+.topology[data-count="2"] .edge-node:nth-of-type(2) {top:16.16%}
+.topology[data-count="2"] .edge-node:nth-of-type(3) {top:83.84%}
+.topology[data-count="2"] .edge-node:last-child,.topology[data-count="2"] path:nth-child(2),
+.topology[data-count="1"] .edge-node:not(:nth-of-type(2)),.topology[data-count="1"] path:not(:nth-child(2)) {display:none}
+@media(prefers-reduced-motion:no-preference){
+  .topology .edge-node .ico {animation:node-arrive .28s ease-out}
+  .topology .routes path {animation:transit 2.1s linear 2}
+  @keyframes transit {to{stroke-dashoffset:-112}}
+  @keyframes node-arrive {from{opacity:.1;transform:scale(.74)}}
+}
+
+/* Both the bootstrap-free guide list and the enhanced planner occupy the same slot. */
+.commercial .teamgrid .plan-area,.commercial .teamgrid .planner {max-width:none;min-width:0;width:100%}
+.commercial .teamgrid .plan-area {container-type:inline-size;align-self:center}
+.commercial .teamgrid .planner,.commercial .plan-guides {
+  padding:clamp(22px,2.35vw,34px);
+  box-shadow:0 24px 65px -22px #0006,inset 0 1px 0 #ffffff0c;
+  border:1px solid color-mix(in srgb,var(--sky) 24%,var(--edge));
+  border-radius:22px;background:linear-gradient(151deg,color-mix(in srgb,var(--sky) 4%,var(--surf)),var(--surf) 56%);
+}
+[data-theme=light] .commercial .teamgrid .planner,[data-theme=light] .commercial .plan-guides {
+  background:var(--surf);box-shadow:0 25px 65px -30px #28477942,0 2px 5px #12264f05;
+}
+.commercial .plan-guides p {font-size:16px;margin-bottom:18px}
+.commercial .plan-guides .textLink {min-width:0;min-height:50px}
+.commercial .plan-guides .product {font-size:16px}
+.commercial .plan-body {min-block-size:0;align-items:start}
+.commercial .plan-body>div {min-width:0}
+.commercial #result {align-self:center}
+.planner-title,.result-case,.selection-row,.plan-end,.dialog-head,.dialog-foot {
+  display:flex;align-items:center;justify-content:space-between;gap:13px;
+}
+.commercial .planner-title {margin:0 0 22px}
+.commercial .planner h2 {
+  font-size:clamp(25px,2.24vw,32px);margin:0;border:0;padding:0;
+  line-height:1.12;scroll-margin-block-start:96px;
+}
+.commercial .planner h2:focus,.commercial #guide-title:focus {outline:none}
+.plan-index {flex:none;font:400 12px/1.3 var(--mono);color:var(--sky);white-space:nowrap}
+.task-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.commercial .task {
+  --outline:color-mix(in srgb,var(--quiet) 22%,var(--edge));
+  display:flex;align-items:center;position:relative;text-align:left;gap:12px;
+  width:100%;min-height:75px;padding:13px 11px;border-radius:13px;
+  border:1px solid var(--outline);background:color-mix(in srgb,var(--nav) 68%,var(--surf));
+  color:var(--ink);transition:background .18s,border-color .18s;
+}
+.task-icon {display:grid;place-items:center;flex:none;border-radius:10px;width:36px;height:36px;color:var(--tone,var(--sky));
+  background:color-mix(in srgb,var(--tone,var(--sky)) 11%,transparent)}
+.commercial .task-icon .ico {width:21px;height:21px}
+.task-name {display:block;min-width:0}
+.task-name b {display:block;font:680 17px/1.12 var(--font);letter-spacing:-.024em;text-wrap:pretty}
+.commercial .task-name small {margin:5px 0 0;color:var(--soft);text-align:left;font-size:13.5px;font-weight:480;text-wrap:pretty;line-height:1.2}
+.commercial .task.custom {background:transparent;border-style:dashed;border-color:color-mix(in srgb,var(--quiet) 60%,var(--edge))}
+.commercial .task.custom b {color:var(--sky)}
+@media(hover:hover){
+  .commercial .task:hover,.commercial .tool-list label:hover {background:var(--raise);border-color:var(--quiet)}
+}
+.commercial .task[aria-pressed=true],.tool-list label:has(input:checked) {
+  background:color-mix(in srgb,var(--sky) 10%,var(--surf));border:1px solid var(--sky);
+}
+.commercial .task .picked {display:none}
+.commercial .task[aria-pressed=true] .picked {
+  display:grid;place-items:center;position:absolute;right:-5px;top:-5px;border-radius:50%;
+  background:var(--sky);color:var(--on);width:19px;height:19px;border:2px solid var(--surf);
+}
+.commercial .picked .ico {width:12px;height:12px;stroke-width:3}
+.planner .task:focus-visible {z-index:1}
+#qr-choice {display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:11px;background:var(--paper);border:var(--thin)}
+#qr-choice:not([hidden]) + #selection {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#qr-choice button {font-size:15px;line-height:1.2;padding:5px clamp(5px,2cqw,15px);min-height:38px;border-radius:8px;color:var(--soft)}
+#qr-choice [aria-pressed=true] {color:var(--sky);background:var(--raise);box-shadow:0 1px 3px #040b151a;font-weight:690}
+.selection-row {min-height:55px;gap:8px;padding:4px 0;font:520 15px/1.32 var(--font)}
+.selection-row .textLink {margin-inline-start:auto}
+#selection {color:var(--soft);text-wrap:pretty}
+#selection.warning {color:#ffbe84;font-weight:640}
+[data-theme=light] #selection.warning {color:#a0370b}
+#reset-choices {width:33px;height:40px;color:var(--soft)}
+#reset-choices .ico {width:18px;height:18px}
+.commercial .planner .fields {grid-template-columns:.87fr 1.13fr;gap:14px}
+.commercial .planner .fields label {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;align-content:space-between;gap:6px}
+.commercial .planner .fields select {width:100%;max-width:100%}
+.commercial .fields label>span {font-weight:600;font-size:16px}
+.commercial .planner .fields select {
+  height:46px;padding:9px 27px 9px 12px;background-color:var(--nav);
+  border-color:color-mix(in srgb,var(--quiet) 30%,var(--edge));
+}
+.commercial .planner #make-plan {margin-top:22px;gap:12px}
+.commercial .planner .plan-privacy {
+  margin:14px auto 0;display:block;
+  line-height:1.34;max-width:44ch;font-size:14px;text-wrap:balance;color:var(--soft);
+}
+.plan-privacy .ico {width:14px;height:14px;margin-right:2px;vertical-align:-2px}
+
+/* The tool picker is a draft until Apply. The footer stays usable on short screens. */
+.commercial #tool-dialog {width:min(93vw,610px);max-height:90vh;max-height:92dvh;overflow:hidden;padding:0}
+#tool-dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#tool-dialog .dialog-head {border-bottom:var(--thin);padding:18px 17px 18px 24px}
+#tool-dialog .dialog-foot {border-top:var(--thin);padding:15px 23px}
+.tool-list {display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ padding:17px;overflow-y:auto;overscroll-behavior:contain;scroll-padding:10px}
+.commercial .tool-list label {
+ display:flex;align-items:center;gap:8px;justify-content:space-between;
+ padding:11px 10px;cursor:pointer;border:var(--thin);border-radius:11px;
+}
+.commercial .tool-list .product {font-size:16px;gap:7px}
+.commercial .tool-list .p-icon {width:20px;height:20px}
+.commercial .tool-list small {display:block;margin:3px 0 0 27px;line-height:1.18;font-size:14px}
+.commercial .tool-list input {accent-color:var(--action);width:19px;height:19px;flex:none;cursor:pointer;margin:0;padding:0}
+.commercial .tool-list label:has(input:checked) {border-color:var(--sky)}
+#tool-dialog .dialog-foot button {min-height:44px}
+#tool-dialog .dialog-foot .button {padding:12px 17px}
+
+/* A readable plan alongside its exact, user-controlled plain text export. */
+.result-case {border-top:var(--thin);padding-top:10px}
+.result-case strong {font:700 19px/1.15 var(--display);letter-spacing:-.035em}
+.commercial :is(.result-case,.selection-row) .textLink {font-size:15px;gap:6px;flex:none;min-height:40px}
+.plan-products {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:5px}
+.commercial .plan-products .product {gap:5px;font-size:15px;color:var(--soft)}
+.commercial .plan-products .p-icon {width:17px;height:17px}
+.pilot {list-style:none;padding:18px 0 0;border-top:var(--thin);margin:17px 0 4px;display:grid;gap:16px}
+.pilot li {display:flex;align-items:flex-start;gap:13px}
+.commercial .pilot .ico {height:20px;width:20px;color:var(--sky);margin-top:1px}
+.pilot b {display:block;font-size:17px;line-height:1.24;font-weight:680;letter-spacing:-.018em}
+.commercial .pilot p {font-size:16px;line-height:1.34;margin-top:3px}
+.commercial #see-guides {min-height:44px;margin-left:33px}
+#see-guides .ico,#read-plan[aria-expanded=true] .ico {transform:rotate(90deg)}
+.plan-actions {display:flex;gap:10px;padding-top:15px}
+.commercial .plan-actions .button,.commercial .planner #copy-plan {flex:1 0 auto;margin:0;width:auto;padding-inline:10px}
+.commercial .plan-actions .button:first-child {flex-grow:1.6}
+.plan-end {gap:10px;margin-top:5px}
+.plan-end button {font:600 14px/1.15 var(--font);color:var(--soft);min-height:40px}
+.plan-end button:hover {color:var(--sky)}
+#read-plan {display:flex;align-items:center;gap:5px;text-align:left}
+#clear-plan {text-align:right}
+.commercial #feedback:not(:empty) {font-size:15px;color:var(--sky);margin-top:10px}
+#plain-plan label {margin-top:10px;font-size:16px}
+.commercial #plan-text {min-height:180px;resize:vertical;background:var(--paper);line-height:1.4}
+.commercial #install-guides {border-top:var(--thin);padding:clamp(38px,4vw,66px) 0}
+#guide-title {scroll-margin-top:132px}
+.commercial #case-note {max-width:80ch;margin-top:17px;line-height:1.5;overflow-wrap:anywhere}
+.setup-list {margin-block:29px 20px}
+.setup-list article {display:grid;grid-template-columns:minmax(146px,21%) 1fr auto;gap:4%;align-items:start;
+ padding:24px 0;border-block-start:var(--thin)}
+.setup-list article:last-child {border-block-end:var(--thin)}
+.commercial .setup-list .product {font-size:21px;gap:10px}
+.commercial .setup-list h3 a:hover .product {color:var(--sky)}
+.requirements p {font-size:17px;overflow-wrap:anywhere}
+.requirements .tool-trial {margin-top:9px}
+.tool-trial b {color:var(--ink);margin-inline-end:.25em}
+.commercial .setup-list .textLink {line-height:1.4;min-height:28px}
+.plan-limit {font-size:16px}
+.commercial .referral {padding:40px 0}
+.commercial .referral .kicker {font:400 12px/1.45 var(--mono);color:var(--sky);margin:0 0 14px}
+@media(max-width:1120px) {
+  .commercial .teamgrid {grid-template-columns:minmax(0,43%) minmax(0,53%)}
+  .commercial .offer .lead {font-size:19px}
+}
+@media(max-width:900px) {
+  .commercial .teamgrid {grid-template-columns:minmax(0,1fr);gap:27px;max-width:680px;padding-block:38px 50px}
+  .commercial .team-hero .offer {display:grid;grid-template-columns:minmax(0,1fr) 30%;align-items:center;column-gap:3%}
+  .commercial .team-hero .offer>:not(.topology) {grid-column:1;justify-self:start}
+  .commercial .team-hero .offer h1 {font-size:clamp(39px,6.3vw,54px)}
+  .commercial .offer .kicker {margin-bottom:12px}
+  .commercial .offer .lead {margin:12px 0 3px;font-size:17px;line-height:1.4}
+  .commercial .topology {grid-column:2;grid-row:1/5;width:100%;margin:0}
+  .commercial .setup-list article {grid-template-columns:1fr;gap:12px}
+  .commercial .setup-list .textLink {justify-self:start;min-height:44px}
+}
+@media(max-width:640px) {
+  .commercial .teamgrid {padding:24px 0;gap:10px}
+  .commercial .team-hero .offer {display:block}
+  .commercial .team-hero .offer h1 {font-size:clamp(33px,9.6vw,48px);line-height:1.07}
+  .commercial .offer .lead {max-width:48ch;font-size:16.5px;line-height:1.34}
+  .commercial .offer .textLink {font-size:15px}
+  .commercial .topology {display:none}
+  .commercial .teamgrid .planner,.commercial .plan-guides {padding:20px 17px;border-radius:18px}
+  .commercial .referral {flex-direction:column;align-items:flex-start;gap:19px}
+  .commercial .referral .button {max-width:100%}
+  .commercial .referral .kicker {font-size:10.5px}
+  .commercial .pilot p {font-size:16px}
+}
+@media(max-width:555px) {
+  .tool-list {grid-template-columns:1fr;gap:6px;padding:12px}
+  #tool-dialog .dialog-head,#tool-dialog .dialog-foot {padding:11px 14px;gap:9px}
+  #tool-dialog .dialog-head h2 {font-size:21px}
+  #tool-dialog .dialog-foot .button {padding:11px;gap:5px;font-size:15px}
+  #tool-dialog .dialog-foot .textLink {font-size:15px}
+  .commercial .tool-list label {padding:8px 13px}
+  .commercial .tool-list .product {display:flex}
+}
+@container (max-width:480px) {
+  .task-grid {gap:8px}
+  .commercial .task {gap:8px;min-height:72px;padding:11px 8px}
+  .task-icon {width:29px;height:29px;border-radius:8px}
+  .commercial .task-icon .ico {width:18px;height:18px}
+  .task-name b {font-size:16px}
+  .commercial .task-name small {font-size:13px}
+  .commercial .planner-title {margin-bottom:18px}
+  .commercial .planner .fields {gap:10px}
+  .commercial .planner h2 {font-size:24px}
+  .commercial .planner .fields select {padding:9px 20px 9px 9px}
+  .commercial .fields label>span {font-size:15px}
+  .commercial .planner #make-plan {margin-top:18px}
+  .commercial .planner .plan-privacy {font-size:13.5px}
+  .plan-actions {flex-wrap:wrap;gap:8px}
+  .commercial .plan-actions .button,.commercial .planner #copy-plan {font-size:16px;min-height:47px;gap:7px}
+}
+@container (max-width:392px) {
+  .commercial .task {display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:1fr auto;gap:5px 7px;padding:10px;min-height:78px}
+  .commercial .task-name {display:contents}
+  .commercial .task-name b {font-size:15px}
+  .commercial .task-name small {grid-column:1/-1;align-self:end}
+  .commercial .task-icon {width:22px;height:22px;border-radius:6px}
+  .commercial .task-icon .ico {width:16px;height:16px}
+  .commercial .task-name small {margin-top:3px;font-size:12.5px;line-height:1.15}
+  .selection-row {min-height:55px;gap:5px;font-size:14px}
+  .selection-row button.textLink .ico {display:none}
+  .commercial #qr-choice button {min-height:38px;font-size:14px}
+  .commercial .selection-row #reset-choices {min-width:30px;width:30px;flex:none}
+  .plan-index {font-size:11px}
+  .commercial .planner .fields {grid-template-columns:minmax(0,39%) minmax(0,1fr)}
+  .commercial .planner .fields label {align-content:space-between}
+  .commercial .planner .fields select {padding:8px 2px 8px 6px}
+  .commercial .plan-guides .guides {gap:6px}
+  .commercial .plan-guides .textLink {gap:4px}
+  .commercial .plan-guides .product {font-size:14px;gap:4px}
+  .commercial .plan-end button {font-size:13.5px}
+}
+@container (max-width:300px) {
+  .commercial .planner h2 {font-size:22px}
+  .commercial .task {padding:10px 8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
+  .commercial .task-name b {align-self:start}
+  .commercial .selection-row {flex-wrap:wrap}
+  #selection {flex-basis:100%}
+  .selection-row:not(:has(#qr-choice[hidden])) {gap:3px}
+  .commercial #qr-choice button {font-size:13px;padding:5px}
+  .commercial .selection-row .textLink {font-size:14px}
+  .task-name b {font-size:15px}
+  .commercial .planner .fields {grid-template-columns:minmax(0,1fr)}
+  .commercial .plan-guides .guides {grid-template-columns:1fr}
+  .commercial .plan-actions .button,.commercial .planner #copy-plan {width:100%}
+  .commercial .plan-products {gap:6px 10px}
+}
+@media(forced-colors:active) {
+  .commercial .offer .gradient {color:CanvasText}
+  .commercial .task[aria-pressed=true],#qr-choice [aria-pressed=true] {outline:3px solid Highlight}
+}

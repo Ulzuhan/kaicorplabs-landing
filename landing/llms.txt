@@ -7,7 +7,7 @@
 - [About](https://kaicorplabs.com/about/) · KaiCorp Labs is my independent software portfolio. I design, build and run the tools here, from the interfaces to the infrastructure. You can try them, inspect the code and run your own copy.
 - [KaiCorp Account](https://kaicorplabs.com/account/) · Sign in to KaiCorp Account to request access to a hosted tool. I review the first request personally. You’ll get an email after review. With an active permission, you can usually add new tools straight away. Declined or withdrawn access needs another review. Manage permissions by tool. You can download files and open secrets with a valid, complete link, or read public status pages without an account.
 - [Privacy](https://kaicorplabs.com/privacy/) · See what stays on your device, what the hosted tools store and what reaches other services. If you host a tool yourself, your configuration determines storage and retention.
-- [For teams](https://kaicorplabs.com/for-teams/) · This plan stays in your browser. You decide who sees it. You can ask Hesperia Labs about your project. Copy your summary and paste it into their contact form if you wish. Nothing is sent automatically.
+- [For teams](https://kaicorplabs.com/for-teams/) · Plan a first deployment on your own infrastructure. Choose a use case or individual tools, check the requirements and save a test plan for your team. Your choices are in the link. Anyone you share it with can see them. For a custom installation or integration, you can contact Hesperia Labs separately. The link opens their website without your plan. You decide what to paste into their form.
 
 ## [Tools](https://kaicorplabs.com/projects/)
 
