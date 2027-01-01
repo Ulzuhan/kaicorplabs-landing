@@ -5,7 +5,7 @@
   ],
   "packageRules": [
     {
-      "description": "La imagen base va anclada por digest (nginx:alpine es una etiqueta flotante): lo que sirve la web no cambia por debajo sin un PR que pase el CI.",
+      "description": "La imagen base de Alpine queda fijada por digest. Cada cambio de imagen requiere una PR que pase el CI.",
       "matchDatasources": [
         "docker"
       ],
@@ -51,13 +51,22 @@
       "enabled": false
     },
     {
-      "description": "AU-3: parches, menores y digests entran solos cuando pasa el CI obligatorio de main.",
+      "description": "Los parches, menores y digests pueden entrar al pasar el CI. El token de publicación conserva la revisión manual del preset.",
+      "matchPackageNames": [
+        "!actions/create-github-app-token"
+      ],
       "matchUpdateTypes": [
         "minor",
         "patch",
         "digest"
       ],
       "automerge": true
+    },
+    {
+      "matchPackageNames": [
+        "actions/create-github-app-token"
+      ],
+      "groupName": "Token de la App de publicación"
     },
     {
       "description": "AU-3: por debajo de 1.0 una menor puede romper. Van aparte y sin automerge, salvo Trivy.",
